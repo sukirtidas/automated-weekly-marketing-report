@@ -1,0 +1,71 @@
+"""Create a formatted Excel workbook for a reporting week."""
+
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+from openpyxl.styles import Alignment, Font, PatternFill
+
+CURRENCY_COLUMNS = {"spend_inr", "revenue_inr"}
+PERCENT_COLUMNS = {"conversion_rate_pct", "roi_pct", "change_pct"}
+
+
+def _style_workbook(path: Path) -> None:
+    """Apply readable headers, filters, frozen panes, and basic number formats."""
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(path)
+    for sheet in workbook.worksheets:
+        sheet.freeze_panes = "A2"
+        if sheet.max_row > 1 and sheet.title != "Summary":
+            sheet.auto_filter.ref = sheet.dimensions
+        for cell in sheet[1]:
+            cell.font = Font(bold=True, color="FFFFFF")
+            cell.fill = PatternFill("solid", fgColor="17324D")
+            cell.alignment = Alignment(horizontal="center", vertical="center")
+        for column_cells in sheet.columns:
+            header = str(column_cells[0].value or "")
+            width = min(max(max(len(str(cell.value or "")) for cell in column_cells[:100]) + 2, 12), 34)
+            sheet.column_dimensions[column_cells[0].column_letter].width = width
+            if header in CURRENCY_COLUMNS or "revenue_inr" in header or "spend_inr" in header:
+                for cell in column_cells[1:]:
+                    cell.number_format = '"₹"#,##0.00;[Red]-"₹"#,##0.00'
+            if header in PERCENT_COLUMNS or header.endswith("_pct"):
+                for cell in column_cells[1:]:
+                    cell.number_format = '0.00"%"'
+        if sheet.title == "Summary":
+            for label_cell, value_cell in sheet.iter_rows(min_row=2, max_col=2):
+                label = str(label_cell.value or "")
+                if "(INR)" in label:
+                    value_cell.number_format = '"₹"#,##0.00;[Red]-"₹"#,##0.00'
+                elif "(%)" in label:
+                    value_cell.number_format = '0.00"%"'
+    workbook.save(path)
+
+
+def write_excel_report(
+    output_path: str | Path,
+    summary: pd.DataFrame,
+    comparison: pd.DataFrame,
+    weekly: pd.DataFrame,
+    campaigns: pd.DataFrame,
+    channels: pd.DataFrame,
+    cleaned_data: pd.DataFrame,
+    cleaning_summary: dict[str, Any],
+) -> Path:
+    """Write the summary, comparisons, breakdowns, and cleaned source to Excel."""
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    quality = pd.DataFrame(
+        [{"data_quality_check": key, "count": value} for key, value in cleaning_summary.items()]
+    )
+    with pd.ExcelWriter(path, engine="openpyxl") as writer:
+        summary.to_excel(writer, sheet_name="Summary", index=False)
+        comparison.to_excel(writer, sheet_name="Week Comparison", index=False)
+        weekly.to_excel(writer, sheet_name="Weekly Trend", index=False)
+        campaigns.to_excel(writer, sheet_name="Campaigns", index=False)
+        channels.to_excel(writer, sheet_name="Channels", index=False)
+        quality.to_excel(writer, sheet_name="Data Quality", index=False)
+        cleaned_data.to_excel(writer, sheet_name="Cleaned Data", index=False)
+    _style_workbook(path)
+    return path

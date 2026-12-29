@@ -1,0 +1,76 @@
+name: Weekly marketing report
+
+on:
+  schedule:
+    # Mondays at 03:30 UTC = 09:00 India Standard Time (IST, UTC+05:30).
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          set -Eeuo pipefail
+          trap 'status=$?; echo "::error::Dependency installation failed at line ${LINENO} (exit ${status})."; exit "$status"' ERR
+          echo "Installing all dependencies from requirements.txt..."
+          python -m pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          set -Eeuo pipefail
+          trap 'status=$?; echo "::error::The project test suite failed at line ${LINENO} (exit ${status})."; exit "$status"' ERR
+          echo "Running the project test suite..."
+          python -m pytest -q
+
+      - name: Generate weekly Excel reports
+        run: |
+          set -Eeuo pipefail
+          trap 'status=$?; echo "::error::Report generation failed at line ${LINENO} (exit ${status})."; exit "$status"' ERR
+          echo "Generating reports from weekly_marketing_campaign_dataset.csv..."
+          mkdir -p reports
+          python -u main.py
+          shopt -s nullglob
+          report_files=(reports/*.xlsx)
+          if ((${#report_files[@]} == 0)); then
+            echo "::error::The reporting script did not create any .xlsx files in reports/."
+            exit 1
+          fi
+          echo "Generated Excel workbooks:"
+          ls -lh "${report_files[@]}"
+
+      - name: Upload weekly report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-marketing-report-${{ github.run_number }}
+          path: reports/*.xlsx
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Save reports to the repository
+        run: |
+          set -Eeuo pipefail
+          trap 'status=$?; echo "::error::Could not save the report to the repository at line ${LINENO} (exit ${status})."; exit "$status"' ERR
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/*.xlsx
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "Update weekly marketing report"
+            git push
+          fi
