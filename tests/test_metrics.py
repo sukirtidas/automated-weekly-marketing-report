@@ -1269,3 +1269,13 @@ def test_report_generation_preserves_all_excel_worksheets(
         "Cleaned Data",
     ]
     workbook.close()
+
+
+def test_complete_daily_budgets_are_kept_for_every_campaign() -> None:
+    from marketing_report.data import load_marketing_data
+
+    data, _ = load_marketing_data("weekly_marketing_campaign_dataset.csv")
+    result = campaign_budget_analysis(data)
+
+    assert data["budget_inr"].dtype == "float64"
+    assert result["planned_budget_inr"].notna().all()

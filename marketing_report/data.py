@@ -123,7 +123,7 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
 
     invalid_optional_values = int(invalid_optional_rows.sum())
     for column in optional_numeric_columns_present:
-        data[column] = converted_optional[column]
+        data[column] = converted_optional[column].astype("float64")
 
     data = data.loc[~invalid_required_rows].copy()
     converted_required = converted_required.loc[~invalid_required_rows]
