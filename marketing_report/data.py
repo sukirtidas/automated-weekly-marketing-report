@@ -24,6 +24,26 @@ NUMERIC_COLUMNS = COUNT_COLUMNS + ["spend_inr", "revenue_inr"]
 OPTIONAL_NUMERIC_COLUMNS = ["budget_inr"]
 
 
+def parse_supported_dates(values: pd.Series) -> pd.Series:
+    """Parse only YYYY-MM-DD and DD/MM/YYYY date values."""
+    date_strings = values.astype("string").str.strip()
+    iso_values = date_strings.str.fullmatch(r"\d{4}-\d{2}-\d{2}")
+    dmy_values = date_strings.str.fullmatch(r"\d{2}/\d{2}/\d{4}")
+
+    parsed = pd.Series(pd.NaT, index=date_strings.index, dtype="datetime64[ns]")
+    parsed.loc[iso_values.fillna(False)] = pd.to_datetime(
+        date_strings.loc[iso_values.fillna(False)],
+        errors="coerce",
+        format="%Y-%m-%d",
+    )
+    parsed.loc[dmy_values.fillna(False)] = pd.to_datetime(
+        date_strings.loc[dmy_values.fillna(False)],
+        errors="coerce",
+        format="%d/%m/%Y",
+    )
+    return parsed.dt.normalize()
+
+
 def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     """Standardise columns and values, dropping unusable rows and exact duplicates."""
     data = raw_data.copy()
@@ -35,7 +55,7 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
         )
 
     original_rows = len(data)
-    original_dates = pd.to_datetime(data["date"], errors="coerce", format="mixed")
+    original_dates = parse_supported_dates(data["date"])
     original_keys = data[["campaign_id", "channel"]].astype("string")
     original_keys = original_keys.apply(lambda column: column.str.strip())
     bad_original_keys = original_keys.isna().any(axis=1) | original_keys.eq("").any(axis=1)
@@ -53,9 +73,7 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
         if column not in data.columns:
             data[column] = float("nan")
 
-    data["date"] = pd.to_datetime(
-        data["date"], errors="coerce", format="mixed"
-    ).dt.normalize()
+    data["date"] = parse_supported_dates(data["date"])
     invalid_dates = int(data["date"].isna().sum())
 
     for column in TEXT_COLUMNS:

@@ -508,6 +508,37 @@ def test_cleaning_normalizes_headers_and_reports_removed_or_fixed_values() -> No
     assert quality["invalid_numeric_values_filled_with_zero"] == 1
 
 
+def test_cleaning_accepts_iso_and_dmy_dates_with_explicit_formats() -> None:
+    raw = _example_data()
+    raw["date"] = ["2026-12-05", "05/12/2026", "2026-12-07"]
+    raw["campaign_id"] = ["CMP1", "CMP2", "CMP3"]
+
+    cleaned, quality = clean_marketing_data(raw)
+
+    assert cleaned["date"].tolist() == [
+        pd.Timestamp("2026-12-05"),
+        pd.Timestamp("2026-12-05"),
+        pd.Timestamp("2026-12-07"),
+    ]
+    assert quality["invalid_date_rows"] == 0
+    assert quality["rows_removed_for_invalid_date_or_key"] == 0
+
+
+def test_cleaning_counts_unsupported_or_invalid_dates() -> None:
+    raw = _example_data()
+    raw["date"] = ["2026-12-05", "05/12/2026", "2026/12/07"]
+    raw["campaign_id"] = ["CMP1", "CMP2", "CMP3"]
+
+    cleaned, quality = clean_marketing_data(raw)
+
+    assert cleaned["date"].tolist() == [
+        pd.Timestamp("2026-12-05"),
+        pd.Timestamp("2026-12-05"),
+    ]
+    assert quality["invalid_date_rows"] == 1
+    assert quality["rows_removed_for_invalid_date_or_key"] == 1
+
+
 def test_cleaning_keeps_optional_budget_column_numeric() -> None:
     raw = _example_data().iloc[:2].copy()
     raw["budget_inr"] = ["10,000", "12,000"]
