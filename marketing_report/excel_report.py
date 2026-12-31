@@ -16,6 +16,19 @@ CURRENCY_COLUMNS = {
 PERCENT_COLUMNS = {"conversion_rate_pct", "roi_pct", "change_pct"}
 
 
+def _force_text_cells_to_plain_text(path: Path) -> None:
+    """Prevent text beginning with formula prefixes from becoming formulas."""
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(path)
+    for sheet in workbook.worksheets:
+        for row in sheet.iter_rows():
+            for cell in row:
+                if isinstance(cell.value, str):
+                    cell.data_type = "s"
+    workbook.save(path)
+
+
 def add_data_source_to_summary(
     summary: pd.DataFrame,
     source: dict[str, str],
@@ -110,4 +123,5 @@ def write_excel_report(
         quality.to_excel(writer, sheet_name="Data Quality", index=False)
         cleaned_data.to_excel(writer, sheet_name="Cleaned Data", index=False)
     _style_workbook(path)
+    _force_text_cells_to_plain_text(path)
     return path

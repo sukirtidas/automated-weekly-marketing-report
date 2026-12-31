@@ -1005,6 +1005,35 @@ def test_dashboard_excel_export_uses_loader_source_metadata(
     assert generated_summary["Data Source Location"] == source["location"]
 
 
+def test_excel_report_saves_formula_like_text_as_plain_text(tmp_path: object) -> None:
+    from openpyxl import load_workbook
+
+    output_path = tmp_path / "plain-text.xlsx"
+    write_excel_report(
+        output_path,
+        pd.DataFrame([{"item": "=1+1", "value": "=1+1"}]),
+        pd.DataFrame(),
+        pd.DataFrame(),
+        pd.DataFrame([{"campaign_name": "=1+1"}]),
+        pd.DataFrame(),
+        pd.DataFrame([{"campaign_name": "=1+1", "date": pd.Timestamp("2026-12-05")}]),
+        {},
+    )
+
+    workbook = load_workbook(output_path)
+    formula_like_cells = [
+        workbook["Summary"]["A2"],
+        workbook["Summary"]["B2"],
+        workbook["Campaigns"]["A2"],
+        workbook["Cleaned Data"]["A2"],
+    ]
+
+    assert all(cell.value == "=1+1" for cell in formula_like_cells)
+    assert all(cell.data_type == "s" for cell in formula_like_cells)
+    assert workbook["Cleaned Data"]["B2"].value == pd.Timestamp("2026-12-05")
+    workbook.close()
+
+
 def test_report_generation_preserves_all_excel_worksheets(
     tmp_path: object,
 ) -> None:
