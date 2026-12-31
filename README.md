@@ -26,6 +26,14 @@ Automated Weekly Marketing Report turns campaign-level marketing records into a 
 
 The dashboard and the Excel pipeline use the same core cleaning and calculation modules, keeping metric definitions consistent across both outputs.
 
+## What I Found
+
+> These findings come from synthetic demonstration data and are not real business results.
+
+- **Revenue and ROI leader:** Weekly Newsletter generated **₹1,053,963.35** in revenue and achieved **1,875.61% ROI**. This indicates that the campaign produced strong modeled returns relative to spend. A practical next step would be to test controlled scaling while monitoring conversion quality and spend efficiency.
+- **Channel performance:** Email achieved **19.76x ROAS**, compared with an overall ROAS of **3.40x**. Email was therefore substantially more efficient in the synthetic dataset. The practical action is to prioritize well-performing Email audiences and creatives, while retaining a monitoring buffer for diminishing returns.
+- **CTR performance:** Weekly Newsletter had the highest campaign CTR at **8.04%**, while Summer Product Launch had the lowest at **3.49%**. This suggests stronger audience engagement for Weekly Newsletter and weaker engagement for Summer Product Launch. The practical action is to reuse the higher-performing campaign's targeting and creative patterns, and revise the lower-performing campaign's creative, audience, or placement.
+
 ## Dashboard Preview
 
 ![Dashboard overview showing Key Performance Indicators and Budget Utilisation](dashboard-overview.png)
