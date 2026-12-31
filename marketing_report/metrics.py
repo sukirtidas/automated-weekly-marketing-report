@@ -26,7 +26,7 @@ DERIVED_METRICS = [
 
 
 def campaign_budget_analysis(data: pd.DataFrame) -> pd.DataFrame:
-    """Summarise planned budgets once per campaign and compare with spend."""
+    """Summarise campaign budgets without treating missing budgets as zero."""
     if data.empty:
         return pd.DataFrame(
             columns=[
@@ -49,7 +49,7 @@ def campaign_budget_analysis(data: pd.DataFrame) -> pd.DataFrame:
     )
 
     if "budget_inr" not in data.columns:
-        campaign_spend["planned_budget_inr"] = 0.0
+        campaign_spend["planned_budget_inr"] = float("nan")
     else:
         campaign_budgets = (
             data.groupby(
@@ -65,27 +65,27 @@ def campaign_budget_analysis(data: pd.DataFrame) -> pd.DataFrame:
             how="left",
         )
 
-    campaign_spend["planned_budget_inr"] = (
-        campaign_spend["planned_budget_inr"]
-        .fillna(0)
-        .clip(lower=0)
-    )
     campaign_spend["actual_spend_inr"] = (
         campaign_spend["actual_spend_inr"]
         .fillna(0)
         .clip(lower=0)
     )
-    campaign_spend["remaining_budget_inr"] = (
-        campaign_spend["planned_budget_inr"]
-        - campaign_spend["actual_spend_inr"]
+    campaign_spend["planned_budget_inr"] = campaign_spend[
+        "planned_budget_inr"
+    ].clip(lower=0)
+
+    missing_budget = campaign_spend["planned_budget_inr"].isna()
+    campaign_spend["remaining_budget_inr"] = float("nan")
+    campaign_spend.loc[~missing_budget, "remaining_budget_inr"] = (
+        campaign_spend.loc[~missing_budget, "planned_budget_inr"]
+        - campaign_spend.loc[~missing_budget, "actual_spend_inr"]
     )
-    campaign_spend["budget_utilisation_pct"] = (
-        campaign_spend["actual_spend_inr"]
-        .div(
-            campaign_spend["planned_budget_inr"].where(
-                campaign_spend["planned_budget_inr"].ne(0)
-            )
-        )
+
+    campaign_spend["budget_utilisation_pct"] = float("nan")
+    configured_budget = ~missing_budget & campaign_spend["planned_budget_inr"].ne(0)
+    campaign_spend.loc[configured_budget, "budget_utilisation_pct"] = (
+        campaign_spend.loc[configured_budget, "actual_spend_inr"]
+        .div(campaign_spend.loc[configured_budget, "planned_budget_inr"])
         * 100
     )
 
@@ -93,10 +93,12 @@ def campaign_budget_analysis(data: pd.DataFrame) -> pd.DataFrame:
         planned = row["planned_budget_inr"]
         actual = row["actual_spend_inr"]
 
-        if planned <= 0 or actual <= 0:
-            return "Budget Not Utilised"
+        if pd.isna(planned):
+            return "No Budget Configured"
         if actual > planned:
             return "Budget Exceeded"
+        if actual <= 0:
+            return "Budget Not Utilised"
         return "Within Budget"
 
     campaign_spend["budget_status"] = campaign_spend.apply(status, axis=1)

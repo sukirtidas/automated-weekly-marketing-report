@@ -219,13 +219,14 @@ Campaign-level outputs include:
 
 Supported statuses are:
 
+- **No Budget Configured**
 - **Within Budget**
 - **Budget Exceeded**
 - **Budget Not Utilised**
 
 The campaign table is accompanied by a grouped chart comparing planned budget and actual spend. Because daily campaign records can contain the same planned budget repeatedly, planned budgets are consolidated once per campaign before totals are calculated.
 
-Missing or zero budgets are handled safely. The local CSV remains usable when it does not contain `budget_inr`.
+Missing budgets remain unavailable and are reported as "No Budget Configured"; they are not treated as zero. A genuinely configured zero budget remains distinguishable from a missing budget. Planned budget, remaining budget, utilisation, and overall budget totals are only calculated from campaigns with valid budget values. The local CSV remains usable when it does not contain `budget_inr`.
 
 ## Google Sheets integration and local fallback
 

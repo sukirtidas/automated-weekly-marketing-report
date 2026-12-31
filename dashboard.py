@@ -387,16 +387,30 @@ channel_summary = aggregate_by(filtered, ["channel"]).sort_values(
 st.divider()
 st.subheader("Budget Utilisation Analysis")
 
-total_planned_budget = float(
-    budget_analysis["planned_budget_inr"].sum()
-)
 actual_marketing_spend = float(
     budget_analysis["actual_spend_inr"].sum()
 )
-remaining_budget = total_planned_budget - actual_marketing_spend
+configured_budget_mask = budget_analysis["planned_budget_inr"].notna()
+total_planned_budget = float(
+    budget_analysis.loc[
+        configured_budget_mask,
+        "planned_budget_inr",
+    ].sum()
+) if configured_budget_mask.any() else float("nan")
+configured_actual_spend = float(
+    budget_analysis.loc[
+        configured_budget_mask,
+        "actual_spend_inr",
+    ].sum()
+)
+remaining_budget = (
+    total_planned_budget - configured_actual_spend
+    if pd.notna(total_planned_budget)
+    else float("nan")
+)
 overall_budget_utilisation = (
-    actual_marketing_spend / total_planned_budget * 100
-    if total_planned_budget > 0
+    configured_actual_spend / total_planned_budget * 100
+    if pd.notna(total_planned_budget) and total_planned_budget > 0
     else float("nan")
 )
 

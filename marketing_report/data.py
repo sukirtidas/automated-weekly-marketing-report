@@ -75,8 +75,17 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
         if values.dtype == "object":
             values = values.astype("string").str.replace(",", "", regex=False)
         converted = pd.to_numeric(values, errors="coerce")
-        invalid_numeric_values += int(converted.isna().sum())
-        data[column] = converted.fillna(0)
+        if column in OPTIONAL_NUMERIC_COLUMNS:
+            missing_original_values = values.isna()
+            invalid_numeric_values += int(
+                (converted.isna() & ~missing_original_values).sum()
+            )
+        else:
+            invalid_numeric_values += int(converted.isna().sum())
+        if column in OPTIONAL_NUMERIC_COLUMNS:
+            data[column] = converted
+        else:
+            data[column] = converted.fillna(0)
     negative_count_values = int((data[COUNT_COLUMNS] < 0).sum().sum())
     data[COUNT_COLUMNS] = data[COUNT_COLUMNS].clip(lower=0)
 

@@ -73,6 +73,16 @@ def test_cleaning_keeps_optional_budget_column_numeric() -> None:
     assert cleaned["budget_inr"].tolist() == [10000, 12000]
 
 
+def test_cleaning_preserves_missing_optional_budgets() -> None:
+    raw = _example_data().iloc[:2].copy()
+    raw["budget_inr"] = [float("nan"), float("nan")]
+
+    cleaned, quality = clean_marketing_data(raw)
+
+    assert cleaned["budget_inr"].isna().all()
+    assert quality["invalid_numeric_values_filled_with_zero"] == 0
+
+
 def test_campaign_budget_analysis_counts_each_campaign_budget_once() -> None:
     data = _example_data()
     data["budget_inr"] = [100.0, 100.0, 100.0]
@@ -84,6 +94,74 @@ def test_campaign_budget_analysis_counts_each_campaign_budget_once() -> None:
     assert budget.iloc[0]["actual_spend_inr"] == 150
     assert budget.iloc[0]["remaining_budget_inr"] == -50
     assert budget.iloc[0]["budget_utilisation_pct"] == 150
+    assert budget.iloc[0]["budget_status"] == "Budget Exceeded"
+
+
+def test_campaign_budget_analysis_marks_all_missing_budgets_unavailable() -> None:
+    data = _example_data()
+
+    budget = campaign_budget_analysis(data)
+
+    assert len(budget) == 1
+    assert pd.isna(budget.iloc[0]["planned_budget_inr"])
+    assert pd.isna(budget.iloc[0]["remaining_budget_inr"])
+    assert pd.isna(budget.iloc[0]["budget_utilisation_pct"])
+    assert budget.iloc[0]["budget_status"] == "No Budget Configured"
+    assert budget.iloc[0]["actual_spend_inr"] == 150
+
+
+def test_campaign_budget_analysis_handles_some_missing_budgets() -> None:
+    data = _example_data()
+    data = pd.concat([data, data.iloc[[0]].assign(campaign_id="CMP2", campaign_name="Search")])
+    data["budget_inr"] = [100.0, 100.0, 100.0, float("nan")]
+
+    budget = campaign_budget_analysis(data)
+
+    missing = budget.loc[budget["campaign_name"] == "Search"].iloc[0]
+    configured = budget.loc[budget["campaign_name"] == "Email"].iloc[0]
+    assert pd.isna(missing["planned_budget_inr"])
+    assert pd.isna(missing["remaining_budget_inr"])
+    assert pd.isna(missing["budget_utilisation_pct"])
+    assert missing["budget_status"] == "No Budget Configured"
+    assert configured["planned_budget_inr"] == 100
+    assert configured["actual_spend_inr"] == 150
+
+
+def test_campaign_budget_analysis_preserves_configured_zero_budget() -> None:
+    data = _example_data()
+    data["budget_inr"] = 0.0
+
+    budget = campaign_budget_analysis(data)
+
+    assert budget.iloc[0]["planned_budget_inr"] == 0
+    assert budget.iloc[0]["remaining_budget_inr"] == -150
+    assert pd.isna(budget.iloc[0]["budget_utilisation_pct"])
+    assert budget.iloc[0]["budget_status"] == "Budget Exceeded"
+
+
+def test_campaign_budget_analysis_handles_zero_actual_spend() -> None:
+    data = _example_data()
+    data["spend_inr"] = 0.0
+    data["budget_inr"] = 100.0
+
+    budget = campaign_budget_analysis(data)
+
+    assert budget.iloc[0]["actual_spend_inr"] == 0
+    assert budget.iloc[0]["remaining_budget_inr"] == 100
+    assert budget.iloc[0]["budget_utilisation_pct"] == 0
+    assert budget.iloc[0]["budget_status"] == "Budget Not Utilised"
+
+
+def test_campaign_budget_analysis_uses_valid_budget_across_multiple_weeks() -> None:
+    data = _example_data()
+    data["budget_inr"] = [100.0, float("nan"), 120.0]
+
+    budget = campaign_budget_analysis(data)
+
+    assert budget.iloc[0]["planned_budget_inr"] == 120
+    assert budget.iloc[0]["actual_spend_inr"] == 150
+    assert budget.iloc[0]["remaining_budget_inr"] == -30
+    assert budget.iloc[0]["budget_utilisation_pct"] == 125
     assert budget.iloc[0]["budget_status"] == "Budget Exceeded"
 
 
