@@ -44,6 +44,16 @@ def parse_supported_dates(values: pd.Series) -> pd.Series:
     return parsed.dt.normalize()
 
 
+def parse_required_numbers(values: pd.Series) -> pd.Series:
+    """Strip common currency formatting and convert required numeric values."""
+    normalized = values.astype("string").str.strip().str.replace(
+        "₹",
+        "",
+        regex=False,
+    ).str.replace(",", "", regex=False)
+    return pd.to_numeric(normalized, errors="coerce")
+
+
 def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     """Standardise columns and values, dropping unusable rows and exact duplicates."""
     data = raw_data.copy()
@@ -82,30 +92,43 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
     missing_keys |= data[["campaign_id", "channel"]].eq("").any(axis=1)
     data = data.loc[data["date"].notna() & ~missing_keys].copy()
 
-    invalid_numeric_values = 0
-    numeric_columns = NUMERIC_COLUMNS.copy()
-    numeric_columns.extend(
-        column
-        for column in optional_numeric_columns_present
-    )
-    for column in numeric_columns:
-        values = data[column]
-        if values.dtype == "object":
-            values = values.astype("string").str.replace(",", "", regex=False)
-        converted = pd.to_numeric(values, errors="coerce")
-        if column in OPTIONAL_NUMERIC_COLUMNS:
-            missing_original_values = values.isna()
-            invalid_numeric_values += int(
-                (converted.isna() & ~missing_original_values).sum()
-            )
-        else:
-            invalid_numeric_values += int(converted.isna().sum())
-        if column in OPTIONAL_NUMERIC_COLUMNS:
-            data[column] = converted
-        else:
-            data[column] = converted.fillna(0)
-    negative_count_values = int((data[COUNT_COLUMNS] < 0).sum().sum())
-    data[COUNT_COLUMNS] = data[COUNT_COLUMNS].clip(lower=0)
+    converted_required = pd.DataFrame(index=data.index)
+    for column in NUMERIC_COLUMNS:
+        converted_required[column] = parse_required_numbers(data[column])
+
+    invalid_required_mask = converted_required.isna() | converted_required.lt(0)
+    invalid_required_rows = invalid_required_mask.any(axis=1)
+    excluded_required_rows = int(invalid_required_rows.sum())
+
+    converted_optional = pd.DataFrame(index=data.index)
+    for column in optional_numeric_columns_present:
+        converted = parse_required_numbers(data[column])
+        converted_optional[column] = converted.mask(converted.lt(0))
+
+    invalid_optional_rows = pd.Series(False, index=data.index)
+    if optional_numeric_columns_present:
+        normalized_optional = data[optional_numeric_columns_present].astype("string")
+        normalized_optional = normalized_optional.apply(
+            lambda column: column.str.strip()
+        )
+        nonblank_optional = (
+            normalized_optional.notna() & normalized_optional.ne("")
+        ).any(axis=1)
+        invalid_optional_rows = nonblank_optional & converted_optional.isna().any(
+            axis=1
+        )
+        invalid_optional_rows |= converted_optional.lt(0).fillna(False).any(
+            axis=1
+        )
+
+    invalid_optional_values = int(invalid_optional_rows.sum())
+    for column in optional_numeric_columns_present:
+        data[column] = converted_optional[column]
+
+    data = data.loc[~invalid_required_rows].copy()
+    converted_required = converted_required.loc[~invalid_required_rows]
+    for column in NUMERIC_COLUMNS:
+        data[column] = converted_required[column]
 
     for column in TEXT_COLUMNS:
         data[column] = data[column].fillna("Unknown").replace("", "Unknown")
@@ -118,8 +141,8 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
         "input_rows": original_rows,
         "invalid_date_rows": invalid_dates,
         "rows_removed_for_invalid_date_or_key": rows_removed_for_date_or_key,
-        "invalid_numeric_values_filled_with_zero": invalid_numeric_values,
-        "negative_count_values_clipped_to_zero": negative_count_values,
+        "invalid_required_numeric_rows_excluded": excluded_required_rows,
+        "invalid_optional_numeric_values_treated_as_missing": invalid_optional_values,
         "exact_duplicate_rows_removed": exact_duplicates,
         "clean_rows": len(data),
     }

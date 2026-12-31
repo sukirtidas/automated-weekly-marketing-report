@@ -501,11 +501,46 @@ def test_cleaning_normalizes_headers_and_reports_removed_or_fixed_values() -> No
 
     cleaned, quality = clean_marketing_data(raw)
 
-    assert len(cleaned) == 1
-    assert cleaned.iloc[0]["clicks"] == 0
+    assert cleaned.empty
     assert quality["invalid_date_rows"] == 1
     assert quality["rows_removed_for_invalid_date_or_key"] == 1
-    assert quality["invalid_numeric_values_filled_with_zero"] == 1
+    assert quality["invalid_required_numeric_rows_excluded"] == 1
+    assert quality["invalid_optional_numeric_values_treated_as_missing"] == 0
+
+
+def test_cleaning_strips_currency_formatting_and_excludes_bad_required_numbers() -> None:
+    raw = _example_data()
+    raw["spend_inr"] = ["₹1,000", "abc", "100"]
+    raw["revenue_inr"] = ["2,000", "100", "-1"]
+
+    cleaned, quality = clean_marketing_data(raw)
+
+    assert cleaned["spend_inr"].tolist() == [1000]
+    assert cleaned["revenue_inr"].tolist() == [2000]
+    assert quality["invalid_required_numeric_rows_excluded"] == 2
+
+
+def test_cleaning_treats_unreadable_and_negative_budget_as_missing() -> None:
+    raw = _example_data()
+    raw["budget_inr"] = ["₹1,000", "abc", "-50"]
+
+    cleaned, quality = clean_marketing_data(raw)
+
+    assert cleaned["budget_inr"].iloc[0] == 1000
+    assert cleaned["budget_inr"].iloc[1:].isna().all()
+    assert quality["invalid_optional_numeric_values_treated_as_missing"] == 2
+
+
+def test_cleaning_counts_a_row_once_for_multiple_numeric_errors() -> None:
+    raw = _example_data()
+    raw["spend_inr"] = ["abc", "100", "100"]
+    raw["revenue_inr"] = ["-1", "100", "100"]
+    raw["clicks"] = ["bad", "10", "10"]
+
+    cleaned, quality = clean_marketing_data(raw)
+
+    assert len(cleaned) == 2
+    assert quality["invalid_required_numeric_rows_excluded"] == 1
 
 
 def test_cleaning_accepts_iso_and_dmy_dates_with_explicit_formats() -> None:
@@ -555,7 +590,7 @@ def test_cleaning_preserves_missing_optional_budgets() -> None:
     cleaned, quality = clean_marketing_data(raw)
 
     assert cleaned["budget_inr"].isna().all()
-    assert quality["invalid_numeric_values_filled_with_zero"] == 0
+    assert quality["invalid_optional_numeric_values_treated_as_missing"] == 0
 
 
 def test_campaign_budget_analysis_counts_each_campaign_budget_once() -> None:
