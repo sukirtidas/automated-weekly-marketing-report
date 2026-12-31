@@ -14,6 +14,7 @@ from marketing_report.data import (
     load_marketing_data_url,
 )
 from marketing_report.excel_report import add_data_source_to_summary, write_excel_report
+from marketing_report.insights import build_smart_insights, select_distinct_extreme
 from marketing_report.metrics import (
     aggregate_by,
     calculate_metrics,
@@ -521,27 +522,41 @@ def render_weekly_performance_summary(
             format_percent(latest_week["roi_pct"]),
         )
 
-    best_campaign = campaign_summary.sort_values(
-        ["roi_pct", "revenue_inr"],
+    best_campaign = select_distinct_extreme(
+        campaign_summary,
+        "roi_pct",
         ascending=False,
-        na_position="last",
-    ).iloc[0]
-    best_channel = channel_summary.sort_values(
-        ["roi_pct", "revenue_inr"],
+    )
+    best_channel = select_distinct_extreme(
+        channel_summary,
+        "roi_pct",
         ascending=False,
-        na_position="last",
-    ).iloc[0]
+    )
 
-    summary_columns[3].metric(
-        "Top campaign by ROI",
-        str(best_campaign["campaign_name"]),
-    )
-    st.caption(
-        f"Top channel by ROI: **{best_channel['channel']}** "
-        f"({format_percent(best_channel['roi_pct'])}). "
-        f"Top campaign: **{best_campaign['campaign_name']}** "
-        f"({format_percent(best_campaign['roi_pct'])})."
-    )
+    if best_campaign is not None:
+        summary_columns[3].metric(
+            "Top campaign by ROI",
+            str(best_campaign["campaign_name"]),
+        )
+
+    if best_channel is not None:
+        channel_text = (
+            f"Top channel by ROI: **{best_channel['channel']}** "
+            f"({format_percent(best_channel['roi_pct'])})."
+        )
+    else:
+        channel_text = ""
+
+    if best_campaign is not None:
+        campaign_text = (
+            f"Top campaign: **{best_campaign['campaign_name']}** "
+            f"({format_percent(best_campaign['roi_pct'])})."
+        )
+    else:
+        campaign_text = ""
+
+    if channel_text or campaign_text:
+        st.caption(f"{channel_text} {campaign_text}".strip())
 
 
 def render_smart_insights(
@@ -553,37 +568,14 @@ def render_smart_insights(
     st.divider()
     st.subheader("Smart Insights")
 
-    roi_campaigns = campaign_summary.loc[campaign_summary["roi_pct"].notna()]
-    roi_channels = channel_summary.loc[channel_summary["roi_pct"].notna()]
-
-    best_roi_campaign = (
-        roi_campaigns.sort_values(
-            ["roi_pct", "revenue_inr"],
-            ascending=False,
-            na_position="last",
-        ).iloc[0]
-        if not roi_campaigns.empty
-        else None
-    )
-    best_roi_channel = (
-        roi_channels.sort_values(
-            ["roi_pct", "revenue_inr"],
-            ascending=False,
-            na_position="last",
-        ).iloc[0]
-        if not roi_channels.empty
-        else None
-    )
-    highest_revenue_campaign = campaign_summary.sort_values(
-        ["revenue_inr", "roi_pct"],
-        ascending=False,
-        na_position="last",
-    ).iloc[0]
-    highest_spend_campaign = campaign_summary.sort_values(
-        ["spend_inr", "roi_pct"],
-        ascending=False,
-        na_position="last",
-    ).iloc[0]
+    insights = build_smart_insights(metrics, campaign_summary, channel_summary)
+    best_roi_campaign = insights["best_roi_campaign"]
+    best_roi_channel = insights["best_roi_channel"]
+    highest_revenue_campaign = insights["highest_revenue_campaign"]
+    highest_spend_campaign = insights["highest_spend_campaign"]
+    ctr_leader = insights["ctr_leader"]
+    ctr_laggard = insights["ctr_laggard"]
+    roas_leader = insights["roas_leader"]
 
     insight_columns = st.columns(4)
     insight_columns[0].metric(
@@ -600,11 +592,15 @@ def render_smart_insights(
     )
     insight_columns[2].metric(
         "Highest-revenue campaign",
-        str(highest_revenue_campaign["campaign_name"]),
+        str(highest_revenue_campaign["campaign_name"])
+        if highest_revenue_campaign is not None
+        else "No comparison",
     )
     insight_columns[3].metric(
         "Highest-spend campaign",
-        str(highest_spend_campaign["campaign_name"]),
+        str(highest_spend_campaign["campaign_name"])
+        if highest_spend_campaign is not None
+        else "No comparison",
     )
 
     if best_roi_campaign is not None:
@@ -620,51 +616,24 @@ def render_smart_insights(
             f"from **{best_roi_channel['channel']}**."
         )
 
-    st.caption(
-        f"Highest-revenue campaign: "
-        f"**{highest_revenue_campaign['campaign_name']}** "
-        f"({format_currency(highest_revenue_campaign['revenue_inr'])}); "
-        f"highest-spend campaign: "
-        f"**{highest_spend_campaign['campaign_name']}** "
-        f"({format_currency(highest_spend_campaign['spend_inr'])})."
-    )
+    if highest_revenue_campaign is not None:
+        st.caption(
+            f"Highest-revenue campaign: "
+            f"**{highest_revenue_campaign['campaign_name']}** "
+            f"({format_currency(highest_revenue_campaign['revenue_inr'])})."
+        )
+    if highest_spend_campaign is not None:
+        st.caption(
+            f"Highest-spend campaign: "
+            f"**{highest_spend_campaign['campaign_name']}** "
+            f"({format_currency(highest_spend_campaign['spend_inr'])})."
+        )
 
     observation_left, observation_right = st.columns(2)
-    ctr_campaigns = campaign_summary.loc[
-        campaign_summary["impressions"].gt(0)
-        & campaign_summary["ctr_pct"].notna()
-    ]
-    ctr_leader = None
-    ctr_laggard = None
-    if not ctr_campaigns.empty:
-        ctr_leader = ctr_campaigns.sort_values(
-            ["ctr_pct", "clicks"],
-            ascending=False,
-            na_position="last",
-        ).iloc[0]
-        ctr_laggard = ctr_campaigns.sort_values(
-            ["ctr_pct", "clicks"],
-            ascending=True,
-            na_position="last",
-        ).iloc[0]
-
-    roas_channels = channel_summary.loc[
-        channel_summary["spend_inr"].gt(0)
-        & channel_summary["roas"].notna()
-    ]
-    roas_leader = (
-        roas_channels.sort_values(
-            ["roas", "revenue_inr"],
-            ascending=False,
-            na_position="last",
-        ).iloc[0]
-        if not roas_channels.empty
-        else None
-    )
 
     with observation_left:
         st.markdown("**CTR performance observation**")
-        if ctr_campaigns.empty:
+        if ctr_leader is None or ctr_laggard is None:
             st.info(
                 "CTR cannot be calculated for the selected records "
                 "because impressions are zero."
@@ -708,35 +677,8 @@ def render_smart_insights(
             "do not justify their cost."
         )
 
-    suggestions = []
-    if best_roi_campaign is not None:
-        suggestions.append(
-            f"Prioritize **{best_roi_campaign['campaign_name']}** for testing "
-            "and controlled scaling because it has the strongest campaign ROI "
-            f"({format_percent(best_roi_campaign['roi_pct'])})."
-        )
-    if not ctr_campaigns.empty:
-        suggestions.append(
-            f"Review creative, audience, and placement for "
-            f"**{ctr_laggard['campaign_name']}**, which has the lowest campaign "
-            f"CTR ({format_percent(ctr_laggard['ctr_pct'])})."
-        )
-    if roas_leader is not None:
-        suggestions.append(
-            f"Audit spend in lower-performing channels and shift budget toward "
-            f"**{roas_leader['channel']}** if its "
-            f"{format_ratio(roas_leader['roas'])} ROAS remains stable."
-        )
-    suggestions.append(
-        f"Review **{highest_spend_campaign['campaign_name']}**, the "
-        f"highest-spend campaign "
-        f"({format_currency(highest_spend_campaign['spend_inr'])}), "
-        "and require a clear revenue or conversion gain before increasing "
-        "budget."
-    )
-
     st.markdown("**Actionable suggestions**")
-    for suggestion in suggestions:
+    for suggestion in insights["suggestions"]:
         st.write(f"- {suggestion}")
 
 

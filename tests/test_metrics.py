@@ -14,6 +14,7 @@ from marketing_report.data import (
     load_marketing_data_url,
 )
 from marketing_report.excel_report import add_data_source_to_summary, write_excel_report
+from marketing_report.insights import build_smart_insights, select_distinct_extreme
 from marketing_report.metrics import (
     calculate_metrics,
     campaign_budget_analysis,
@@ -123,6 +124,161 @@ def test_calculate_metrics_uses_weighted_conversion_rate_and_roi() -> None:
     assert metrics["revenue_inr"] == 200
     assert metrics["conversion_rate_pct"] == 20
     assert metrics["roi_pct"] == 100
+
+
+def test_smart_insights_do_not_name_extremes_with_one_campaign() -> None:
+    campaign = pd.DataFrame(
+        [{
+            "campaign_name": "Only",
+            "roi_pct": 10.0,
+            "impressions": 100,
+            "ctr_pct": 5.0,
+            "revenue_inr": 100,
+            "spend_inr": 50,
+        }]
+    )
+    channels = pd.DataFrame(
+        [{"channel": "Email", "roi_pct": 10.0, "spend_inr": 50, "roas": 2.0}]
+    )
+
+    insights = build_smart_insights(
+        {"roas": 2.0, "roi_pct": 10.0},
+        campaign,
+        channels,
+    )
+
+    assert insights["best_roi_campaign"] is None
+    assert insights["best_roi_channel"] is None
+    assert insights["ctr_leader"] is None
+    assert insights["ctr_laggard"] is None
+    assert insights["roas_leader"] is None
+    assert insights["highest_revenue_campaign"] is None
+    assert insights["highest_spend_campaign"] is None
+
+
+def test_smart_insights_do_not_name_tied_extremes() -> None:
+    campaigns = pd.DataFrame(
+        [
+            {
+                "campaign_name": "A",
+                "roi_pct": 10.0,
+                "impressions": 100,
+                "ctr_pct": 5.0,
+                "revenue_inr": 100,
+                "spend_inr": 50,
+            },
+            {
+                "campaign_name": "B",
+                "roi_pct": 10.0,
+                "impressions": 100,
+                "ctr_pct": 5.0,
+                "revenue_inr": 100,
+                "spend_inr": 50,
+            },
+        ]
+    )
+    channels = pd.DataFrame(
+        [
+            {"channel": "Email", "roi_pct": 10.0, "spend_inr": 50, "roas": 2.0},
+            {"channel": "Search", "roi_pct": 10.0, "spend_inr": 50, "roas": 2.0},
+        ]
+    )
+
+    insights = build_smart_insights(
+        {"roas": 2.0, "roi_pct": 10.0},
+        campaigns,
+        channels,
+    )
+
+    assert insights["best_roi_campaign"] is None
+    assert insights["best_roi_channel"] is None
+    assert insights["ctr_leader"] is None
+    assert insights["ctr_laggard"] is None
+    assert insights["roas_leader"] is None
+    assert insights["highest_revenue_campaign"] is None
+    assert insights["highest_spend_campaign"] is None
+
+
+def test_weekly_top_campaign_and_channel_require_distinct_comparison() -> None:
+    campaigns = pd.DataFrame(
+        [
+            {"campaign_name": "A", "roi_pct": 10.0, "revenue_inr": 100},
+            {"campaign_name": "B", "roi_pct": 10.0, "revenue_inr": 100},
+        ]
+    )
+    channels = pd.DataFrame(
+        [
+            {"channel": "Email", "roi_pct": 10.0, "revenue_inr": 100},
+            {"channel": "Search", "roi_pct": 10.0, "revenue_inr": 100},
+        ]
+    )
+
+    assert select_distinct_extreme(campaigns, "roi_pct", False) is None
+    assert select_distinct_extreme(channels, "roi_pct", False) is None
+
+
+def test_smart_insights_do_not_scale_negative_roi_campaign() -> None:
+    campaigns = pd.DataFrame(
+        [
+            {
+                "campaign_name": "A",
+                "roi_pct": -10.0,
+                "impressions": 100,
+                "ctr_pct": 5.0,
+                "revenue_inr": 90,
+                "spend_inr": 100,
+            },
+            {
+                "campaign_name": "B",
+                "roi_pct": -20.0,
+                "impressions": 100,
+                "ctr_pct": 4.0,
+                "revenue_inr": 80,
+                "spend_inr": 100,
+            },
+        ]
+    )
+
+    insights = build_smart_insights(
+        {"roas": 0.85, "roi_pct": -15.0},
+        campaigns,
+        pd.DataFrame(),
+    )
+
+    assert not any("controlled scaling" in suggestion for suggestion in insights["suggestions"])
+
+
+def test_smart_insights_do_not_conflict_scale_and_review_for_one_campaign() -> None:
+    campaigns = pd.DataFrame(
+        [
+            {
+                "campaign_name": "A",
+                "roi_pct": 50.0,
+                "impressions": 100,
+                "ctr_pct": 2.0,
+                "revenue_inr": 150,
+                "spend_inr": 100,
+            },
+            {
+                "campaign_name": "B",
+                "roi_pct": 10.0,
+                "impressions": 100,
+                "ctr_pct": 5.0,
+                "revenue_inr": 110,
+                "spend_inr": 100,
+            },
+        ]
+    )
+
+    insights = build_smart_insights(
+        {"roas": 1.3, "roi_pct": 30.0},
+        campaigns,
+        pd.DataFrame(),
+    )
+    suggestions = "\n".join(insights["suggestions"])
+
+    assert "controlled scaling" in suggestions
+    assert "Review creative" not in suggestions
 
 
 def test_completed_weeks_excludes_current_week() -> None:
