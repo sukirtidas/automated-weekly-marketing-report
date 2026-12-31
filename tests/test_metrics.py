@@ -1,7 +1,7 @@
 """Small unit tests for the calculations used by the weekly report."""
 
 import ast
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from types import ModuleType
 
@@ -101,6 +101,51 @@ def _load_dashboard_functions(*names: str) -> dict[str, object]:
         module.__dict__,
     )
     return {name: getattr(module, name) for name in names}
+
+
+def test_dashboard_delta_text_uses_ascii_minus_for_falls() -> None:
+    functions = _load_dashboard_functions("delta_text")
+
+    assert functions["delta_text"](100, 150) == "-50"
+    assert functions["delta_text"](100, 150, currency=True) == "-₹50"
+    assert "\u2212" not in functions["delta_text"](100, 150)
+
+
+def test_completed_trend_rows_excludes_incomplete_ist_week() -> None:
+    module = ModuleType("dashboard_completed_trends")
+    module.__dict__.update(
+        {
+            "pd": pd,
+            "INDIA_TIME_ZONE": pipeline.INDIA_TIME_ZONE,
+            "timedelta": timedelta,
+        }
+    )
+    tree = ast.parse(
+        Path(__file__).resolve().parents[1].joinpath("dashboard.py").read_text()
+    )
+    function = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "completed_trend_rows"
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<dashboard>", "exec"),
+        module.__dict__,
+    )
+
+    weekly = pd.DataFrame(
+        {
+            "week_start": [pd.Timestamp("2026-12-21"), pd.Timestamp("2026-12-28")],
+            "week_end": [pd.Timestamp("2026-12-27"), pd.Timestamp("2027-01-03")],
+        }
+    )
+    completed = module.completed_trend_rows(
+        weekly,
+        as_of=pd.Timestamp("2026-12-31 12:00", tz="Asia/Kolkata"),
+    )
+
+    assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-21")]
 
 
 def _example_data() -> pd.DataFrame:
@@ -510,8 +555,9 @@ def test_dashboard_weekly_summary_handles_no_full_week_without_stopping() -> Non
     module.__dict__.update(
         {
             "pd": pd,
+            "INDIA_TIME_ZONE": pipeline.INDIA_TIME_ZONE,
             "st": FakeStreamlit(),
-            "reporting_week_pair": lambda weekly: (None, None),
+            "reporting_week_pair": lambda weekly, as_of=None: (None, None),
         }
     )
     exec(

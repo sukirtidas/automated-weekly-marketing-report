@@ -1,9 +1,10 @@
 
 """Interactive business analytics dashboard for weekly marketing performance."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import plotly.express as px
@@ -38,6 +39,8 @@ GOOGLE_SHEET_CSV_URL = (
     "1X5ZfE8WmxT0M_mSdPrNg-0E_BX12wCbrtzKa90GMCzk/export?format=csv"
 )
 
+INDIA_TIME_ZONE = ZoneInfo("Asia/Kolkata")
+
 PLOT_LAYOUT = {
     "template": "plotly_white",
     "margin": {"l": 12, "r": 12, "t": 24, "b": 12},
@@ -64,6 +67,18 @@ st.markdown(
         [data-testid="stSidebar"] * { color: #eef4fb; }
         [data-testid="stSidebar"] [data-baseweb="select"] * {
             color: #18283d;
+        }
+        [data-testid="stSidebar"] button {
+            color: #eef4fb;
+            background: #2463eb;
+            border: 1px solid #2463eb;
+        }
+        [data-testid="stSidebar"] button * {
+            color: #eef4fb;
+        }
+        [data-testid="stSidebar"] input {
+            color: #18283d !important;
+            -webkit-text-fill-color: #18283d !important;
         }
         [data-testid="stMetric"] {
             background: #ffffff;
@@ -158,9 +173,9 @@ def delta_text(
     change = current - previous
 
     if currency:
-        return f"{'+' if change >= 0 else '−'}₹{abs(change):,.0f}"
+        return f"{'+' if change >= 0 else '-'}₹{abs(change):,.0f}"
 
-    return f"{'+' if change >= 0 else '−'}{abs(change):,.0f}"
+    return f"{'+' if change >= 0 else '-'}{abs(change):,.0f}"
 
 
 def reporting_week_pair(
@@ -170,6 +185,27 @@ def reporting_week_pair(
     """Select the latest completed week and previous completed week."""
     completed = completed_week_rows(weekly, as_of=as_of)
     return latest_completed_week_pair(completed)
+
+
+def completed_trend_rows(
+    weekly: pd.DataFrame,
+    as_of: pd.Timestamp | None = None,
+) -> pd.DataFrame:
+    """Keep weekly trends ending on or before the latest Sunday in India."""
+    if weekly.empty:
+        return weekly.copy()
+
+    now = (
+        pd.Timestamp.now(tz=INDIA_TIME_ZONE)
+        if as_of is None
+        else pd.Timestamp(as_of)
+    )
+    if now.tzinfo is not None:
+        now = now.tz_convert(INDIA_TIME_ZONE)
+    now = now.tz_localize(None).normalize()
+    current_week_start = now - timedelta(days=int(now.weekday()))
+    last_completed_sunday = current_week_start - timedelta(days=1)
+    return weekly.loc[weekly["week_end"] <= last_completed_sunday].copy()
 
 
 def select_dashboard_source() -> tuple[pd.DataFrame, dict[str, str], bool]:
@@ -468,12 +504,16 @@ def render_weekly_performance_summary(
     weekly: pd.DataFrame,
     campaign_summary: pd.DataFrame,
     channel_summary: pd.DataFrame,
+    filtered: pd.DataFrame | None = None,
 ) -> None:
     """Render the completed-week summary and top campaign/channel."""
     st.divider()
     st.subheader("Weekly performance summary")
 
-    latest_week, previous_week = reporting_week_pair(weekly)
+    latest_week, previous_week = reporting_week_pair(
+        weekly,
+        as_of=pd.Timestamp.now(tz=INDIA_TIME_ZONE).tz_localize(None),
+    )
     if latest_week is None:
         st.info("No full week is available in the selected date range.")
         return
@@ -526,13 +566,28 @@ def render_weekly_performance_summary(
             format_percent(latest_week["roi_pct"]),
         )
 
+    if filtered is not None:
+        latest_week_start = pd.Timestamp(latest_week["week_start"])
+        latest_week_end = pd.Timestamp(latest_week["week_end"])
+        latest_week_rows = filtered.loc[
+            filtered["date"].between(latest_week_start, latest_week_end)
+        ]
+        latest_campaign_summary = aggregate_by(
+            latest_week_rows,
+            ["campaign_name", "channel"],
+        )
+        latest_channel_summary = aggregate_by(latest_week_rows, ["channel"])
+    else:
+        latest_campaign_summary = campaign_summary
+        latest_channel_summary = channel_summary
+
     best_campaign = select_distinct_extreme(
-        campaign_summary,
+        latest_campaign_summary,
         "roi_pct",
         ascending=False,
     )
     best_channel = select_distinct_extreme(
-        channel_summary,
+        latest_channel_summary,
         "roi_pct",
         ascending=False,
     )
@@ -704,11 +759,17 @@ def render_charts_and_comparisons(
     st.divider()
     st.subheader("Weekly trends")
 
+    completed_trends = completed_trend_rows(weekly)
+    st.caption(
+        "Weeks shown have finished in Asia/Kolkata; the current incomplete week "
+        "is excluded."
+    )
+
     trend_left, trend_right = st.columns(2)
     with trend_left:
         st.markdown("**Revenue by week**")
         figure = px.line(
-            weekly,
+            completed_trends,
             x="week_start",
             y="revenue_inr",
             markers=True,
@@ -721,7 +782,7 @@ def render_charts_and_comparisons(
     with trend_right:
         st.markdown("**Conversions by week**")
         figure = px.line(
-            weekly,
+            completed_trends,
             x="week_start",
             y="conversions",
             markers=True,
@@ -1039,6 +1100,7 @@ render_weekly_performance_summary(
     full_weeks,
     campaign_summary,
     channel_summary,
+    filtered,
 )
 
 
