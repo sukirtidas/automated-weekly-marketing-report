@@ -20,6 +20,7 @@ from marketing_report.metrics import (
     campaign_budget_analysis,
     completed_week_rows,
     compare_latest_weeks,
+    full_week_rows,
     latest_completed_week_pair,
     weekly_performance,
 )
@@ -469,8 +470,8 @@ def render_weekly_performance_summary(
 
     latest_week, previous_week = reporting_week_pair(weekly)
     if latest_week is None:
-        st.info("No weekly reporting period is available.")
-        st.stop()
+        st.info("No full week is available in the selected date range.")
+        return
 
     st.caption(
         f"Latest completed week in the selected range: "
@@ -1042,6 +1043,13 @@ render_kpis(metrics)
 # Weekly and campaign summaries
 weekly = weekly_performance(filtered)
 weekly["week_label"] = weekly["week_start"].dt.strftime("%d %b %Y")
+full_weeks = full_week_rows(
+    weekly,
+    start_date,
+    end_date,
+    data["date"].min(),
+    data["date"].max(),
+)
 
 campaign_summary = aggregate_by(
     filtered,
@@ -1073,7 +1081,7 @@ channel_summary = aggregate_by(filtered, ["channel"]).sort_values(
 
 # Weekly performance summary
 render_weekly_performance_summary(
-    weekly,
+    full_weeks,
     campaign_summary,
     channel_summary,
 )
@@ -1109,7 +1117,7 @@ render_excel_export(
     remaining_budget,
     overall_budget_utilisation,
     source_metadata,
-    weekly,
+    full_weeks,
     campaign_summary,
     channel_summary,
     filtered,

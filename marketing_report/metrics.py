@@ -234,6 +234,31 @@ def completed_week_rows(
     return complete if not complete.empty else weekly.tail(1).copy()
 
 
+def full_week_rows(
+    weekly: pd.DataFrame,
+    period_start: pd.Timestamp,
+    period_end: pd.Timestamp,
+    data_start: pd.Timestamp,
+    data_end: pd.Timestamp,
+) -> pd.DataFrame:
+    """Keep weeks cut by a narrowed filter out of selected reporting periods."""
+    if weekly.empty:
+        return weekly.copy()
+
+    start = pd.Timestamp(period_start).normalize()
+    end = pd.Timestamp(period_end).normalize()
+    earliest = pd.Timestamp(data_start).normalize()
+    latest = pd.Timestamp(data_end).normalize()
+
+    keep = pd.Series(True, index=weekly.index)
+    if start > earliest:
+        keep &= weekly["week_start"] >= start
+    if end < latest:
+        keep &= weekly["week_end"] <= end
+
+    return weekly.loc[keep].copy()
+
+
 def latest_completed_week_pair(
     weekly: pd.DataFrame,
 ) -> tuple[pd.Series | None, pd.Series | None]:

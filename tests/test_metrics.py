@@ -17,6 +17,7 @@ from marketing_report.metrics import (
     calculate_metrics,
     campaign_budget_analysis,
     completed_week_rows,
+    full_week_rows,
     latest_completed_week_pair,
     weekly_performance,
 )
@@ -191,6 +192,131 @@ def test_completed_week_rows_returns_latest_available_week_without_history() -> 
     completed = completed_week_rows(weeks, as_of=pd.Timestamp("2026-12-21"))
 
     assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-21")]
+
+
+def test_full_week_rows_excludes_weeks_cut_by_selected_dates() -> None:
+    weekly = pd.DataFrame(
+        {
+            "week_start": [
+                pd.Timestamp("2026-12-14"),
+                pd.Timestamp("2026-12-21"),
+                pd.Timestamp("2026-12-28"),
+            ],
+            "week_end": [
+                pd.Timestamp("2026-12-20"),
+                pd.Timestamp("2026-12-27"),
+                pd.Timestamp("2027-01-03"),
+            ],
+        }
+    )
+
+    full = full_week_rows(
+        weekly,
+        pd.Timestamp("2026-12-21"),
+        pd.Timestamp("2026-12-23"),
+        pd.Timestamp("2026-12-14"),
+        pd.Timestamp("2027-01-03"),
+    )
+
+    assert full.empty
+
+
+def test_full_week_rows_keeps_only_weeks_fully_inside_selected_dates() -> None:
+    weekly = pd.DataFrame(
+        {
+            "week_start": [
+                pd.Timestamp("2026-12-14"),
+                pd.Timestamp("2026-12-21"),
+                pd.Timestamp("2026-12-28"),
+            ],
+            "week_end": [
+                pd.Timestamp("2026-12-20"),
+                pd.Timestamp("2026-12-27"),
+                pd.Timestamp("2027-01-03"),
+            ],
+        }
+    )
+
+    full = full_week_rows(
+        weekly,
+        pd.Timestamp("2026-12-14"),
+        pd.Timestamp("2026-12-27"),
+        pd.Timestamp("2026-12-14"),
+        pd.Timestamp("2027-01-03"),
+    )
+
+    assert full["week_start"].tolist() == [
+        pd.Timestamp("2026-12-14"),
+        pd.Timestamp("2026-12-21"),
+    ]
+
+
+def test_full_week_rows_keeps_week_at_untouched_dataset_end() -> None:
+    weekly = pd.DataFrame(
+        {
+            "week_start": [pd.Timestamp("2026-12-21")],
+            "week_end": [pd.Timestamp("2026-12-27")],
+        }
+    )
+
+    full = full_week_rows(
+        weekly,
+        pd.Timestamp("2026-12-21"),
+        pd.Timestamp("2026-12-26"),
+        pd.Timestamp("2026-12-21"),
+        pd.Timestamp("2026-12-26"),
+    )
+    completed = completed_week_rows(full, as_of=pd.Timestamp("2026-12-31"))
+
+    assert full["week_start"].tolist() == [pd.Timestamp("2026-12-21")]
+    assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-21")]
+
+
+def test_dashboard_weekly_summary_handles_no_full_week_without_stopping() -> None:
+    dashboard_path = Path(__file__).resolve().parents[1] / "dashboard.py"
+    tree = ast.parse(dashboard_path.read_text())
+    function = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "render_weekly_performance_summary"
+    )
+
+    messages: list[str] = []
+
+    class FakeStreamlit:
+        def divider(self) -> None:
+            pass
+
+        def subheader(self, text: str) -> None:
+            pass
+
+        def info(self, text: str) -> None:
+            messages.append(text)
+
+        def stop(self) -> None:
+            raise AssertionError("Dashboard should continue when no full week remains.")
+
+    module = ModuleType("dashboard_weekly_summary")
+    module.__dict__.update(
+        {
+            "pd": pd,
+            "st": FakeStreamlit(),
+            "reporting_week_pair": lambda weekly: (None, None),
+        }
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), dashboard_path, "exec"),
+        module.__dict__,
+    )
+
+    module.render_weekly_performance_summary(
+        pd.DataFrame(),
+        pd.DataFrame(),
+        pd.DataFrame(),
+    )
+
+    assert messages == ["No full week is available in the selected date range."]
 
 
 def test_latest_completed_week_pair_handles_empty_and_single_week() -> None:
