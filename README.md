@@ -1,86 +1,358 @@
-# automated-weekly-marketing-report
+# Automated Weekly Marketing Report
 
-An automated weekly marketing campaign performance reporting pipeline using Python, Streamlit and GitHub Actions.
+[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-Automation-2088FF?logo=github-actions&logoColor=white)](https://github.com/features/actions)
+[![License](https://img.shields.io/badge/License-Not_Specified-lightgrey)](#)
 
-A beginner-friendly Python pipeline that cleans the existing campaign CSV, calculates weekly business metrics, writes formatted Excel workbooks, and serves an interactive Streamlit dashboard.
+An end-to-end Python project for cleaning marketing campaign data, analysing weekly performance, visualising results, and producing formatted Excel reports. It combines an interactive Streamlit dashboard with a scheduled GitHub Actions reporting pipeline.
 
-## What was inspected
+**Live dashboard:** [automated-marketing-report.streamlit.app](https://automated-marketing-report.streamlit.app/)
 
-The project uses the existing `weekly_marketing_campaign_dataset.csv` without replacing it. Its columns are `date`, `campaign_id`, `campaign_name`, `channel`, `campaign_type`, `impressions`, `clicks`, `leads`, `conversions`, `engagements`, `spend_inr`, and `revenue_inr`. At inspection, it contained 900 rows from 2026-07-01 through 2026-12-27, five campaigns, all 12 fields populated, and no duplicate date/campaign pairs.
+**Repository:** [github.com/sukirtidas/automated-weekly-marketing-report](https://github.com/sukirtidas/automated-weekly-marketing-report)
 
-## Project layout
+> This repository uses demonstration campaign data. It does not represent real business performance or a live advertising account.
 
-- `main.py` — command-line entry point for generating the report.
-- `marketing_report/data.py` — validates required columns, parses dates/numbers, fills invalid numeric values with zero, clips negative count metrics to zero, and removes invalid-key/date rows and exact duplicates.
-- `marketing_report/metrics.py` — calculates totals, conversion rate, ROI, Monday-to-Sunday summaries, and week-over-week changes.
-- `marketing_report/excel_report.py` — writes and formats the Excel workbook.
-- `marketing_report/pipeline.py` — connects data loading, calculations, rankings, and report creation.
-- `dashboard.py` — interactive Streamlit dashboard with date, channel, and campaign filters plus Plotly charts.
-- `.github/workflows/weekly-report.yml` — scheduled Monday workflow with a manual run option.
-- `reports/` — generated Excel reports.
-- `tests/` — calculation tests run locally and by GitHub Actions.
+## Project overview
 
-## Metric definitions
+Automated Weekly Marketing Report turns campaign-level marketing records into a reusable reporting workflow. The project:
 
-- **Conversion rate** = total conversions ÷ total clicks × 100. It is calculated after summing the data, so it is a weighted rate.
-- **ROI** = (total revenue − total marketing spend) ÷ total marketing spend × 100.
-- A rate is left blank when its denominator is zero.
-- Weeks run Monday through Sunday. By default, the pipeline reports the most recent week that ended before the current Monday so a partial current week is not compared with a full one. If the CSV has no completed week yet, the latest available week is used.
-- Campaigns and channels are ranked primarily by ROI, with revenue used as a tie-breaker. Both values remain visible in the workbook and dashboard.
+- Cleans and validates source data.
+- Calculates marketing performance metrics and weekly summaries.
+- Provides interactive campaign, channel, and date filtering.
+- Highlights budget utilisation at campaign level.
+- Generates formatted Excel workbooks for reporting and sharing.
+- Runs automatically every Monday through GitHub Actions.
 
-## Set up locally (Windows PowerShell)
+The dashboard and the Excel pipeline use the same core cleaning and calculation modules, keeping metric definitions consistent across both outputs.
 
-1. Create and activate a virtual environment:
+## Key features
 
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+- Google Sheets live CSV integration.
+- Local CSV fallback for offline or unconfigured environments.
+- Interactive Streamlit dashboard with Plotly charts.
+- Date range, campaign type, marketing channel, and campaign filters.
+- Ten primary KPI cards plus conversion-rate reporting.
+- Weekly performance comparisons and Monday-to-Sunday summaries.
+- Campaign and channel rankings.
+- Smart Insights with leaders, observations, warnings, and actionable suggestions.
+- Campaign-level budget utilisation analysis.
+- Budget planned-versus-actual spend chart.
+- Formatted Excel downloads and GitHub Actions artifacts.
+- Automated tests for cleaning and calculation behavior.
 
-2. Install the packages listed in `requirements.txt`:
+## Technologies used
 
-   ```powershell
-   py -m pip install -r requirements.txt
-   ```
+| Technology | Purpose |
+| --- | --- |
+| Python 3.11 | Core programming language |
+| Pandas | CSV loading, cleaning, aggregation, and analysis |
+| Streamlit | Interactive web dashboard |
+| Plotly Express | Interactive charts |
+| OpenPyXL | Formatted Excel workbook generation |
+| Pytest | Automated tests |
+| GitHub Actions | Scheduled report generation and artifact upload |
 
-3. Generate the Excel report:
+## Project architecture
 
-   ```powershell
-   py main.py
-   ```
+```text
+automated-weekly-marketing-report/
+├── .github/
+│   └── workflows/
+│       └── weekly-report.yml    # Scheduled and manual report workflow
+├── marketing_report/
+│   ├── data.py                  # CSV loading, validation, and cleaning
+│   ├── excel_report.py          # Excel workbook creation and styling
+│   ├── metrics.py               # KPI, ranking, weekly, and budget calculations
+│   └── pipeline.py              # End-to-end report orchestration
+├── reports/                     # Generated dated and latest reports
+├── tests/
+│   └── test_metrics.py          # Calculation and integration-focused tests
+├── dashboard.py                 # Streamlit dashboard
+├── main.py                      # Command-line report entry point
+├── requirements.txt             # Python dependencies
+└── weekly_marketing_campaign_dataset.csv
+```
 
-   The pipeline writes a dated workbook (for example `reports/weekly_marketing_report_2026-12-27.xlsx`) and refreshes `reports/latest_weekly_marketing_report.xlsx`. The workbook contains Summary, Week Comparison, Weekly Trend, Campaigns, Channels, Data Quality, and Cleaned Data sheets.
+### Data flow
 
-4. Start the interactive dashboard:
+```text
+Google Sheets CSV export or local demonstration CSV
+                         │
+                         ▼
+            cleaning and validation
+                         │
+          ┌──────────────┴──────────────┐
+          ▼                             ▼
+   Streamlit dashboard          reporting pipeline
+          │                             │
+          ▼                             ▼
+ interactive analysis          formatted Excel reports
+```
 
-   ```powershell
-   py -m streamlit run dashboard.py
-   ```
+## Dashboard features
 
-5. Run the tests:
+The Streamlit dashboard supports source selection and interactive filtering by:
 
-   ```powershell
-   py -m pytest -q
-   ```
+- Reporting date range
+- Campaign type
+- Marketing channel
+- Campaign name
 
-You can point the command-line report at another file or output folder with `py main.py --input path\to\data.csv --output-dir reports`.
+The dashboard includes:
 
-## GitHub Actions weekly automation
+- Key performance indicators
+- Budget utilisation analysis
+- Weekly performance summary
+- Smart Insights
+- Weekly revenue and conversion trends
+- Revenue comparisons by campaign and marketing channel
+- Campaign, channel, weekly, and source-record tables
+- Filtered Excel report download
 
-The workflow is scheduled for every Monday at **03:30 UTC** (**09:00 IST**, UTC+05:30) and can also be run manually from the repository's Actions tab. It installs every dependency from `requirements.txt`, runs the tests, generates the dated and latest Excel workbooks in `reports/`, uploads both as a downloadable Actions artifact (kept for 30 days), and commits changed workbooks back into the repository.
+### KPI cards
 
-To enable scheduled runs, push this project and the dataset to a GitHub repository, ensure Actions are enabled, and allow the workflow to write repository contents (Repository Settings → Actions → General → Workflow permissions → Read and write permissions). Scheduled workflows must be on the repository's default branch. GitHub cron schedules can be delayed during high load, so 09:00 IST is the requested schedule, not a guaranteed start minute. The workflow configuration is present locally, but automatic Monday execution is **not confirmed until it has run successfully in GitHub Actions**.
+The dashboard displays:
 
-### Test the workflow on GitHub
+1. Total revenue
+2. Marketing spend
+3. Clicks
+4. Leads
+5. Conversions
+6. ROI
+7. CTR
+8. CPC
+9. CPL
+10. ROAS
 
-1. Commit and push the project, including `.github/workflows/weekly-report.yml`, `requirements.txt`, `main.py`, `marketing_report/`, the CSV, and `reports/`, to GitHub's default branch.
-2. In the repository, open **Actions** and select **Weekly marketing report**. If prompted, enable GitHub Actions for the repository.
-3. Select **Run workflow**, choose the branch, and start the run. This invokes the same `workflow_dispatch` pipeline used by the Monday schedule.
-4. Open the run and confirm that dependency installation, tests, report generation, artifact upload, and repository save steps succeeded. The generation log lists the `.xlsx` files created under `reports/`.
-5. In the run's **Artifacts** section, download `weekly-marketing-report-<run number>` and verify that it contains the dated report and `latest_weekly_marketing_report.xlsx`. The artifact expires after 30 days. If repository write permissions are enabled, also check that the generated workbooks were committed to `reports/`.
+It also reports conversion rate alongside the KPI section.
 
-The workflow prints progress and reports failures as GitHub Actions errors. The Python entry point logs a traceback and exits non-zero if report generation fails, which marks the job as failed.
+### Metric definitions
 
-The workflow intentionally commits generated report workbooks to the repository. Keep the source dataset in the repository or modify the workflow to retrieve it from a secure storage service before using this in production.
+- **CTR** = clicks ÷ impressions × 100
+- **Conversion rate** = conversions ÷ clicks × 100
+- **CPC** = marketing spend ÷ clicks
+- **CPL** = marketing spend ÷ leads
+- **ROAS** = revenue ÷ marketing spend
+- **ROI** = (revenue − marketing spend) ÷ marketing spend × 100
 
-The scheduled workflow processes the CSV that is present in the repository at run time; it does not fetch new campaign data from an advertising platform. To get new weekly figures, update/replace the CSV (without changing its required columns) before the scheduled run, or extend the workflow with an authenticated data-export step for your marketing systems.
+Undefined rates are displayed as unavailable when a denominator is zero.
+
+### Smart Insights
+
+Smart Insights identifies:
+
+- The campaign with the strongest ROI
+- The channel with the strongest ROI
+- The highest-revenue campaign
+- The highest-spend campaign
+- Highest and lowest campaign CTR
+- Strongest channel ROAS
+- Negative overall ROI warnings
+- Actionable optimization suggestions
+
+## Budget Utilisation Analysis
+
+When `budget_inr` is available, the dashboard calculates budget metrics at campaign level.
+
+### Budget KPIs
+
+- Total planned budget
+- Actual marketing spend
+- Remaining budget
+- Budget utilisation percentage
+
+The formulas are:
+
+- **Remaining budget** = planned budget − actual spend
+- **Budget utilisation** = (actual spend ÷ planned budget) × 100
+
+Campaign-level outputs include:
+
+- Campaign name
+- Planned budget
+- Actual spend
+- Remaining budget
+- Budget utilisation percentage
+- Budget status
+
+Supported statuses are:
+
+- **Within Budget**
+- **Budget Exceeded**
+- **Budget Not Utilised**
+
+The campaign table is accompanied by a grouped chart comparing planned budget and actual spend. Because daily campaign records can contain the same planned budget repeatedly, planned budgets are consolidated once per campaign before totals are calculated.
+
+Missing or zero budgets are handled safely. The local CSV remains usable when it does not contain `budget_inr`.
+
+## Google Sheets integration and local fallback
+
+The dashboard can read campaign data from the configured Google Sheets CSV export. The reporting pipeline uses the `GOOGLE_SHEET_CSV_URL` environment variable.
+
+For a Google Sheets CSV export, configure:
+
+```text
+GOOGLE_SHEET_CSV_URL=https://docs.google.com/spreadsheets/d/1X5ZfE8WmxT0M_mSdPrNg-0E_BX12wCbrtzKa90GMCzk/export?format=csv
+```
+
+The pipeline applies the following source behavior:
+
+1. An explicit `--input` file takes priority.
+2. Otherwise, it uses `GOOGLE_SHEET_CSV_URL` when configured.
+3. If the Google Sheets request or data processing fails, it falls back to `weekly_marketing_campaign_dataset.csv`.
+4. If neither source produces valid data, report generation fails rather than creating a misleading report.
+
+Numeric fields, including comma-formatted values such as `10,000`, are converted to numeric types before analysis.
+
+## Excel report contents
+
+The pipeline writes a dated workbook and refreshes `reports/latest_weekly_marketing_report.xlsx`.
+
+The Excel workbook contains:
+
+| Sheet | Contents |
+| --- | --- |
+| Summary | Reporting period, generation time, and key totals |
+| Week Comparison | Current-versus-previous week metrics |
+| Weekly Trend | Monday-to-Sunday performance |
+| Campaigns | Campaign ranking and performance metrics |
+| Channels | Channel ranking and performance metrics |
+| Budget Utilisation | Campaign budget, spend, remaining budget, utilisation, and status |
+| Data Quality | Cleaning counts and validation summary |
+| Cleaned Data | Validated source records used for the report |
+
+Workbook sheets include formatted headers, filters, frozen panes, and appropriate INR and percentage number formats.
+
+## Installation and setup
+
+### Prerequisites
+
+- Python 3.11 or newer
+- `pip`
+- Git
+
+### Clone the repository
+
+```bash
+git clone https://github.com/sukirtidas/automated-weekly-marketing-report.git
+cd automated-weekly-marketing-report
+```
+
+### Create a virtual environment
+
+Linux or macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Windows PowerShell:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Configure Google Sheets
+
+Set `GOOGLE_SHEET_CSV_URL` only if live Google Sheets loading is required:
+
+Linux or macOS:
+
+```bash
+export GOOGLE_SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/1X5ZfE8WmxT0M_mSdPrNg-0E_BX12wCbrtzKa90GMCzk/export?format=csv"
+```
+
+Windows PowerShell:
+
+```powershell
+$env:GOOGLE_SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/1X5ZfE8WmxT0M_mSdPrNg-0E_BX12wCbrtzKa90GMCzk/export?format=csv"
+```
+
+If the variable is not set, the reporting pipeline uses the local demonstration CSV.
+
+## Run the dashboard locally
+
+From the project root:
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+Streamlit will print a local URL, normally `http://localhost:8501`. Use the sidebar to select Google Sheets or the local CSV backup and apply dashboard filters.
+
+## Generate reports locally
+
+Using the configured Google Sheets URL or local fallback:
+
+```bash
+python main.py
+```
+
+Using a specific local CSV:
+
+```bash
+python main.py --input path/to/campaign-data.csv
+```
+
+Using a custom output directory:
+
+```bash
+python main.py --output-dir reports
+```
+
+## Run tests
+
+```bash
+python -m pytest -q
+```
+
+## GitHub Actions automation
+
+The existing workflow at [`.github/workflows/weekly-report.yml`](.github/workflows/weekly-report.yml):
+
+- Runs every Monday at **03:30 UTC**, corresponding to **09:00 AM IST**.
+- Supports manual runs through `workflow_dispatch`.
+- Sets up Python 3.11 and installs project dependencies.
+- Runs the pytest suite.
+- Passes `GOOGLE_SHEET_CSV_URL` from GitHub repository variables.
+- Uses the local CSV if the variable is absent or Google Sheets loading fails.
+- Generates dated and latest Excel workbooks.
+- Uploads reports as GitHub Actions artifacts.
+- Saves generated workbooks back to `reports/` when changes are produced.
+
+GitHub Actions cron schedules are requested times and may begin slightly later during periods of high platform load.
+
+### Required GitHub repository configuration
+
+To use the live Google Sheet in automation:
+
+1. Open **Settings → Secrets and variables → Actions → Variables**.
+2. Create a repository variable named `GOOGLE_SHEET_CSV_URL`.
+3. Set its value to the Google Sheets CSV export URL.
+4. Confirm that repository Actions and workflow write permissions are enabled.
+
+The workflow can still run without the repository variable by using the checked-in local demonstration CSV.
+
+### Manual workflow run
+
+1. Open the repository's **Actions** tab.
+2. Select **Weekly marketing report**.
+3. Choose **Run workflow**.
+4. Select the branch and start the run.
+
+Artifacts are uploaded as `weekly-marketing-report-<run number>` and retained for 30 days.
+
+## Demonstration data
+
+The repository includes `weekly_marketing_campaign_dataset.csv` as a demonstration dataset. Replace or update it only if you intend to use different campaign records, and preserve the required source columns and data format.
+
+The project does not contain credentials or hardcoded authentication secrets.
