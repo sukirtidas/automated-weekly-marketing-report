@@ -5,13 +5,15 @@ from pytest import MonkeyPatch
 
 from marketing_report.data import clean_marketing_data
 from marketing_report.data import load_marketing_data_url
+from marketing_report.excel_report import add_data_source_to_summary
+from marketing_report.excel_report import write_excel_report
 from marketing_report.metrics import (
     calculate_metrics,
     campaign_budget_analysis,
     completed_week_rows,
     weekly_performance,
 )
-from marketing_report.pipeline import load_report_source
+from marketing_report.pipeline import load_report_source, run_pipeline
 
 
 def _example_data() -> pd.DataFrame:
@@ -219,3 +221,168 @@ def test_pipeline_falls_back_to_local_csv_when_google_sheets_fails(
     assert calls[0] == "https://example.test/export.csv"
     assert calls[1].endswith("weekly_marketing_campaign_dataset.csv")
     assert loaded["budget_inr"].tolist() == [10000.0] * len(fallback_data)
+
+
+def test_excel_report_tracks_google_sheets_source(
+    tmp_path: object,
+    monkeypatch: MonkeyPatch,
+) -> None:
+    from openpyxl import load_workbook
+
+    source_url = "https://example.test/sheet.csv"
+    source_data = _example_data()
+    source_data["budget_inr"] = [100.0, 100.0, 100.0]
+    source_data, _ = clean_marketing_data(source_data)
+
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data_url",
+        lambda url: (source_data, {}),
+    )
+
+    dated_path, _ = run_pipeline(
+        output_dir=tmp_path,
+        as_of=pd.Timestamp("2026-12-29"),
+        google_sheet_csv_url=source_url,
+    )
+
+    workbook = load_workbook(dated_path, read_only=True, data_only=True)
+    summary = {
+        row[0]: row[1]
+        for row in workbook["Summary"].iter_rows(min_row=2, values_only=True)
+    }
+    workbook.close()
+
+    assert summary["Data Source"] == "Google Sheets (Live Data)"
+    assert summary["Data Source Location"] == source_url
+
+
+def test_excel_report_tracks_local_csv_source(
+    tmp_path: object,
+) -> None:
+    from openpyxl import load_workbook
+
+    source_data = _example_data()
+    source_data["budget_inr"] = [100.0, 100.0, 100.0]
+    source_path = tmp_path / "local_marketing.csv"
+    source_data.to_csv(source_path, index=False)
+
+    dated_path, _ = run_pipeline(
+        input_path=source_path,
+        output_dir=tmp_path,
+        as_of=pd.Timestamp("2026-12-29"),
+    )
+
+    workbook = load_workbook(dated_path, read_only=True, data_only=True)
+    summary = {
+        row[0]: row[1]
+        for row in workbook["Summary"].iter_rows(min_row=2, values_only=True)
+    }
+    workbook.close()
+
+    assert summary["Data Source"] == "Local CSV (Backup Data)"
+    assert summary["Data Source Location"] == str(source_path)
+
+
+def test_pipeline_google_sheets_fallback_tracks_local_csv_source(
+    tmp_path: object,
+    monkeypatch: MonkeyPatch,
+) -> None:
+    from openpyxl import load_workbook
+
+    source_url = "https://example.test/sheet.csv"
+    local_path = tmp_path / "weekly_marketing_campaign_dataset.csv"
+    local_data = _example_data()
+    local_data["budget_inr"] = [100.0, 100.0, 100.0]
+    local_data.to_csv(local_path, index=False)
+
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data_url",
+        lambda url: (_ for _ in ()).throw(OSError("live source failed")),
+    )
+    monkeypatch.setattr(
+        "marketing_report.pipeline.DEFAULT_DATA_PATH",
+        local_path,
+    )
+
+    dated_path, _ = run_pipeline(
+        output_dir=tmp_path,
+        as_of=pd.Timestamp("2026-12-29"),
+        google_sheet_csv_url=source_url,
+    )
+
+    workbook = load_workbook(dated_path, read_only=True, data_only=True)
+    summary = {
+        row[0]: row[1]
+        for row in workbook["Summary"].iter_rows(min_row=2, values_only=True)
+    }
+    workbook.close()
+
+    assert summary["Data Source"] == "Local CSV (Backup Data)"
+    assert summary["Data Source Location"] == local_path.name
+
+
+def test_dashboard_excel_export_uses_loader_source_metadata(
+    tmp_path: object,
+) -> None:
+    from openpyxl import load_workbook
+
+    source = {
+        "name": "Google Sheets (Live Data)",
+        "location": "https://example.test/dashboard-sheet.csv",
+    }
+    base_summary = pd.DataFrame(
+        [{"item": "Report period start", "value": "2026-12-21"}]
+    )
+    summary = add_data_source_to_summary(base_summary, source)
+    output_path = tmp_path / "dashboard.xlsx"
+
+    write_excel_report(
+        output_path,
+        summary,
+        pd.DataFrame(),
+        pd.DataFrame(),
+        pd.DataFrame(),
+        pd.DataFrame(),
+        pd.DataFrame(),
+        {},
+    )
+
+    workbook = load_workbook(output_path, read_only=True, data_only=True)
+    generated_summary = {
+        row[0]: row[1]
+        for row in workbook["Summary"].iter_rows(min_row=2, values_only=True)
+    }
+    workbook.close()
+
+    assert generated_summary["Data Source"] == source["name"]
+    assert generated_summary["Data Source Location"] == source["location"]
+
+
+def test_report_generation_preserves_all_excel_worksheets(
+    tmp_path: object,
+) -> None:
+    from openpyxl import load_workbook
+
+    source_data = _example_data()
+    source_data["budget_inr"] = [100.0, 100.0, 100.0]
+    source_path = tmp_path / "local_marketing.csv"
+    source_data.to_csv(source_path, index=False)
+
+    dated_path, _ = run_pipeline(
+        input_path=source_path,
+        output_dir=tmp_path,
+        as_of=pd.Timestamp("2026-12-29"),
+    )
+
+    workbook = load_workbook(dated_path, read_only=True)
+    assert workbook.sheetnames == [
+        "Summary",
+        "Week Comparison",
+        "Weekly Trend",
+        "Campaigns",
+        "Channels",
+        "Budget Utilisation",
+        "Data Quality",
+        "Cleaned Data",
+    ]
+    workbook.close()

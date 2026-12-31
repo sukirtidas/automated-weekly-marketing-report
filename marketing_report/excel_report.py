@@ -16,6 +16,35 @@ CURRENCY_COLUMNS = {
 PERCENT_COLUMNS = {"conversion_rate_pct", "roi_pct", "change_pct"}
 
 
+def add_data_source_to_summary(
+    summary: pd.DataFrame,
+    source: dict[str, str],
+) -> pd.DataFrame:
+    """Add actual loading-source metadata to an Excel Summary table."""
+    result = summary.copy()
+    source_rows = pd.DataFrame(
+        [
+            {"item": "Data Source", "value": source["name"]},
+            {"item": "Data Source Location", "value": source["location"]},
+        ]
+    )
+    source_rows = source_rows.set_index("item")
+    result = result.set_index("item")
+    result = result.drop(
+        index=["Data Source", "Data Source Location"],
+        errors="ignore",
+    )
+    insert_at = min(3, len(result))
+    result = pd.concat(
+        [
+            result.iloc[:insert_at],
+            source_rows,
+            result.iloc[insert_at:],
+        ]
+    )
+    return result.reset_index()
+
+
 def _style_workbook(path: Path) -> None:
     """Apply readable headers, filters, frozen panes, and basic number formats."""
     from openpyxl import load_workbook

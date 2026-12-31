@@ -9,6 +9,7 @@ import pandas as pd
 
 from .data import load_marketing_data, load_marketing_data_url
 from .excel_report import write_excel_report
+from .excel_report import add_data_source_to_summary
 from .metrics import (
     aggregate_by,
     calculate_metrics,
@@ -25,13 +26,19 @@ DEFAULT_REPORTS_DIR = PROJECT_ROOT / "reports"
 LOGGER = logging.getLogger(__name__)
 
 
-def load_report_source(
+def _load_report_source_with_metadata(
     input_path: str | Path | None = None,
     google_sheet_csv_url: str | None = None,
-) -> tuple[pd.DataFrame, dict[str, int]]:
+) -> tuple[pd.DataFrame, dict[str, int], dict[str, str]]:
     """Load explicit input, configured Google Sheets data, or local fallback."""
     if input_path:
-        return load_marketing_data(input_path)
+        return (
+            *load_marketing_data(input_path),
+            {
+                "name": "Local CSV (Backup Data)",
+                "location": str(Path(input_path)),
+            },
+        )
 
     configured_sheet_url = (
         google_sheet_csv_url
@@ -42,7 +49,13 @@ def load_report_source(
     if configured_sheet_url:
         try:
             LOGGER.info("Loading live campaign data from Google Sheets.")
-            return load_marketing_data_url(configured_sheet_url)
+            return (
+                *load_marketing_data_url(configured_sheet_url),
+                {
+                    "name": "Google Sheets (Live Data)",
+                    "location": configured_sheet_url,
+                },
+            )
         except Exception as error:
             LOGGER.warning(
                 "Google Sheets loading failed (%s); falling back to local CSV.",
@@ -50,12 +63,35 @@ def load_report_source(
             )
 
     LOGGER.info("Google Sheets URL is not configured; using local CSV.")
-    return load_marketing_data(DEFAULT_DATA_PATH)
+    return (
+        *load_marketing_data(DEFAULT_DATA_PATH),
+        {
+            "name": "Local CSV (Backup Data)",
+            "location": DEFAULT_DATA_PATH.name,
+        },
+    )
 
 
-def _summary_table(week: pd.Series, metrics: dict[str, float], generated_at: str) -> pd.DataFrame:
+def load_report_source(
+    input_path: str | Path | None = None,
+    google_sheet_csv_url: str | None = None,
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Load report data and return the existing data/quality tuple."""
+    data, cleaning_summary, _ = _load_report_source_with_metadata(
+        input_path,
+        google_sheet_csv_url,
+    )
+    return data, cleaning_summary
+
+
+def _summary_table(
+    week: pd.Series,
+    metrics: dict[str, float],
+    generated_at: str,
+    source: dict[str, str],
+) -> pd.DataFrame:
     """Create a label/value table for the Excel Summary sheet."""
-    return pd.DataFrame(
+    summary = pd.DataFrame(
         [
             {"item": "Report period start", "value": week["week_start"].date().isoformat()},
             {"item": "Report period end", "value": week["week_end"].date().isoformat()},
@@ -69,6 +105,7 @@ def _summary_table(week: pd.Series, metrics: dict[str, float], generated_at: str
             {"item": "ROI (%)", "value": metrics["roi_pct"]},
         ]
     )
+    return add_data_source_to_summary(summary, source)
 
 
 def run_pipeline(
@@ -78,7 +115,7 @@ def run_pipeline(
     google_sheet_csv_url: str | None = None,
 ) -> list[Path]:
     """Build this week's report and a stable latest-report workbook."""
-    data, cleaning_summary = load_report_source(
+    data, cleaning_summary, source = _load_report_source_with_metadata(
         input_path,
         google_sheet_csv_url,
     )
@@ -102,7 +139,7 @@ def run_pipeline(
     budget_analysis = campaign_budget_analysis(period_data)
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    summary = _summary_table(latest_week, latest_metrics, generated_at)
+    summary = _summary_table(latest_week, latest_metrics, generated_at, source)
     report_dir = Path(output_dir)
     week_end_text = latest_week["week_end"].strftime("%Y-%m-%d")
     dated_path = report_dir / f"weekly_marketing_report_{week_end_text}.xlsx"

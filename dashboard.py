@@ -14,6 +14,7 @@ from marketing_report.data import (
     load_marketing_data,
 )
 from marketing_report.excel_report import write_excel_report
+from marketing_report.excel_report import add_data_source_to_summary
 from marketing_report.metrics import (
     aggregate_by,
     calculate_metrics,
@@ -91,8 +92,11 @@ st.markdown(
 
 
 @st.cache_data(ttl=60, show_spinner="Loading and cleaning campaign data…")
-def get_data(source: str, use_google_sheets: bool) -> pd.DataFrame:
-    """Load and clean campaign data from Google Sheets or local CSV."""
+def get_data(
+    source: str,
+    use_google_sheets: bool,
+) -> tuple[pd.DataFrame, dict[str, str]]:
+    """Load, clean, and identify campaign data from Google Sheets or local CSV."""
 
     if use_google_sheets:
         raw_data = pd.read_csv(source, thousands=",")
@@ -107,10 +111,16 @@ def get_data(source: str, use_google_sheets: bool) -> pd.DataFrame:
                 "No valid campaign records found in Google Sheets."
             )
 
-        return data
+        return data, {
+            "name": "Google Sheets (Live Data)",
+            "location": source,
+        }
 
     data, _ = load_marketing_data(source)
-    return data
+    return data, {
+        "name": "Local CSV (Backup Data)",
+        "location": source,
+    }
 
 
 def format_percent(value: float) -> str:
@@ -172,7 +182,7 @@ selected_source = (
 )
 
 try:
-    data = get_data(selected_source, use_google_sheets)
+    data, source_metadata = get_data(selected_source, use_google_sheets)
 
 except (
     FileNotFoundError,
@@ -1001,6 +1011,7 @@ export_summary = pd.DataFrame(
         },
     ]
 )
+export_summary = add_data_source_to_summary(export_summary, source_metadata)
 
 with TemporaryDirectory() as temporary_directory:
 
