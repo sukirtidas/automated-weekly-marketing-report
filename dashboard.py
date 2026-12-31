@@ -108,6 +108,14 @@ st.markdown(
             color: #64748b;
             font-size: 0.92rem;
         }
+        [data-testid="stSidebar"] [data-testid="stDateInputField"] * {
+            color: #18283d !important;
+            -webkit-text-fill-color: #18283d !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stDateInputField"] span:focus {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
