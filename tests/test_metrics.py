@@ -223,6 +223,91 @@ def test_pipeline_falls_back_to_local_csv_when_google_sheets_fails(
     assert loaded["budget_inr"].tolist() == [10000.0] * len(fallback_data)
 
 
+def test_pipeline_strict_mode_fails_when_google_sheets_url_is_missing(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("REQUIRE_GOOGLE_SHEETS", "true")
+    monkeypatch.delenv("GOOGLE_SHEET_CSV_URL", raising=False)
+
+    try:
+        load_report_source()
+    except RuntimeError as error:
+        assert "GOOGLE_SHEET_CSV_URL" in str(error)
+    else:
+        raise AssertionError("Strict mode should fail without a Google Sheets URL.")
+
+
+def test_pipeline_strict_mode_fails_without_local_csv_fallback(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    calls: list[str] = []
+
+    def fail_google_sheets(url: str) -> tuple[pd.DataFrame, dict[str, int]]:
+        calls.append(url)
+        raise OSError("connection failed")
+
+    def load_local(path: object) -> tuple[pd.DataFrame, dict[str, int]]:
+        calls.append(str(path))
+        return _example_data(), {}
+
+    monkeypatch.setenv("REQUIRE_GOOGLE_SHEETS", "true")
+    monkeypatch.setenv("GOOGLE_SHEET_CSV_URL", "https://example.test/export.csv")
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data_url",
+        fail_google_sheets,
+    )
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data",
+        load_local,
+    )
+
+    try:
+        load_report_source()
+    except RuntimeError as error:
+        assert "connection failed" in str(error)
+    else:
+        raise AssertionError("Strict mode should fail when Google Sheets loading fails.")
+
+    assert calls == ["https://example.test/export.csv"]
+
+
+def test_pipeline_strict_mode_loads_google_sheets_successfully(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    source_data = clean_marketing_data(_example_data())[0]
+    calls: list[str] = []
+
+    def load_google_sheets(url: str) -> tuple[pd.DataFrame, dict[str, int]]:
+        calls.append(url)
+        return source_data, {}
+
+    monkeypatch.setenv("REQUIRE_GOOGLE_SHEETS", "true")
+    monkeypatch.setenv("GOOGLE_SHEET_CSV_URL", "https://example.test/export.csv")
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data_url",
+        load_google_sheets,
+    )
+
+    loaded, _ = load_report_source()
+
+    assert calls == ["https://example.test/export.csv"]
+    assert loaded["campaign_id"].tolist() == source_data["campaign_id"].tolist()
+
+
+def test_pipeline_explicit_local_csv_input_is_preserved_in_strict_mode(
+    tmp_path: object,
+    monkeypatch: MonkeyPatch,
+) -> None:
+    local_path = tmp_path / "local_marketing.csv"
+    clean_marketing_data(_example_data())[0].to_csv(local_path, index=False)
+    monkeypatch.setenv("REQUIRE_GOOGLE_SHEETS", "true")
+    monkeypatch.delenv("GOOGLE_SHEET_CSV_URL", raising=False)
+
+    loaded, _ = load_report_source(input_path=local_path)
+
+    assert loaded["campaign_id"].tolist() == ["CMP1", "CMP1", "CMP1"]
+
+
 def test_excel_report_tracks_google_sheets_source(
     tmp_path: object,
     monkeypatch: MonkeyPatch,

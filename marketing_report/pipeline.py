@@ -26,6 +26,16 @@ DEFAULT_REPORTS_DIR = PROJECT_ROOT / "reports"
 LOGGER = logging.getLogger(__name__)
 
 
+def _require_google_sheets() -> bool:
+    """Return whether report generation requires live Google Sheets data."""
+    return os.getenv("REQUIRE_GOOGLE_SHEETS", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
 def _load_report_source_with_metadata(
     input_path: str | Path | None = None,
     google_sheet_csv_url: str | None = None,
@@ -46,6 +56,12 @@ def _load_report_source_with_metadata(
         else os.getenv("GOOGLE_SHEET_CSV_URL", "")
     ).strip()
 
+    require_google_sheets = _require_google_sheets()
+    if require_google_sheets and not configured_sheet_url:
+        raise RuntimeError(
+            "Google Sheets is required, but GOOGLE_SHEET_CSV_URL is not configured."
+        )
+
     if configured_sheet_url:
         try:
             LOGGER.info("Loading live campaign data from Google Sheets.")
@@ -57,6 +73,11 @@ def _load_report_source_with_metadata(
                 },
             )
         except Exception as error:
+            if require_google_sheets:
+                raise RuntimeError(
+                    "Google Sheets is required, but loading failed: "
+                    f"{type(error).__name__}: {error}"
+                ) from error
             LOGGER.warning(
                 "Google Sheets loading failed (%s); falling back to local CSV.",
                 error,

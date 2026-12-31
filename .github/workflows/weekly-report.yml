@@ -40,6 +40,7 @@ jobs:
       - name: Generate weekly Excel reports
         env:
           GOOGLE_SHEET_CSV_URL: ${{ vars.GOOGLE_SHEET_CSV_URL }}
+          REQUIRE_GOOGLE_SHEETS: ${{ github.event_name == 'schedule' }}
         run: |
           set -Eeuo pipefail
           trap 'status=$?; echo "::error::Report generation failed at line ${LINENO} (exit ${status})."; exit "$status"' ERR
