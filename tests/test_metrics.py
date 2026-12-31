@@ -3,10 +3,8 @@
 import pandas as pd
 from pytest import MonkeyPatch
 
-from marketing_report.data import clean_marketing_data
-from marketing_report.data import load_marketing_data_url
-from marketing_report.excel_report import add_data_source_to_summary
-from marketing_report.excel_report import write_excel_report
+from marketing_report.data import clean_marketing_data, load_marketing_data_url
+from marketing_report.excel_report import add_data_source_to_summary, write_excel_report
 from marketing_report.metrics import (
     calculate_metrics,
     campaign_budget_analysis,

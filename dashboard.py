@@ -1,7 +1,7 @@
 
 """Interactive business analytics dashboard for weekly marketing performance."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,8 +13,7 @@ from marketing_report.data import (
     clean_marketing_data,
     load_marketing_data,
 )
-from marketing_report.excel_report import write_excel_report
-from marketing_report.excel_report import add_data_source_to_summary
+from marketing_report.excel_report import add_data_source_to_summary, write_excel_report
 from marketing_report.metrics import (
     aggregate_by,
     calculate_metrics,
@@ -949,7 +948,7 @@ export_summary = pd.DataFrame(
         },
         {
             "item": "Report generated (UTC)",
-            "value": datetime.now(timezone.utc).strftime(
+            "value": datetime.now(UTC).strftime(
                 "%Y-%m-%d %H:%M UTC"
             ),
         },

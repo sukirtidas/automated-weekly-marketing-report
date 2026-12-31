@@ -2,14 +2,13 @@
 
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
 
 from .data import load_marketing_data, load_marketing_data_url
-from .excel_report import write_excel_report
-from .excel_report import add_data_source_to_summary
+from .excel_report import add_data_source_to_summary, write_excel_report
 from .metrics import (
     aggregate_by,
     calculate_metrics,
@@ -159,7 +158,7 @@ def run_pipeline(
     channels = channels.sort_values(["roi_pct", "revenue_inr"], ascending=False, na_position="last")
     budget_analysis = campaign_budget_analysis(period_data)
 
-    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    generated_at = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     summary = _summary_table(latest_week, latest_metrics, generated_at, source)
     report_dir = Path(output_dir)
     week_end_text = latest_week["week_end"].strftime("%Y-%m-%d")
