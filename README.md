@@ -239,7 +239,7 @@ Missing budgets remain unavailable and are reported as "No Budget Configured"; t
 
 ## Google Sheets integration and local fallback
 
-The dashboard can read campaign data from the configured Google Sheets CSV export. The reporting pipeline uses the `GOOGLE_SHEET_CSV_URL` environment variable.
+The dashboard can read campaign data from the configured Google Sheets CSV export. The reporting pipeline uses the `GOOGLE_SHEET_CSV_URL` environment variable. The Google Sheet receives new synthetic rows every Monday through Google Apps Script. Live dashboard totals will therefore differ from the 'What I Found' figures, which use the fixed CSV (July–December 2026).
 
 For a Google Sheets CSV export, configure:
 
