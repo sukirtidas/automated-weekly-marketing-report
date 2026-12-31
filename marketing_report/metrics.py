@@ -234,6 +234,19 @@ def completed_week_rows(
     return complete if not complete.empty else weekly.tail(1).copy()
 
 
+def latest_completed_week_pair(
+    weekly: pd.DataFrame,
+) -> tuple[pd.Series | None, pd.Series | None]:
+    """Return the latest completed week and its previous week, when available."""
+    if weekly.empty:
+        return None, None
+
+    ordered = weekly.sort_values("week_start").reset_index(drop=True)
+    latest = ordered.iloc[-1]
+    previous = ordered.iloc[-2] if len(ordered) > 1 else None
+    return latest, previous
+
+
 def week_over_week(weekly: pd.DataFrame) -> pd.DataFrame:
     """Add prior available week values and percentage changes."""
     result = (

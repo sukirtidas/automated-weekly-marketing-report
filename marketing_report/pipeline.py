@@ -15,6 +15,7 @@ from .metrics import (
     campaign_budget_analysis,
     compare_latest_weeks,
     completed_week_rows,
+    latest_completed_week_pair,
     week_over_week,
     weekly_performance,
 )
@@ -142,7 +143,9 @@ def run_pipeline(
     output_dir = output_dir or DEFAULT_REPORTS_DIR
     all_weekly = weekly_performance(data)
     report_weeks = completed_week_rows(all_weekly, as_of=as_of).reset_index(drop=True)
-    latest_week = report_weeks.iloc[-1]
+    latest_week, _ = latest_completed_week_pair(report_weeks)
+    if latest_week is None:
+        raise ValueError("No reporting weeks were available for the source data.")
     period_data = data.loc[
         data["date"].between(latest_week["week_start"], latest_week["week_end"])
     ].copy()

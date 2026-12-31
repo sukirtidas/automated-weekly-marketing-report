@@ -1,17 +1,98 @@
 """Small unit tests for the calculations used by the weekly report."""
 
+import ast
+from pathlib import Path
+from types import ModuleType
+
 import pandas as pd
 from pytest import MonkeyPatch
 
-from marketing_report.data import clean_marketing_data, load_marketing_data_url
+from marketing_report.data import (
+    clean_marketing_data,
+    load_marketing_data,
+    load_marketing_data_url,
+)
 from marketing_report.excel_report import add_data_source_to_summary, write_excel_report
 from marketing_report.metrics import (
     calculate_metrics,
     campaign_budget_analysis,
     completed_week_rows,
+    latest_completed_week_pair,
     weekly_performance,
 )
 from marketing_report.pipeline import load_report_source, run_pipeline
+
+
+def _load_dashboard_get_data() -> object:
+    dashboard_path = Path(__file__).resolve().parents[1] / "dashboard.py"
+    tree = ast.parse(dashboard_path.read_text())
+    function = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "get_data"
+    )
+    function.decorator_list = []
+
+    module = ModuleType("dashboard_get_data")
+    module.__dict__.update(
+        {
+            "pd": pd,
+            "clean_marketing_data": clean_marketing_data,
+            "load_marketing_data": load_marketing_data,
+            "load_marketing_data_url": load_marketing_data_url,
+        }
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), dashboard_path, "exec"), module.__dict__)
+    return module.get_data
+
+
+def _load_dashboard_reporting_week_pair() -> object:
+    dashboard_path = Path(__file__).resolve().parents[1] / "dashboard.py"
+    tree = ast.parse(dashboard_path.read_text())
+    function = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "reporting_week_pair"
+    )
+
+    module = ModuleType("dashboard_reporting_week_pair")
+    module.__dict__.update(
+        {
+            "pd": pd,
+            "completed_week_rows": completed_week_rows,
+            "latest_completed_week_pair": latest_completed_week_pair,
+        }
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), dashboard_path, "exec"), module.__dict__)
+    return module.reporting_week_pair
+
+
+def _load_dashboard_functions(*names: str) -> dict[str, object]:
+    dashboard_path = Path(__file__).resolve().parents[1] / "dashboard.py"
+    tree = ast.parse(dashboard_path.read_text())
+    functions = [
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    module = ModuleType("dashboard_extracted_functions")
+    module.__dict__.update(
+        {
+            "pd": pd,
+            "format_percent": lambda value: f"{value:.2f}%",
+            "format_currency": lambda value: f"₹{value:.2f}",
+            "format_ratio": lambda value: f"{value:.2f}x",
+        }
+    )
+    exec(
+        compile(
+            ast.Module(body=functions, type_ignores=[]),
+            dashboard_path,
+            "exec",
+        ),
+        module.__dict__,
+    )
+    return {name: getattr(module, name) for name in names}
 
 
 def _example_data() -> pd.DataFrame:
@@ -46,6 +127,243 @@ def test_completed_weeks_excludes_current_week() -> None:
     weeks = weekly_performance(data)
     completed = completed_week_rows(weeks, as_of=pd.Timestamp("2026-12-29"))
     assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-21")]
+
+
+def test_completed_week_rows_includes_week_ending_on_sunday() -> None:
+    weeks = pd.DataFrame(
+        {
+            "week_start": [pd.Timestamp("2026-12-14")],
+            "week_end": [pd.Timestamp("2026-12-20")],
+        }
+    )
+
+    completed = completed_week_rows(weeks, as_of=pd.Timestamp("2026-12-27"))
+
+    assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-14")]
+
+
+def test_completed_week_rows_excludes_new_week_on_monday() -> None:
+    weeks = pd.DataFrame(
+        {
+            "week_start": [
+                pd.Timestamp("2026-12-14"),
+                pd.Timestamp("2026-12-21"),
+            ],
+            "week_end": [
+                pd.Timestamp("2026-12-20"),
+                pd.Timestamp("2026-12-27"),
+            ],
+        }
+    )
+
+    completed = completed_week_rows(weeks, as_of=pd.Timestamp("2026-12-21"))
+
+    assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-14")]
+
+
+def test_completed_week_rows_excludes_current_week_on_tuesday() -> None:
+    weeks = pd.DataFrame(
+        {
+            "week_start": [
+                pd.Timestamp("2026-12-14"),
+                pd.Timestamp("2026-12-21"),
+            ],
+            "week_end": [
+                pd.Timestamp("2026-12-20"),
+                pd.Timestamp("2026-12-27"),
+            ],
+        }
+    )
+
+    completed = completed_week_rows(weeks, as_of=pd.Timestamp("2026-12-22"))
+
+    assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-14")]
+
+
+def test_completed_week_rows_returns_latest_available_week_without_history() -> None:
+    weeks = pd.DataFrame(
+        {
+            "week_start": [pd.Timestamp("2026-12-21")],
+            "week_end": [pd.Timestamp("2026-12-27")],
+        }
+    )
+
+    completed = completed_week_rows(weeks, as_of=pd.Timestamp("2026-12-21"))
+
+    assert completed["week_start"].tolist() == [pd.Timestamp("2026-12-21")]
+
+
+def test_latest_completed_week_pair_handles_empty_and_single_week() -> None:
+    assert latest_completed_week_pair(pd.DataFrame()) == (None, None)
+
+    weekly = pd.DataFrame(
+        {
+            "week_start": [pd.Timestamp("2026-12-21")],
+            "week_end": [pd.Timestamp("2026-12-27")],
+        }
+    )
+    latest, previous = latest_completed_week_pair(weekly)
+
+    assert latest["week_start"] == pd.Timestamp("2026-12-21")
+    assert previous is None
+
+
+def test_dashboard_reporting_week_pair_uses_completed_weeks() -> None:
+    reporting_week_pair = _load_dashboard_reporting_week_pair()
+    weekly = pd.DataFrame(
+        {
+            "week_start": [
+                pd.Timestamp("2026-12-14"),
+                pd.Timestamp("2026-12-21"),
+                pd.Timestamp("2026-12-28"),
+            ],
+            "week_end": [
+                pd.Timestamp("2026-12-20"),
+                pd.Timestamp("2026-12-27"),
+                pd.Timestamp("2027-01-03"),
+            ],
+        }
+    )
+
+    latest, previous = reporting_week_pair(
+        weekly,
+        as_of=pd.Timestamp("2026-12-28"),
+    )
+
+    assert latest["week_start"] == pd.Timestamp("2026-12-21")
+    assert previous["week_start"] == pd.Timestamp("2026-12-14")
+
+
+def test_dashboard_extracted_date_and_filter_helpers() -> None:
+    functions = _load_dashboard_functions(
+        "normalize_date_range",
+        "filter_dashboard_data",
+    )
+    normalize = functions["normalize_date_range"]
+    filter_data = functions["filter_dashboard_data"]
+
+    start, end = normalize(
+        (pd.Timestamp("2026-12-21").date(), pd.Timestamp("2026-12-27").date()),
+        pd.Timestamp("2026-12-21").date(),
+        pd.Timestamp("2026-12-27").date(),
+    )
+    data = clean_marketing_data(_example_data())[0]
+    filtered = filter_data(
+        data,
+        start,
+        end,
+        ["Email"],
+        ["Email"],
+        ["Email"],
+    )
+
+    assert start == pd.Timestamp("2026-12-21")
+    assert end == pd.Timestamp("2026-12-27")
+    assert filtered["campaign_id"].tolist() == ["CMP1", "CMP1"]
+
+
+def test_dashboard_extracted_budget_totals() -> None:
+    budget_totals = _load_dashboard_functions("budget_totals")["budget_totals"]
+    budget = pd.DataFrame(
+        {
+            "actual_spend_inr": [50.0, 25.0],
+            "planned_budget_inr": [100.0, float("nan")],
+        }
+    )
+
+    totals = budget_totals(budget)
+
+    assert totals == (75.0, 100.0, 50.0, 50.0)
+
+
+def test_dashboard_loads_google_sheets_and_returns_source_metadata(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    get_data = _load_dashboard_get_data()
+    source = "https://example.test/export.csv"
+    raw = _example_data()
+    captured: dict[str, object] = {}
+
+    def fake_read_csv(url: str, **kwargs: object) -> pd.DataFrame:
+        captured["url"] = url
+        captured["kwargs"] = kwargs
+        return raw
+
+    monkeypatch.setattr("marketing_report.data.pd.read_csv", fake_read_csv)
+
+    data, metadata = get_data(source, use_google_sheets=True)
+
+    assert captured == {
+        "url": source,
+        "kwargs": {"thousands": ","},
+    }
+    assert data["campaign_id"].tolist() == raw["campaign_id"].tolist()
+    assert metadata == {
+        "name": "Google Sheets (Live Data)",
+        "location": source,
+    }
+
+
+def test_dashboard_loads_local_csv_and_returns_source_metadata(
+    tmp_path: object,
+) -> None:
+    get_data = _load_dashboard_get_data()
+    local_path = tmp_path / "local_marketing.csv"
+    _example_data().to_csv(local_path, index=False)
+
+    data, metadata = get_data(str(local_path), use_google_sheets=False)
+
+    assert data["campaign_id"].tolist() == ["CMP1", "CMP1", "CMP1"]
+    assert metadata == {
+        "name": "Local CSV (Backup Data)",
+        "location": str(local_path),
+    }
+
+
+def test_dashboard_google_sheets_loading_rejects_empty_data(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    get_data = _load_dashboard_get_data()
+
+    monkeypatch.setattr("marketing_report.data.pd.read_csv", lambda *args, **kwargs: pd.DataFrame())
+
+    try:
+        get_data("https://example.test/export.csv", use_google_sheets=True)
+    except ValueError as error:
+        assert "no campaign records" in str(error)
+    else:
+        raise AssertionError("Empty Google Sheets data should raise ValueError.")
+
+
+def test_dashboard_google_sheets_loading_rejects_invalid_data(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    get_data = _load_dashboard_get_data()
+    invalid = pd.DataFrame({"date": ["2026-12-21"]})
+
+    monkeypatch.setattr("marketing_report.data.pd.read_csv", lambda *args, **kwargs: invalid)
+
+    try:
+        get_data("https://example.test/export.csv", use_google_sheets=True)
+    except ValueError as error:
+        assert "missing required columns" in str(error)
+    else:
+        raise AssertionError("Invalid Google Sheets data should raise ValueError.")
+
+
+def test_dashboard_local_loading_rejects_empty_data(
+    tmp_path: object,
+) -> None:
+    get_data = _load_dashboard_get_data()
+    local_path = tmp_path / "empty.csv"
+    local_path.write_text("")
+
+    try:
+        get_data(str(local_path), use_google_sheets=False)
+    except pd.errors.EmptyDataError:
+        pass
+    else:
+        raise AssertionError("Empty local CSV should raise an empty-data error.")
 
 
 def test_cleaning_normalizes_headers_and_reports_removed_or_fixed_values() -> None:
