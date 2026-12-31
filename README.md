@@ -203,7 +203,7 @@ Smart Insights identifies:
 
 ## Budget Utilisation Analysis
 
-When `budget_inr` is available, the dashboard calculates budget metrics at campaign level.
+When `budget_inr` is available, the dashboard treats it as a **synthetic daily planned budget** and calculates budget metrics at campaign level.
 
 ### Budget KPIs
 
@@ -233,7 +233,7 @@ Supported statuses are:
 - **Budget Exceeded**
 - **Budget Not Utilised**
 
-The campaign table is accompanied by a grouped chart comparing planned budget and actual spend. Because daily campaign records can contain the same planned budget repeatedly, planned budgets are consolidated once per campaign before totals are calculated.
+The campaign table is accompanied by a grouped chart comparing planned budget and actual spend. Daily budget values are summed across the selected rows for each campaign, making the planned budget a period total. If any selected row for a campaign has a blank budget, that campaign is reported as "No Budget Configured."
 
 Missing budgets remain unavailable and are reported as "No Budget Configured"; they are not treated as zero. A genuinely configured zero budget remains distinguishable from a missing budget. Planned budget, remaining budget, utilisation, and overall budget totals are only calculated from campaigns with valid budget values. The local CSV remains usable when it does not contain `budget_inr`.
 

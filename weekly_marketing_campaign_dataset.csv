@@ -1,901 +1,901 @@
-date,campaign_id,campaign_name,channel,campaign_type,impressions,clicks,leads,conversions,engagements,spend_inr,revenue_inr
-2026-07-01,CMP001,Summer Product Launch,Instagram,Social Media,5390,165,22,0,344,684.16,0.0
-2026-07-01,CMP002,Search Growth Campaign,Google,Paid Ads,6541,293,25,1,635,1347.22,2423.11
-2026-07-01,CMP003,Creator Collaboration,YouTube,Influencer,4330,213,31,1,444,761.49,2382.53
-2026-07-01,CMP004,Weekly Newsletter,Email,Email,3305,303,53,2,350,289.44,5172.62
-2026-07-01,CMP005,Organic Search Boost,Website,SEO,4932,207,35,1,354,474.39,2115.18
-2026-07-02,CMP001,Summer Product Launch,Instagram,Social Media,5904,203,21,0,443,905.3,0.0
-2026-07-02,CMP002,Search Growth Campaign,Google,Paid Ads,5844,280,25,1,556,1264.59,2476.54
-2026-07-02,CMP003,Creator Collaboration,YouTube,Influencer,4210,250,35,1,528,744.19,1890.0
-2026-07-02,CMP004,Weekly Newsletter,Email,Email,3396,250,43,3,458,274.03,8216.69
-2026-07-02,CMP005,Organic Search Boost,Website,SEO,4511,183,25,1,305,539.67,2277.95
-2026-07-03,CMP001,Summer Product Launch,Instagram,Social Media,6515,222,21,0,328,771.85,0.0
-2026-07-03,CMP002,Search Growth Campaign,Google,Paid Ads,8383,357,36,1,470,1211.33,2559.87
-2026-07-03,CMP003,Creator Collaboration,YouTube,Influencer,4536,238,27,1,308,667.14,2404.37
-2026-07-03,CMP004,Weekly Newsletter,Email,Email,4332,374,66,3,454,297.61,5428.3
-2026-07-03,CMP005,Organic Search Boost,Website,SEO,4658,164,22,0,346,481.09,0.0
-2026-07-04,CMP001,Summer Product Launch,Instagram,Social Media,6440,200,23,0,272,821.18,0.0
-2026-07-04,CMP002,Search Growth Campaign,Google,Paid Ads,8174,378,34,1,628,1259.02,2214.68
-2026-07-04,CMP003,Creator Collaboration,YouTube,Influencer,4725,309,41,1,538,712.55,2477.0
-2026-07-04,CMP004,Weekly Newsletter,Email,Email,4500,375,82,3,695,280.81,6227.1
-2026-07-04,CMP005,Organic Search Boost,Website,SEO,4628,199,25,0,240,449.22,0.0
-2026-07-05,CMP001,Summer Product Launch,Instagram,Social Media,5925,279,35,1,427,668.78,2493.7
-2026-07-05,CMP002,Search Growth Campaign,Google,Paid Ads,5781,241,23,1,438,1269.63,2344.48
-2026-07-05,CMP003,Creator Collaboration,YouTube,Influencer,2866,148,20,1,339,709.12,2743.96
-2026-07-05,CMP004,Weekly Newsletter,Email,Email,2728,192,30,2,290,275.36,5386.94
-2026-07-05,CMP005,Organic Search Boost,Website,SEO,4755,198,25,1,229,467.26,2556.13
-2026-07-06,CMP001,Summer Product Launch,Instagram,Social Media,4435,131,16,0,232,863.6,0.0
-2026-07-06,CMP002,Search Growth Campaign,Google,Paid Ads,7865,363,34,1,523,1303.59,2937.51
-2026-07-06,CMP003,Creator Collaboration,YouTube,Influencer,3497,160,27,1,300,687.43,2265.88
-2026-07-06,CMP004,Weekly Newsletter,Email,Email,3121,222,43,2,248,299.85,4685.59
-2026-07-06,CMP005,Organic Search Boost,Website,SEO,5493,222,31,0,411,497.56,0.0
-2026-07-07,CMP001,Summer Product Launch,Instagram,Social Media,4652,156,21,0,232,852.6,0.0
-2026-07-07,CMP002,Search Growth Campaign,Google,Paid Ads,7618,364,43,1,663,1163.01,2321.65
-2026-07-07,CMP003,Creator Collaboration,YouTube,Influencer,4186,200,28,1,462,876.22,3056.9
-2026-07-07,CMP004,Weekly Newsletter,Email,Email,3475,229,37,2,489,336.18,4289.64
-2026-07-07,CMP005,Organic Search Boost,Website,SEO,3488,136,14,0,302,456.16,0.0
-2026-07-08,CMP001,Summer Product Launch,Instagram,Social Media,4284,188,18,0,223,1006.14,0.0
-2026-07-08,CMP002,Search Growth Campaign,Google,Paid Ads,6499,304,38,1,399,1219.34,2672.07
-2026-07-08,CMP003,Creator Collaboration,YouTube,Influencer,3914,211,23,0,246,681.35,0.0
-2026-07-08,CMP004,Weekly Newsletter,Email,Email,3803,341,62,3,752,301.59,7200.09
-2026-07-08,CMP005,Organic Search Boost,Website,SEO,4878,192,32,2,304,519.29,4265.86
-2026-07-09,CMP001,Summer Product Launch,Instagram,Social Media,5362,162,22,0,355,890.81,0.0
-2026-07-09,CMP002,Search Growth Campaign,Google,Paid Ads,7170,279,25,1,355,1256.56,2297.74
-2026-07-09,CMP003,Creator Collaboration,YouTube,Influencer,3976,222,37,0,321,683.42,0.0
-2026-07-09,CMP004,Weekly Newsletter,Email,Email,3439,217,40,2,331,253.98,5404.68
-2026-07-09,CMP005,Organic Search Boost,Website,SEO,4665,163,20,1,248,529.13,3006.31
-2026-07-10,CMP001,Summer Product Launch,Instagram,Social Media,6253,264,33,1,389,824.79,2423.29
-2026-07-10,CMP002,Search Growth Campaign,Google,Paid Ads,8627,333,37,1,680,1396.41,2662.8
-2026-07-10,CMP003,Creator Collaboration,YouTube,Influencer,5074,226,31,0,478,663.72,0.0
-2026-07-10,CMP004,Weekly Newsletter,Email,Email,3838,269,48,2,493,279.87,5018.41
-2026-07-10,CMP005,Organic Search Boost,Website,SEO,5748,166,22,1,311,520.69,2965.67
-2026-07-11,CMP001,Summer Product Launch,Instagram,Social Media,5611,210,19,0,442,881.31,0.0
-2026-07-11,CMP002,Search Growth Campaign,Google,Paid Ads,8484,430,44,2,648,1283.79,4195.66
-2026-07-11,CMP003,Creator Collaboration,YouTube,Influencer,4639,266,42,1,483,691.25,2918.51
-2026-07-11,CMP004,Weekly Newsletter,Email,Email,3784,310,62,3,724,339.87,8099.63
-2026-07-11,CMP005,Organic Search Boost,Website,SEO,5717,292,36,1,325,580.21,2239.81
-2026-07-12,CMP001,Summer Product Launch,Instagram,Social Media,5497,155,15,0,355,782.5,0.0
-2026-07-12,CMP002,Search Growth Campaign,Google,Paid Ads,6345,237,15,0,293,1191.03,0.0
-2026-07-12,CMP003,Creator Collaboration,YouTube,Influencer,3758,225,32,1,474,650.67,2337.14
-2026-07-12,CMP004,Weekly Newsletter,Email,Email,3594,273,52,2,515,296.47,5380.66
-2026-07-12,CMP005,Organic Search Boost,Website,SEO,3498,115,9,0,241,537.47,0.0
-2026-07-13,CMP001,Summer Product Launch,Instagram,Social Media,5879,238,28,1,309,857.83,2106.91
-2026-07-13,CMP002,Search Growth Campaign,Google,Paid Ads,5591,224,21,1,262,1465.1,1916.24
-2026-07-13,CMP003,Creator Collaboration,YouTube,Influencer,3588,208,28,0,278,764.98,0.0
-2026-07-13,CMP004,Weekly Newsletter,Email,Email,3137,231,44,2,538,309.86,5053.35
-2026-07-13,CMP005,Organic Search Boost,Website,SEO,4506,148,22,1,260,555.73,2534.18
-2026-07-14,CMP001,Summer Product Launch,Instagram,Social Media,5417,233,36,1,385,863.62,2776.68
-2026-07-14,CMP002,Search Growth Campaign,Google,Paid Ads,7071,317,33,1,479,1051.3,1674.46
-2026-07-14,CMP003,Creator Collaboration,YouTube,Influencer,3874,205,37,1,412,632.65,2521.7
-2026-07-14,CMP004,Weekly Newsletter,Email,Email,3477,284,55,2,543,331.92,4000.64
-2026-07-14,CMP005,Organic Search Boost,Website,SEO,6165,253,39,1,449,529.04,2380.13
-2026-07-15,CMP001,Summer Product Launch,Instagram,Social Media,4713,173,18,0,253,942.25,0.0
-2026-07-15,CMP002,Search Growth Campaign,Google,Paid Ads,7170,310,35,1,686,1208.05,1703.22
-2026-07-15,CMP003,Creator Collaboration,YouTube,Influencer,4771,290,36,1,694,492.48,2209.78
-2026-07-15,CMP004,Weekly Newsletter,Email,Email,3787,282,54,2,314,291.08,4869.63
-2026-07-15,CMP005,Organic Search Boost,Website,SEO,5146,214,30,1,390,544.89,2970.13
-2026-07-16,CMP001,Summer Product Launch,Instagram,Social Media,4646,188,21,0,391,812.38,0.0
-2026-07-16,CMP002,Search Growth Campaign,Google,Paid Ads,7010,374,35,1,524,1193.93,2558.32
-2026-07-16,CMP003,Creator Collaboration,YouTube,Influencer,4413,227,37,0,498,644.94,0.0
-2026-07-16,CMP004,Weekly Newsletter,Email,Email,3706,290,50,2,522,306.1,4094.02
-2026-07-16,CMP005,Organic Search Boost,Website,SEO,5073,212,29,1,483,601.75,2369.52
-2026-07-17,CMP001,Summer Product Launch,Instagram,Social Media,5509,168,16,0,322,843.99,0.0
-2026-07-17,CMP002,Search Growth Campaign,Google,Paid Ads,7195,358,39,1,536,1168.39,2591.95
-2026-07-17,CMP003,Creator Collaboration,YouTube,Influencer,4002,218,31,1,415,713.29,1890.81
-2026-07-17,CMP004,Weekly Newsletter,Email,Email,4679,362,68,2,806,265.31,4594.35
-2026-07-17,CMP005,Organic Search Boost,Website,SEO,5807,287,30,1,683,511.77,2963.89
-2026-07-18,CMP001,Summer Product Launch,Instagram,Social Media,6135,261,23,0,621,813.99,0.0
-2026-07-18,CMP002,Search Growth Campaign,Google,Paid Ads,8017,283,30,1,606,1409.31,2180.34
-2026-07-18,CMP003,Creator Collaboration,YouTube,Influencer,4981,299,44,1,591,737.66,2037.99
-2026-07-18,CMP004,Weekly Newsletter,Email,Email,3524,297,46,1,417,321.41,2484.58
-2026-07-18,CMP005,Organic Search Boost,Website,SEO,6223,235,30,1,381,469.02,2564.9
-2026-07-19,CMP001,Summer Product Launch,Instagram,Social Media,4423,180,18,0,267,986.93,0.0
-2026-07-19,CMP002,Search Growth Campaign,Google,Paid Ads,4539,196,18,0,302,1110.83,0.0
-2026-07-19,CMP003,Creator Collaboration,YouTube,Influencer,2954,176,32,1,325,676.39,2350.3
-2026-07-19,CMP004,Weekly Newsletter,Email,Email,2492,203,34,2,241,294.77,5967.52
-2026-07-19,CMP005,Organic Search Boost,Website,SEO,4561,189,21,1,443,560.63,2286.67
-2026-07-20,CMP001,Summer Product Launch,Instagram,Social Media,5189,161,18,0,367,705.02,0.0
-2026-07-20,CMP002,Search Growth Campaign,Google,Paid Ads,6373,198,22,1,300,1160.77,1939.11
-2026-07-20,CMP003,Creator Collaboration,YouTube,Influencer,4271,302,44,1,519,688.32,2685.87
-2026-07-20,CMP004,Weekly Newsletter,Email,Email,4140,310,52,2,604,323.72,5848.86
-2026-07-20,CMP005,Organic Search Boost,Website,SEO,4460,185,23,1,213,387.41,2110.65
-2026-07-21,CMP001,Summer Product Launch,Instagram,Social Media,3752,116,12,0,144,944.6,0.0
-2026-07-21,CMP002,Search Growth Campaign,Google,Paid Ads,6753,342,29,1,561,1319.82,2322.46
-2026-07-21,CMP003,Creator Collaboration,YouTube,Influencer,4093,244,28,1,374,685.25,1974.44
-2026-07-21,CMP004,Weekly Newsletter,Email,Email,3896,298,45,2,513,333.84,3203.48
-2026-07-21,CMP005,Organic Search Boost,Website,SEO,4179,196,26,1,396,442.99,2008.16
-2026-07-22,CMP001,Summer Product Launch,Instagram,Social Media,5236,195,22,0,222,863.44,0.0
-2026-07-22,CMP002,Search Growth Campaign,Google,Paid Ads,5478,180,20,1,199,1122.42,1749.06
-2026-07-22,CMP003,Creator Collaboration,YouTube,Influencer,4557,304,45,1,697,637.48,2404.01
-2026-07-22,CMP004,Weekly Newsletter,Email,Email,3161,315,71,4,673,272.37,10797.03
-2026-07-22,CMP005,Organic Search Boost,Website,SEO,4949,227,32,1,351,531.85,2519.28
-2026-07-23,CMP001,Summer Product Launch,Instagram,Social Media,5252,171,16,0,385,996.96,0.0
-2026-07-23,CMP002,Search Growth Campaign,Google,Paid Ads,7902,356,36,1,850,1299.62,2421.14
-2026-07-23,CMP003,Creator Collaboration,YouTube,Influencer,4074,221,39,1,496,700.8,2487.08
-2026-07-23,CMP004,Weekly Newsletter,Email,Email,3512,244,42,1,478,262.49,2578.93
-2026-07-23,CMP005,Organic Search Boost,Website,SEO,3692,145,21,1,274,551.29,2413.62
-2026-07-24,CMP001,Summer Product Launch,Instagram,Social Media,5303,193,24,1,459,943.5,2353.72
-2026-07-24,CMP002,Search Growth Campaign,Google,Paid Ads,7559,349,33,1,426,1281.61,2223.61
-2026-07-24,CMP003,Creator Collaboration,YouTube,Influencer,4868,254,36,1,345,620.24,2231.57
-2026-07-24,CMP004,Weekly Newsletter,Email,Email,3637,217,28,1,447,300.93,2358.84
-2026-07-24,CMP005,Organic Search Boost,Website,SEO,3897,163,26,1,348,481.01,2136.49
-2026-07-25,CMP001,Summer Product Launch,Instagram,Social Media,5776,236,36,1,480,1011.93,2412.45
-2026-07-25,CMP002,Search Growth Campaign,Google,Paid Ads,7743,353,37,2,664,1356.41,4304.91
-2026-07-25,CMP003,Creator Collaboration,YouTube,Influencer,4536,234,37,1,306,719.5,2404.89
-2026-07-25,CMP004,Weekly Newsletter,Email,Email,4323,265,52,2,595,256.73,4759.11
-2026-07-25,CMP005,Organic Search Boost,Website,SEO,5013,220,22,1,254,470.76,2383.69
-2026-07-26,CMP001,Summer Product Launch,Instagram,Social Media,4051,154,18,0,228,683.52,0.0
-2026-07-26,CMP002,Search Growth Campaign,Google,Paid Ads,6035,270,27,1,322,1111.11,1989.81
-2026-07-26,CMP003,Creator Collaboration,YouTube,Influencer,3832,242,31,0,436,580.72,0.0
-2026-07-26,CMP004,Weekly Newsletter,Email,Email,3063,246,42,2,365,279.72,4196.38
-2026-07-26,CMP005,Organic Search Boost,Website,SEO,3363,140,18,0,175,579.41,0.0
-2026-07-27,CMP001,Summer Product Launch,Instagram,Social Media,5059,149,18,0,251,786.1,0.0
-2026-07-27,CMP002,Search Growth Campaign,Google,Paid Ads,6292,316,37,2,448,1316.18,5754.4
-2026-07-27,CMP003,Creator Collaboration,YouTube,Influencer,3943,194,27,0,347,688.37,0.0
-2026-07-27,CMP004,Weekly Newsletter,Email,Email,3778,293,53,2,685,313.45,5615.72
-2026-07-27,CMP005,Organic Search Boost,Website,SEO,4874,208,22,1,476,547.01,2703.09
-2026-07-28,CMP001,Summer Product Launch,Instagram,Social Media,5753,213,30,1,508,819.77,2517.54
-2026-07-28,CMP002,Search Growth Campaign,Google,Paid Ads,7112,179,13,0,208,1309.69,0.0
-2026-07-28,CMP003,Creator Collaboration,YouTube,Influencer,4774,247,46,1,568,728.56,2965.91
-2026-07-28,CMP004,Weekly Newsletter,Email,Email,3166,249,44,1,422,292.33,2140.23
-2026-07-28,CMP005,Organic Search Boost,Website,SEO,4719,182,23,1,372,530.84,2050.1
-2026-07-29,CMP001,Summer Product Launch,Instagram,Social Media,5889,195,18,0,259,889.39,0.0
-2026-07-29,CMP002,Search Growth Campaign,Google,Paid Ads,7400,347,37,1,679,1291.38,2294.08
-2026-07-29,CMP003,Creator Collaboration,YouTube,Influencer,4528,293,52,2,596,692.32,5046.9
-2026-07-29,CMP004,Weekly Newsletter,Email,Email,3652,296,59,3,494,278.12,6764.8
-2026-07-29,CMP005,Organic Search Boost,Website,SEO,4701,195,27,1,297,537.81,2532.59
-2026-07-30,CMP001,Summer Product Launch,Instagram,Social Media,6099,200,18,0,291,763.21,0.0
-2026-07-30,CMP002,Search Growth Campaign,Google,Paid Ads,6525,315,33,1,633,1301.23,2615.65
-2026-07-30,CMP003,Creator Collaboration,YouTube,Influencer,3920,159,22,0,257,773.19,0.0
-2026-07-30,CMP004,Weekly Newsletter,Email,Email,3383,286,47,2,662,329.58,4409.56
-2026-07-30,CMP005,Organic Search Boost,Website,SEO,5082,179,26,1,253,505.1,2133.19
-2026-07-31,CMP001,Summer Product Launch,Instagram,Social Media,5644,210,21,0,439,744.45,0.0
-2026-07-31,CMP002,Search Growth Campaign,Google,Paid Ads,9815,368,44,2,685,1301.4,4882.84
-2026-07-31,CMP003,Creator Collaboration,YouTube,Influencer,4639,299,38,1,459,654.89,2378.91
-2026-07-31,CMP004,Weekly Newsletter,Email,Email,4336,407,72,3,976,266.56,6959.24
-2026-07-31,CMP005,Organic Search Boost,Website,SEO,4890,200,31,2,238,470.67,5804.71
-2026-08-01,CMP001,Summer Product Launch,Instagram,Social Media,5885,216,26,0,471,815.29,0.0
-2026-08-01,CMP002,Search Growth Campaign,Google,Paid Ads,8353,363,33,1,867,1349.37,2463.13
-2026-08-01,CMP003,Creator Collaboration,YouTube,Influencer,5318,347,52,2,573,786.94,5591.07
-2026-08-01,CMP004,Weekly Newsletter,Email,Email,4398,373,56,3,612,259.33,6365.67
-2026-08-01,CMP005,Organic Search Boost,Website,SEO,5878,277,34,1,621,487.98,2435.71
-2026-08-02,CMP001,Summer Product Launch,Instagram,Social Media,5387,180,22,0,300,888.28,0.0
-2026-08-02,CMP002,Search Growth Campaign,Google,Paid Ads,5927,260,24,1,576,1237.69,2314.64
-2026-08-02,CMP003,Creator Collaboration,YouTube,Influencer,3250,173,21,1,248,688.45,2850.96
-2026-08-02,CMP004,Weekly Newsletter,Email,Email,3256,257,46,3,352,230.41,5098.38
-2026-08-02,CMP005,Organic Search Boost,Website,SEO,4238,183,25,1,296,550.95,2760.57
-2026-08-03,CMP001,Summer Product Launch,Instagram,Social Media,5800,209,22,0,494,859.4,0.0
-2026-08-03,CMP002,Search Growth Campaign,Google,Paid Ads,4800,179,14,0,328,1218.17,0.0
-2026-08-03,CMP003,Creator Collaboration,YouTube,Influencer,3676,261,46,1,452,674.55,1997.78
-2026-08-03,CMP004,Weekly Newsletter,Email,Email,3549,249,44,1,361,277.14,2452.02
-2026-08-03,CMP005,Organic Search Boost,Website,SEO,4935,166,24,1,228,531.64,2396.28
-2026-08-04,CMP001,Summer Product Launch,Instagram,Social Media,5002,182,23,0,421,980.2,0.0
-2026-08-04,CMP002,Search Growth Campaign,Google,Paid Ads,7412,410,53,1,503,1134.18,2919.72
-2026-08-04,CMP003,Creator Collaboration,YouTube,Influencer,3449,178,26,1,279,654.46,2164.03
-2026-08-04,CMP004,Weekly Newsletter,Email,Email,3220,328,61,3,757,285.33,7004.75
-2026-08-04,CMP005,Organic Search Boost,Website,SEO,3204,106,10,0,220,440.23,0.0
-2026-08-05,CMP001,Summer Product Launch,Instagram,Social Media,6005,220,29,0,513,894.54,0.0
-2026-08-05,CMP002,Search Growth Campaign,Google,Paid Ads,7256,348,31,1,562,1101.98,2430.28
-2026-08-05,CMP003,Creator Collaboration,YouTube,Influencer,3710,204,31,1,380,808.63,2846.94
-2026-08-05,CMP004,Weekly Newsletter,Email,Email,4327,324,67,3,521,287.64,5301.92
-2026-08-05,CMP005,Organic Search Boost,Website,SEO,3820,170,27,1,257,515.1,2146.11
-2026-08-06,CMP001,Summer Product Launch,Instagram,Social Media,5683,197,29,0,271,934.94,0.0
-2026-08-06,CMP002,Search Growth Campaign,Google,Paid Ads,6435,287,28,1,565,1332.76,2627.59
-2026-08-06,CMP003,Creator Collaboration,YouTube,Influencer,4856,313,41,1,359,656.35,2408.17
-2026-08-06,CMP004,Weekly Newsletter,Email,Email,4299,358,62,4,610,234.88,6780.26
-2026-08-06,CMP005,Organic Search Boost,Website,SEO,4734,195,20,0,283,600.18,0.0
-2026-08-07,CMP001,Summer Product Launch,Instagram,Social Media,5706,190,15,0,420,921.87,0.0
-2026-08-07,CMP002,Search Growth Campaign,Google,Paid Ads,6875,273,27,0,500,1326.78,0.0
-2026-08-07,CMP003,Creator Collaboration,YouTube,Influencer,3494,169,28,0,360,675.67,0.0
-2026-08-07,CMP004,Weekly Newsletter,Email,Email,3848,322,62,4,548,293.91,10126.46
-2026-08-07,CMP005,Organic Search Boost,Website,SEO,6076,220,26,1,374,421.86,2480.07
-2026-08-08,CMP001,Summer Product Launch,Instagram,Social Media,6162,174,20,0,405,690.37,0.0
-2026-08-08,CMP002,Search Growth Campaign,Google,Paid Ads,8040,379,48,2,729,1332.24,6697.52
-2026-08-08,CMP003,Creator Collaboration,YouTube,Influencer,4322,249,37,1,286,627.73,3208.45
-2026-08-08,CMP004,Weekly Newsletter,Email,Email,3823,339,60,3,424,316.87,5843.52
-2026-08-08,CMP005,Organic Search Boost,Website,SEO,5812,285,39,1,460,474.64,2256.38
-2026-08-09,CMP001,Summer Product Launch,Instagram,Social Media,4444,172,15,0,404,817.73,0.0
-2026-08-09,CMP002,Search Growth Campaign,Google,Paid Ads,7204,372,42,1,865,1353.64,2541.7
-2026-08-09,CMP003,Creator Collaboration,YouTube,Influencer,3678,211,32,1,425,720.39,2915.76
-2026-08-09,CMP004,Weekly Newsletter,Email,Email,2001,153,26,0,183,302.83,0.0
-2026-08-09,CMP005,Organic Search Boost,Website,SEO,4419,157,18,1,214,472.87,2561.77
-2026-08-10,CMP001,Summer Product Launch,Instagram,Social Media,6362,238,27,1,276,730.17,2813.89
-2026-08-10,CMP002,Search Growth Campaign,Google,Paid Ads,6633,280,25,1,535,1281.99,2628.11
-2026-08-10,CMP003,Creator Collaboration,YouTube,Influencer,4352,227,42,1,276,788.27,2878.77
-2026-08-10,CMP004,Weekly Newsletter,Email,Email,4563,408,84,4,545,293.48,9306.83
-2026-08-10,CMP005,Organic Search Boost,Website,SEO,5490,224,25,1,295,546.06,2629.13
-2026-08-11,CMP001,Summer Product Launch,Instagram,Social Media,5030,156,16,0,260,870.14,0.0
-2026-08-11,CMP002,Search Growth Campaign,Google,Paid Ads,4388,167,19,0,233,1295.07,0.0
-2026-08-11,CMP003,Creator Collaboration,YouTube,Influencer,4029,229,43,2,269,678.54,4384.75
-2026-08-11,CMP004,Weekly Newsletter,Email,Email,3820,301,50,3,578,296.57,9614.57
-2026-08-11,CMP005,Organic Search Boost,Website,SEO,5706,238,35,1,513,457.31,2560.9
-2026-08-12,CMP001,Summer Product Launch,Instagram,Social Media,5225,154,14,0,209,699.75,0.0
-2026-08-12,CMP002,Search Growth Campaign,Google,Paid Ads,6789,222,21,0,288,1512.0,0.0
-2026-08-12,CMP003,Creator Collaboration,YouTube,Influencer,4939,286,43,1,379,723.1,2672.16
-2026-08-12,CMP004,Weekly Newsletter,Email,Email,3979,265,50,2,481,281.51,4784.12
-2026-08-12,CMP005,Organic Search Boost,Website,SEO,4095,156,16,0,262,442.5,0.0
-2026-08-13,CMP001,Summer Product Launch,Instagram,Social Media,4846,156,22,0,220,832.0,0.0
-2026-08-13,CMP002,Search Growth Campaign,Google,Paid Ads,6764,377,38,1,595,1318.52,2713.46
-2026-08-13,CMP003,Creator Collaboration,YouTube,Influencer,3272,184,22,1,441,677.94,1722.91
-2026-08-13,CMP004,Weekly Newsletter,Email,Email,2412,187,32,1,209,332.37,2819.48
-2026-08-13,CMP005,Organic Search Boost,Website,SEO,3496,150,21,1,186,549.07,1992.31
-2026-08-14,CMP001,Summer Product Launch,Instagram,Social Media,5381,205,18,0,309,978.89,0.0
-2026-08-14,CMP002,Search Growth Campaign,Google,Paid Ads,8013,356,42,1,528,1027.41,2118.87
-2026-08-14,CMP003,Creator Collaboration,YouTube,Influencer,4909,219,27,0,434,674.42,0.0
-2026-08-14,CMP004,Weekly Newsletter,Email,Email,3825,334,67,3,661,288.24,7346.92
-2026-08-14,CMP005,Organic Search Boost,Website,SEO,4758,168,19,0,279,508.1,0.0
-2026-08-15,CMP001,Summer Product Launch,Instagram,Social Media,5995,204,25,0,225,726.44,0.0
-2026-08-15,CMP002,Search Growth Campaign,Google,Paid Ads,8659,286,30,1,347,1230.87,2592.57
-2026-08-15,CMP003,Creator Collaboration,YouTube,Influencer,4656,206,18,0,354,631.05,0.0
-2026-08-15,CMP004,Weekly Newsletter,Email,Email,3530,276,44,2,634,313.58,5024.59
-2026-08-15,CMP005,Organic Search Boost,Website,SEO,6294,219,28,1,293,563.23,1902.38
-2026-08-16,CMP001,Summer Product Launch,Instagram,Social Media,5527,205,25,0,298,817.38,0.0
-2026-08-16,CMP002,Search Growth Campaign,Google,Paid Ads,6085,276,24,1,446,1614.28,1778.05
-2026-08-16,CMP003,Creator Collaboration,YouTube,Influencer,3315,194,27,1,428,782.29,2467.35
-2026-08-16,CMP004,Weekly Newsletter,Email,Email,2227,212,40,2,442,263.4,4218.46
-2026-08-16,CMP005,Organic Search Boost,Website,SEO,4220,174,26,0,310,548.69,0.0
-2026-08-17,CMP001,Summer Product Launch,Instagram,Social Media,4282,158,12,0,277,723.17,0.0
-2026-08-17,CMP002,Search Growth Campaign,Google,Paid Ads,7754,341,30,1,675,1409.11,2587.7
-2026-08-17,CMP003,Creator Collaboration,YouTube,Influencer,3983,177,26,0,421,752.63,0.0
-2026-08-17,CMP004,Weekly Newsletter,Email,Email,3124,246,56,3,550,279.11,7435.17
-2026-08-17,CMP005,Organic Search Boost,Website,SEO,4859,178,22,0,374,506.76,0.0
-2026-08-18,CMP001,Summer Product Launch,Instagram,Social Media,4192,164,20,0,332,826.15,0.0
-2026-08-18,CMP002,Search Growth Campaign,Google,Paid Ads,6361,328,29,1,529,1182.71,2486.78
-2026-08-18,CMP003,Creator Collaboration,YouTube,Influencer,4529,233,24,0,417,662.77,0.0
-2026-08-18,CMP004,Weekly Newsletter,Email,Email,3398,349,46,2,672,266.16,4454.62
-2026-08-18,CMP005,Organic Search Boost,Website,SEO,3388,139,23,1,313,512.99,2758.72
-2026-08-19,CMP001,Summer Product Launch,Instagram,Social Media,4837,123,16,0,282,763.92,0.0
-2026-08-19,CMP002,Search Growth Campaign,Google,Paid Ads,6368,307,24,1,732,1075.29,2168.05
-2026-08-19,CMP003,Creator Collaboration,YouTube,Influencer,4654,258,31,1,579,705.13,2413.13
-2026-08-19,CMP004,Weekly Newsletter,Email,Email,3586,279,39,1,368,327.44,1921.08
-2026-08-19,CMP005,Organic Search Boost,Website,SEO,4237,171,20,1,340,525.33,1940.87
-2026-08-20,CMP001,Summer Product Launch,Instagram,Social Media,4716,153,19,0,349,925.89,0.0
-2026-08-20,CMP002,Search Growth Campaign,Google,Paid Ads,6264,262,30,1,500,1463.74,3193.68
-2026-08-20,CMP003,Creator Collaboration,YouTube,Influencer,4134,195,24,0,318,626.0,0.0
-2026-08-20,CMP004,Weekly Newsletter,Email,Email,3074,270,41,3,462,286.46,7275.62
-2026-08-20,CMP005,Organic Search Boost,Website,SEO,5662,256,34,1,527,510.53,2007.5
-2026-08-21,CMP001,Summer Product Launch,Instagram,Social Media,6484,229,17,0,538,908.46,0.0
-2026-08-21,CMP002,Search Growth Campaign,Google,Paid Ads,6520,304,35,1,638,1249.01,2495.84
-2026-08-21,CMP003,Creator Collaboration,YouTube,Influencer,3803,200,26,1,382,660.56,2244.95
-2026-08-21,CMP004,Weekly Newsletter,Email,Email,4331,333,56,3,582,242.37,7700.89
-2026-08-21,CMP005,Organic Search Boost,Website,SEO,5427,242,22,0,348,513.69,0.0
-2026-08-22,CMP001,Summer Product Launch,Instagram,Social Media,5691,215,29,1,497,827.83,1662.31
-2026-08-22,CMP002,Search Growth Campaign,Google,Paid Ads,8816,427,37,1,1016,1357.57,2945.59
-2026-08-22,CMP003,Creator Collaboration,YouTube,Influencer,4603,275,38,1,483,729.02,2602.53
-2026-08-22,CMP004,Weekly Newsletter,Email,Email,4234,328,72,3,441,282.38,7211.53
-2026-08-22,CMP005,Organic Search Boost,Website,SEO,4560,153,13,0,231,444.08,0.0
-2026-08-23,CMP001,Summer Product Launch,Instagram,Social Media,4279,153,17,0,172,890.39,0.0
-2026-08-23,CMP002,Search Growth Campaign,Google,Paid Ads,6971,328,25,1,703,1114.42,2894.38
-2026-08-23,CMP003,Creator Collaboration,YouTube,Influencer,3832,214,29,1,291,674.05,2482.45
-2026-08-23,CMP004,Weekly Newsletter,Email,Email,2997,222,32,1,381,245.15,2655.44
-2026-08-23,CMP005,Organic Search Boost,Website,SEO,5033,162,23,1,270,477.16,2435.51
-2026-08-24,CMP001,Summer Product Launch,Instagram,Social Media,5366,163,20,0,279,896.14,0.0
-2026-08-24,CMP002,Search Growth Campaign,Google,Paid Ads,5872,195,18,0,259,1056.12,0.0
-2026-08-24,CMP003,Creator Collaboration,YouTube,Influencer,3570,183,29,1,427,690.9,2616.69
-2026-08-24,CMP004,Weekly Newsletter,Email,Email,3613,294,49,2,353,276.59,5156.87
-2026-08-24,CMP005,Organic Search Boost,Website,SEO,3054,139,9,0,286,551.27,0.0
-2026-08-25,CMP001,Summer Product Launch,Instagram,Social Media,4517,177,15,0,417,845.32,0.0
-2026-08-25,CMP002,Search Growth Campaign,Google,Paid Ads,5969,296,32,0,608,1199.55,0.0
-2026-08-25,CMP003,Creator Collaboration,YouTube,Influencer,3435,225,31,0,518,652.59,0.0
-2026-08-25,CMP004,Weekly Newsletter,Email,Email,3640,248,30,1,382,245.91,2136.74
-2026-08-25,CMP005,Organic Search Boost,Website,SEO,4208,208,27,1,369,411.18,2171.11
-2026-08-26,CMP001,Summer Product Launch,Instagram,Social Media,4560,176,17,0,305,800.19,0.0
-2026-08-26,CMP002,Search Growth Campaign,Google,Paid Ads,6578,287,25,1,480,1279.8,2368.99
-2026-08-26,CMP003,Creator Collaboration,YouTube,Influencer,4491,240,32,1,467,818.76,1930.88
-2026-08-26,CMP004,Weekly Newsletter,Email,Email,2782,228,50,2,362,305.12,4407.69
-2026-08-26,CMP005,Organic Search Boost,Website,SEO,4557,165,20,1,203,461.64,2117.8
-2026-08-27,CMP001,Summer Product Launch,Instagram,Social Media,5443,202,25,1,429,857.47,2537.2
-2026-08-27,CMP002,Search Growth Campaign,Google,Paid Ads,6725,283,37,1,365,1166.77,2551.9
-2026-08-27,CMP003,Creator Collaboration,YouTube,Influencer,3408,212,29,0,365,783.21,0.0
-2026-08-27,CMP004,Weekly Newsletter,Email,Email,4367,376,67,4,457,304.78,9560.68
-2026-08-27,CMP005,Organic Search Boost,Website,SEO,5028,212,27,1,470,506.5,2375.57
-2026-08-28,CMP001,Summer Product Launch,Instagram,Social Media,5061,189,13,0,253,809.36,0.0
-2026-08-28,CMP002,Search Growth Campaign,Google,Paid Ads,8358,358,36,1,707,1192.18,2748.79
-2026-08-28,CMP003,Creator Collaboration,YouTube,Influencer,4859,296,45,2,653,646.56,3834.6
-2026-08-28,CMP004,Weekly Newsletter,Email,Email,4425,375,68,2,472,323.01,3942.71
-2026-08-28,CMP005,Organic Search Boost,Website,SEO,7016,292,41,1,592,409.49,2189.05
-2026-08-29,CMP001,Summer Product Launch,Instagram,Social Media,5077,214,26,0,405,823.73,0.0
-2026-08-29,CMP002,Search Growth Campaign,Google,Paid Ads,7793,373,36,1,543,1074.14,1707.79
-2026-08-29,CMP003,Creator Collaboration,YouTube,Influencer,4742,220,30,1,267,549.08,2079.71
-2026-08-29,CMP004,Weekly Newsletter,Email,Email,4307,296,54,3,530,323.31,7099.95
-2026-08-29,CMP005,Organic Search Boost,Website,SEO,5050,213,28,1,446,506.59,2686.57
-2026-08-30,CMP001,Summer Product Launch,Instagram,Social Media,5169,199,20,0,243,981.2,0.0
-2026-08-30,CMP002,Search Growth Campaign,Google,Paid Ads,5537,272,26,1,333,1425.11,2033.45
-2026-08-30,CMP003,Creator Collaboration,YouTube,Influencer,3794,218,32,1,360,713.9,2571.28
-2026-08-30,CMP004,Weekly Newsletter,Email,Email,3267,264,49,3,433,316.65,7246.43
-2026-08-30,CMP005,Organic Search Boost,Website,SEO,4268,170,22,1,369,473.81,2547.8
-2026-08-31,CMP001,Summer Product Launch,Instagram,Social Media,5261,235,26,0,419,782.1,0.0
-2026-08-31,CMP002,Search Growth Campaign,Google,Paid Ads,7490,349,41,1,639,1208.48,3346.39
-2026-08-31,CMP003,Creator Collaboration,YouTube,Influencer,3746,188,22,1,269,674.49,2444.58
-2026-08-31,CMP004,Weekly Newsletter,Email,Email,3916,281,42,2,523,318.03,5032.77
-2026-08-31,CMP005,Organic Search Boost,Website,SEO,5082,185,22,0,425,565.06,0.0
-2026-09-01,CMP001,Summer Product Launch,Instagram,Social Media,5978,279,24,0,471,797.63,0.0
-2026-09-01,CMP002,Search Growth Campaign,Google,Paid Ads,6555,251,26,1,288,1310.13,2577.7
-2026-09-01,CMP003,Creator Collaboration,YouTube,Influencer,3916,270,39,1,604,629.83,1790.82
-2026-09-01,CMP004,Weekly Newsletter,Email,Email,3547,267,62,3,421,321.78,6222.37
-2026-09-01,CMP005,Organic Search Boost,Website,SEO,4720,192,18,0,297,500.7,0.0
-2026-09-02,CMP001,Summer Product Launch,Instagram,Social Media,4863,166,20,0,378,941.87,0.0
-2026-09-02,CMP002,Search Growth Campaign,Google,Paid Ads,7157,345,32,1,421,1372.45,2852.09
-2026-09-02,CMP003,Creator Collaboration,YouTube,Influencer,3673,202,28,1,387,654.55,1880.05
-2026-09-02,CMP004,Weekly Newsletter,Email,Email,3268,264,41,1,364,307.03,2452.82
-2026-09-02,CMP005,Organic Search Boost,Website,SEO,5932,245,34,1,334,435.65,2953.99
-2026-09-03,CMP001,Summer Product Launch,Instagram,Social Media,4548,158,18,0,319,824.08,0.0
-2026-09-03,CMP002,Search Growth Campaign,Google,Paid Ads,5662,283,30,1,313,1052.23,2139.38
-2026-09-03,CMP003,Creator Collaboration,YouTube,Influencer,4673,225,31,1,342,533.31,2761.83
-2026-09-03,CMP004,Weekly Newsletter,Email,Email,3743,308,64,3,492,228.68,6375.98
-2026-09-03,CMP005,Organic Search Boost,Website,SEO,4590,194,28,1,445,489.29,1753.78
-2026-09-04,CMP001,Summer Product Launch,Instagram,Social Media,6239,189,24,0,259,860.78,0.0
-2026-09-04,CMP002,Search Growth Campaign,Google,Paid Ads,9359,393,27,1,503,1251.67,2786.73
-2026-09-04,CMP003,Creator Collaboration,YouTube,Influencer,4940,283,43,2,373,767.97,3693.76
-2026-09-04,CMP004,Weekly Newsletter,Email,Email,4633,424,71,4,926,327.83,13201.52
-2026-09-04,CMP005,Organic Search Boost,Website,SEO,5118,197,23,0,325,361.87,0.0
-2026-09-05,CMP001,Summer Product Launch,Instagram,Social Media,5672,244,29,1,284,872.22,2689.24
-2026-09-05,CMP002,Search Growth Campaign,Google,Paid Ads,8936,404,43,2,636,1213.96,5083.49
-2026-09-05,CMP003,Creator Collaboration,YouTube,Influencer,4581,264,43,2,341,700.82,3131.63
-2026-09-05,CMP004,Weekly Newsletter,Email,Email,3181,299,55,3,387,272.94,5569.87
-2026-09-05,CMP005,Organic Search Boost,Website,SEO,5386,202,26,1,241,541.73,2767.32
-2026-09-06,CMP001,Summer Product Launch,Instagram,Social Media,5603,191,15,0,274,919.0,0.0
-2026-09-06,CMP002,Search Growth Campaign,Google,Paid Ads,5555,295,32,1,666,1327.7,2386.96
-2026-09-06,CMP003,Creator Collaboration,YouTube,Influencer,3106,126,18,0,250,784.65,0.0
-2026-09-06,CMP004,Weekly Newsletter,Email,Email,2808,215,41,3,383,344.4,8375.37
-2026-09-06,CMP005,Organic Search Boost,Website,SEO,3731,163,17,0,370,494.26,0.0
-2026-09-07,CMP001,Summer Product Launch,Instagram,Social Media,3677,136,14,0,276,842.63,0.0
-2026-09-07,CMP002,Search Growth Campaign,Google,Paid Ads,5549,234,25,1,390,1048.9,2633.99
-2026-09-07,CMP003,Creator Collaboration,YouTube,Influencer,4077,171,26,0,315,721.62,0.0
-2026-09-07,CMP004,Weekly Newsletter,Email,Email,3409,266,43,2,514,286.62,5486.13
-2026-09-07,CMP005,Organic Search Boost,Website,SEO,4306,154,15,0,305,482.27,0.0
-2026-09-08,CMP001,Summer Product Launch,Instagram,Social Media,4637,192,17,0,358,944.35,0.0
-2026-09-08,CMP002,Search Growth Campaign,Google,Paid Ads,6284,303,19,0,353,1214.91,0.0
-2026-09-08,CMP003,Creator Collaboration,YouTube,Influencer,4149,259,47,1,320,698.82,3037.72
-2026-09-08,CMP004,Weekly Newsletter,Email,Email,4043,283,51,2,459,271.26,4111.83
-2026-09-08,CMP005,Organic Search Boost,Website,SEO,5261,207,27,1,448,451.42,2658.89
-2026-09-09,CMP001,Summer Product Launch,Instagram,Social Media,6824,228,25,0,266,919.62,0.0
-2026-09-09,CMP002,Search Growth Campaign,Google,Paid Ads,7241,293,27,1,367,1374.49,2188.39
-2026-09-09,CMP003,Creator Collaboration,YouTube,Influencer,3157,147,16,0,202,616.78,0.0
-2026-09-09,CMP004,Weekly Newsletter,Email,Email,3409,316,62,3,722,286.17,6745.11
-2026-09-09,CMP005,Organic Search Boost,Website,SEO,5029,179,23,0,200,510.59,0.0
-2026-09-10,CMP001,Summer Product Launch,Instagram,Social Media,6333,198,24,0,348,841.47,0.0
-2026-09-10,CMP002,Search Growth Campaign,Google,Paid Ads,7491,392,39,2,581,1162.28,5336.17
-2026-09-10,CMP003,Creator Collaboration,YouTube,Influencer,4636,322,44,1,364,661.63,2831.16
-2026-09-10,CMP004,Weekly Newsletter,Email,Email,3707,332,64,4,588,327.58,11730.38
-2026-09-10,CMP005,Organic Search Boost,Website,SEO,5210,200,23,1,224,510.81,2681.71
-2026-09-11,CMP001,Summer Product Launch,Instagram,Social Media,5614,196,28,1,434,704.52,2324.66
-2026-09-11,CMP002,Search Growth Campaign,Google,Paid Ads,7645,269,34,1,412,1241.25,2270.0
-2026-09-11,CMP003,Creator Collaboration,YouTube,Influencer,4448,278,42,1,350,710.19,2338.76
-2026-09-11,CMP004,Weekly Newsletter,Email,Email,3764,269,36,2,439,318.94,5136.17
-2026-09-11,CMP005,Organic Search Boost,Website,SEO,5224,228,29,1,319,484.41,3107.22
-2026-09-12,CMP001,Summer Product Launch,Instagram,Social Media,6291,175,20,0,254,672.77,0.0
-2026-09-12,CMP002,Search Growth Campaign,Google,Paid Ads,6107,302,36,2,708,1294.87,4832.24
-2026-09-12,CMP003,Creator Collaboration,YouTube,Influencer,5542,346,41,1,510,730.77,1766.63
-2026-09-12,CMP004,Weekly Newsletter,Email,Email,5121,441,96,5,730,297.8,12667.22
-2026-09-12,CMP005,Organic Search Boost,Website,SEO,4861,223,34,1,411,548.4,2369.56
-2026-09-13,CMP001,Summer Product Launch,Instagram,Social Media,4967,194,23,1,426,876.3,2618.46
-2026-09-13,CMP002,Search Growth Campaign,Google,Paid Ads,7881,374,41,1,603,1147.16,2833.26
-2026-09-13,CMP003,Creator Collaboration,YouTube,Influencer,2748,169,21,1,239,693.85,2471.65
-2026-09-13,CMP004,Weekly Newsletter,Email,Email,2852,200,34,2,379,260.07,3632.38
-2026-09-13,CMP005,Organic Search Boost,Website,SEO,3889,148,13,0,320,499.62,0.0
-2026-09-14,CMP001,Summer Product Launch,Instagram,Social Media,6234,200,21,0,294,867.97,0.0
-2026-09-14,CMP002,Search Growth Campaign,Google,Paid Ads,7904,418,36,1,667,1261.27,2054.82
-2026-09-14,CMP003,Creator Collaboration,YouTube,Influencer,4102,256,42,1,510,685.02,2632.5
-2026-09-14,CMP004,Weekly Newsletter,Email,Email,3854,305,46,2,426,343.41,4690.5
-2026-09-14,CMP005,Organic Search Boost,Website,SEO,4410,182,32,1,253,405.11,2850.31
-2026-09-15,CMP001,Summer Product Launch,Instagram,Social Media,5187,168,20,0,262,834.71,0.0
-2026-09-15,CMP002,Search Growth Campaign,Google,Paid Ads,6228,268,21,0,605,1264.85,0.0
-2026-09-15,CMP003,Creator Collaboration,YouTube,Influencer,4090,207,31,1,276,667.49,2569.82
-2026-09-15,CMP004,Weekly Newsletter,Email,Email,3757,357,69,2,747,313.62,5663.0
-2026-09-15,CMP005,Organic Search Boost,Website,SEO,5261,193,19,0,268,412.18,0.0
-2026-09-16,CMP001,Summer Product Launch,Instagram,Social Media,4008,118,11,0,236,818.91,0.0
-2026-09-16,CMP002,Search Growth Campaign,Google,Paid Ads,7204,329,34,1,392,1357.15,2010.78
-2026-09-16,CMP003,Creator Collaboration,YouTube,Influencer,4683,264,35,1,564,499.69,2505.79
-2026-09-16,CMP004,Weekly Newsletter,Email,Email,3578,310,55,2,445,295.76,4847.29
-2026-09-16,CMP005,Organic Search Boost,Website,SEO,4791,215,23,1,429,564.5,1792.89
-2026-09-17,CMP001,Summer Product Launch,Instagram,Social Media,4834,161,16,0,331,1006.51,0.0
-2026-09-17,CMP002,Search Growth Campaign,Google,Paid Ads,5737,311,28,1,653,1199.65,2069.45
-2026-09-17,CMP003,Creator Collaboration,YouTube,Influencer,5309,340,41,1,519,641.79,1778.27
-2026-09-17,CMP004,Weekly Newsletter,Email,Email,4101,369,61,3,419,322.49,7611.07
-2026-09-17,CMP005,Organic Search Boost,Website,SEO,3786,153,23,0,303,531.94,0.0
-2026-09-18,CMP001,Summer Product Launch,Instagram,Social Media,6524,209,18,0,450,925.58,0.0
-2026-09-18,CMP002,Search Growth Campaign,Google,Paid Ads,6333,344,38,1,666,1370.97,2601.85
-2026-09-18,CMP003,Creator Collaboration,YouTube,Influencer,4634,241,47,2,402,667.53,5125.85
-2026-09-18,CMP004,Weekly Newsletter,Email,Email,4789,352,68,4,559,311.54,9732.26
-2026-09-18,CMP005,Organic Search Boost,Website,SEO,5373,200,24,1,391,494.57,2124.97
-2026-09-19,CMP001,Summer Product Launch,Instagram,Social Media,6666,252,32,1,413,898.74,2174.75
-2026-09-19,CMP002,Search Growth Campaign,Google,Paid Ads,8611,428,36,1,725,1263.59,3004.15
-2026-09-19,CMP003,Creator Collaboration,YouTube,Influencer,4851,222,28,1,244,670.56,2213.17
-2026-09-19,CMP004,Weekly Newsletter,Email,Email,3908,257,51,3,290,325.3,5582.23
-2026-09-19,CMP005,Organic Search Boost,Website,SEO,5786,202,26,1,382,592.11,3073.57
-2026-09-20,CMP001,Summer Product Launch,Instagram,Social Media,6236,194,26,1,310,765.37,2572.64
-2026-09-20,CMP002,Search Growth Campaign,Google,Paid Ads,6572,303,35,1,355,1229.02,2783.62
-2026-09-20,CMP003,Creator Collaboration,YouTube,Influencer,4050,204,24,0,345,656.54,0.0
-2026-09-20,CMP004,Weekly Newsletter,Email,Email,3172,297,64,3,329,275.34,8854.15
-2026-09-20,CMP005,Organic Search Boost,Website,SEO,4301,165,18,0,259,531.64,0.0
-2026-09-21,CMP001,Summer Product Launch,Instagram,Social Media,4522,134,17,0,229,855.49,0.0
-2026-09-21,CMP002,Search Growth Campaign,Google,Paid Ads,6247,244,17,0,526,969.65,0.0
-2026-09-21,CMP003,Creator Collaboration,YouTube,Influencer,3691,212,31,1,474,752.67,2799.28
-2026-09-21,CMP004,Weekly Newsletter,Email,Email,3731,316,58,2,412,290.03,4227.71
-2026-09-21,CMP005,Organic Search Boost,Website,SEO,4646,171,20,0,308,548.94,0.0
-2026-09-22,CMP001,Summer Product Launch,Instagram,Social Media,5704,186,17,0,235,804.35,0.0
-2026-09-22,CMP002,Search Growth Campaign,Google,Paid Ads,7732,348,28,1,778,1189.38,3060.77
-2026-09-22,CMP003,Creator Collaboration,YouTube,Influencer,3000,172,31,1,202,828.17,2043.08
-2026-09-22,CMP004,Weekly Newsletter,Email,Email,3288,270,39,1,489,279.71,2714.49
-2026-09-22,CMP005,Organic Search Boost,Website,SEO,4856,162,20,0,352,543.48,0.0
-2026-09-23,CMP001,Summer Product Launch,Instagram,Social Media,4728,111,9,0,138,815.89,0.0
-2026-09-23,CMP002,Search Growth Campaign,Google,Paid Ads,7832,353,33,1,516,1278.4,2960.02
-2026-09-23,CMP003,Creator Collaboration,YouTube,Influencer,4457,279,32,1,478,679.38,1519.37
-2026-09-23,CMP004,Weekly Newsletter,Email,Email,3160,268,49,2,426,358.53,3911.64
-2026-09-23,CMP005,Organic Search Boost,Website,SEO,4871,177,23,0,336,570.5,0.0
-2026-09-24,CMP001,Summer Product Launch,Instagram,Social Media,5179,203,24,0,341,800.36,0.0
-2026-09-24,CMP002,Search Growth Campaign,Google,Paid Ads,6160,273,24,1,530,1238.78,2940.83
-2026-09-24,CMP003,Creator Collaboration,YouTube,Influencer,4227,195,25,1,366,811.02,2477.69
-2026-09-24,CMP004,Weekly Newsletter,Email,Email,3876,370,66,5,494,285.44,10658.69
-2026-09-24,CMP005,Organic Search Boost,Website,SEO,6014,264,32,1,588,534.38,3088.14
-2026-09-25,CMP001,Summer Product Launch,Instagram,Social Media,5814,192,16,0,239,827.02,0.0
-2026-09-25,CMP002,Search Growth Campaign,Google,Paid Ads,7531,321,32,1,581,1179.16,2179.16
-2026-09-25,CMP003,Creator Collaboration,YouTube,Influencer,4901,203,23,1,326,728.13,2133.23
-2026-09-25,CMP004,Weekly Newsletter,Email,Email,4145,360,51,2,712,308.19,4730.12
-2026-09-25,CMP005,Organic Search Boost,Website,SEO,4711,196,29,1,396,506.96,2366.44
-2026-09-26,CMP001,Summer Product Launch,Instagram,Social Media,5935,239,28,0,347,808.16,0.0
-2026-09-26,CMP002,Search Growth Campaign,Google,Paid Ads,8216,392,44,2,707,1374.48,4146.03
-2026-09-26,CMP003,Creator Collaboration,YouTube,Influencer,4677,243,28,1,280,666.78,2164.85
-2026-09-26,CMP004,Weekly Newsletter,Email,Email,4649,380,93,5,567,291.3,12007.23
-2026-09-26,CMP005,Organic Search Boost,Website,SEO,5650,282,32,1,571,510.39,1850.12
-2026-09-27,CMP001,Summer Product Launch,Instagram,Social Media,5470,171,20,0,229,743.0,0.0
-2026-09-27,CMP002,Search Growth Campaign,Google,Paid Ads,5215,241,22,0,567,1342.42,0.0
-2026-09-27,CMP003,Creator Collaboration,YouTube,Influencer,3765,231,38,1,277,765.62,2125.55
-2026-09-27,CMP004,Weekly Newsletter,Email,Email,2750,255,41,3,293,317.74,6133.18
-2026-09-27,CMP005,Organic Search Boost,Website,SEO,4670,210,27,1,365,537.92,2446.13
-2026-09-28,CMP001,Summer Product Launch,Instagram,Social Media,4692,168,23,1,247,916.26,2500.55
-2026-09-28,CMP002,Search Growth Campaign,Google,Paid Ads,6255,276,24,0,502,1291.69,0.0
-2026-09-28,CMP003,Creator Collaboration,YouTube,Influencer,4368,247,37,1,480,728.9,2145.85
-2026-09-28,CMP004,Weekly Newsletter,Email,Email,3888,286,51,2,445,284.2,4012.55
-2026-09-28,CMP005,Organic Search Boost,Website,SEO,5301,225,37,1,329,651.59,2320.36
-2026-09-29,CMP001,Summer Product Launch,Instagram,Social Media,4951,181,24,0,389,1001.02,0.0
-2026-09-29,CMP002,Search Growth Campaign,Google,Paid Ads,6058,286,28,1,507,1152.94,3335.12
-2026-09-29,CMP003,Creator Collaboration,YouTube,Influencer,3383,170,23,1,258,738.84,2636.82
-2026-09-29,CMP004,Weekly Newsletter,Email,Email,3747,268,43,1,415,264.35,2772.47
-2026-09-29,CMP005,Organic Search Boost,Website,SEO,5250,210,30,1,364,543.15,2461.99
-2026-09-30,CMP001,Summer Product Launch,Instagram,Social Media,5437,167,15,0,200,898.02,0.0
-2026-09-30,CMP002,Search Growth Campaign,Google,Paid Ads,5999,246,23,0,514,1072.24,0.0
-2026-09-30,CMP003,Creator Collaboration,YouTube,Influencer,3519,190,30,0,382,685.55,0.0
-2026-09-30,CMP004,Weekly Newsletter,Email,Email,3352,305,52,3,348,312.87,6840.01
-2026-09-30,CMP005,Organic Search Boost,Website,SEO,4880,219,26,1,266,496.92,2646.45
-2026-10-01,CMP001,Summer Product Launch,Instagram,Social Media,5834,215,20,0,506,1039.9,0.0
-2026-10-01,CMP002,Search Growth Campaign,Google,Paid Ads,6869,247,17,0,353,1176.0,0.0
-2026-10-01,CMP003,Creator Collaboration,YouTube,Influencer,4402,199,25,1,461,624.73,2704.42
-2026-10-01,CMP004,Weekly Newsletter,Email,Email,3835,347,69,4,420,265.45,11159.12
-2026-10-01,CMP005,Organic Search Boost,Website,SEO,4846,199,27,1,437,457.81,1927.55
-2026-10-02,CMP001,Summer Product Launch,Instagram,Social Media,6095,242,28,0,274,932.12,0.0
-2026-10-02,CMP002,Search Growth Campaign,Google,Paid Ads,7291,392,34,1,696,1263.43,2017.74
-2026-10-02,CMP003,Creator Collaboration,YouTube,Influencer,5508,285,42,0,608,697.27,0.0
-2026-10-02,CMP004,Weekly Newsletter,Email,Email,4607,354,62,3,540,242.5,6011.41
-2026-10-02,CMP005,Organic Search Boost,Website,SEO,4214,153,18,1,231,538.43,2204.99
-2026-10-03,CMP001,Summer Product Launch,Instagram,Social Media,5517,216,20,0,419,815.48,0.0
-2026-10-03,CMP002,Search Growth Campaign,Google,Paid Ads,8046,340,36,1,598,1327.55,2554.78
-2026-10-03,CMP003,Creator Collaboration,YouTube,Influencer,4497,251,38,2,558,765.76,5483.19
-2026-10-03,CMP004,Weekly Newsletter,Email,Email,4362,369,73,3,616,286.68,6668.52
-2026-10-03,CMP005,Organic Search Boost,Website,SEO,5306,215,32,1,495,491.91,2165.5
-2026-10-04,CMP001,Summer Product Launch,Instagram,Social Media,5162,145,16,0,258,916.2,0.0
-2026-10-04,CMP002,Search Growth Campaign,Google,Paid Ads,6597,299,26,1,368,1252.37,2387.86
-2026-10-04,CMP003,Creator Collaboration,YouTube,Influencer,3494,193,25,0,367,734.16,0.0
-2026-10-04,CMP004,Weekly Newsletter,Email,Email,3089,269,60,3,436,255.95,6956.01
-2026-10-04,CMP005,Organic Search Boost,Website,SEO,4330,184,20,1,336,521.02,2688.98
-2026-10-05,CMP001,Summer Product Launch,Instagram,Social Media,4984,117,12,0,129,763.34,0.0
-2026-10-05,CMP002,Search Growth Campaign,Google,Paid Ads,4956,228,19,0,350,1089.77,0.0
-2026-10-05,CMP003,Creator Collaboration,YouTube,Influencer,4249,237,31,0,261,596.6,0.0
-2026-10-05,CMP004,Weekly Newsletter,Email,Email,3337,286,49,2,609,291.66,4958.1
-2026-10-05,CMP005,Organic Search Boost,Website,SEO,5759,211,27,1,402,498.83,2224.78
-2026-10-06,CMP001,Summer Product Launch,Instagram,Social Media,4881,148,13,0,241,761.0,0.0
-2026-10-06,CMP002,Search Growth Campaign,Google,Paid Ads,6062,264,19,0,442,1299.87,0.0
-2026-10-06,CMP003,Creator Collaboration,YouTube,Influencer,4617,207,23,1,361,816.98,2572.7
-2026-10-06,CMP004,Weekly Newsletter,Email,Email,2932,233,28,0,473,303.88,0.0
-2026-10-06,CMP005,Organic Search Boost,Website,SEO,4736,192,28,1,372,561.42,2402.8
-2026-10-07,CMP001,Summer Product Launch,Instagram,Social Media,5864,181,30,1,424,882.37,2583.78
-2026-10-07,CMP002,Search Growth Campaign,Google,Paid Ads,7446,270,32,1,357,1263.39,1952.26
-2026-10-07,CMP003,Creator Collaboration,YouTube,Influencer,3779,210,28,1,369,838.76,2416.28
-2026-10-07,CMP004,Weekly Newsletter,Email,Email,3438,311,53,2,348,329.36,4423.19
-2026-10-07,CMP005,Organic Search Boost,Website,SEO,3808,165,27,1,214,573.09,2103.86
-2026-10-08,CMP001,Summer Product Launch,Instagram,Social Media,4611,156,20,0,267,729.93,0.0
-2026-10-08,CMP002,Search Growth Campaign,Google,Paid Ads,7201,404,48,1,625,1427.63,2727.74
-2026-10-08,CMP003,Creator Collaboration,YouTube,Influencer,3950,245,37,1,433,742.75,1651.87
-2026-10-08,CMP004,Weekly Newsletter,Email,Email,4091,328,54,3,727,329.24,8575.54
-2026-10-08,CMP005,Organic Search Boost,Website,SEO,5309,231,31,1,387,488.14,1975.67
-2026-10-09,CMP001,Summer Product Launch,Instagram,Social Media,5804,209,30,1,437,935.3,2777.76
-2026-10-09,CMP002,Search Growth Campaign,Google,Paid Ads,8305,362,43,2,626,1101.19,4913.07
-2026-10-09,CMP003,Creator Collaboration,YouTube,Influencer,4625,268,40,1,310,735.75,1912.16
-2026-10-09,CMP004,Weekly Newsletter,Email,Email,4604,384,65,3,532,298.2,7213.21
-2026-10-09,CMP005,Organic Search Boost,Website,SEO,4994,200,24,0,390,453.98,0.0
-2026-10-10,CMP001,Summer Product Launch,Instagram,Social Media,5154,147,17,0,192,834.13,0.0
-2026-10-10,CMP002,Search Growth Campaign,Google,Paid Ads,8204,310,35,1,610,1357.89,2115.04
-2026-10-10,CMP003,Creator Collaboration,YouTube,Influencer,4888,263,39,1,619,654.57,2961.92
-2026-10-10,CMP004,Weekly Newsletter,Email,Email,3811,325,51,2,697,331.01,3607.13
-2026-10-10,CMP005,Organic Search Boost,Website,SEO,5262,205,28,1,426,458.68,2651.2
-2026-10-11,CMP001,Summer Product Launch,Instagram,Social Media,3896,133,19,0,199,910.97,0.0
-2026-10-11,CMP002,Search Growth Campaign,Google,Paid Ads,6814,333,37,1,458,1240.95,2187.07
-2026-10-11,CMP003,Creator Collaboration,YouTube,Influencer,3857,216,32,0,273,745.15,0.0
-2026-10-11,CMP004,Weekly Newsletter,Email,Email,3213,266,62,2,566,306.1,4240.24
-2026-10-11,CMP005,Organic Search Boost,Website,SEO,4202,195,32,1,257,481.17,3272.46
-2026-10-12,CMP001,Summer Product Launch,Instagram,Social Media,4843,133,19,0,252,1055.51,0.0
-2026-10-12,CMP002,Search Growth Campaign,Google,Paid Ads,6857,338,25,1,557,1348.31,2386.38
-2026-10-12,CMP003,Creator Collaboration,YouTube,Influencer,3723,190,24,0,224,760.32,0.0
-2026-10-12,CMP004,Weekly Newsletter,Email,Email,3750,290,54,2,604,273.5,5536.45
-2026-10-12,CMP005,Organic Search Boost,Website,SEO,5840,234,26,1,541,531.54,2654.41
-2026-10-13,CMP001,Summer Product Launch,Instagram,Social Media,4792,165,19,0,352,827.59,0.0
-2026-10-13,CMP002,Search Growth Campaign,Google,Paid Ads,5701,208,25,1,383,1169.07,2304.1
-2026-10-13,CMP003,Creator Collaboration,YouTube,Influencer,4800,251,42,1,420,800.07,2489.84
-2026-10-13,CMP004,Weekly Newsletter,Email,Email,3910,336,63,3,478,357.46,6247.72
-2026-10-13,CMP005,Organic Search Boost,Website,SEO,4708,197,23,1,409,491.56,1846.32
-2026-10-14,CMP001,Summer Product Launch,Instagram,Social Media,4513,125,15,0,298,894.77,0.0
-2026-10-14,CMP002,Search Growth Campaign,Google,Paid Ads,5689,316,26,1,486,1164.13,2427.89
-2026-10-14,CMP003,Creator Collaboration,YouTube,Influencer,4376,244,31,1,519,718.74,1975.55
-2026-10-14,CMP004,Weekly Newsletter,Email,Email,4734,440,87,4,962,241.84,7748.8
-2026-10-14,CMP005,Organic Search Boost,Website,SEO,4254,155,19,0,240,438.66,0.0
-2026-10-15,CMP001,Summer Product Launch,Instagram,Social Media,4737,150,19,0,292,834.82,0.0
-2026-10-15,CMP002,Search Growth Campaign,Google,Paid Ads,6572,312,34,1,469,1260.08,2126.37
-2026-10-15,CMP003,Creator Collaboration,YouTube,Influencer,4478,259,38,1,553,703.23,2643.74
-2026-10-15,CMP004,Weekly Newsletter,Email,Email,3993,315,68,3,521,318.97,7496.19
-2026-10-15,CMP005,Organic Search Boost,Website,SEO,4285,185,34,1,210,503.55,2243.83
-2026-10-16,CMP001,Summer Product Launch,Instagram,Social Media,6943,223,24,0,383,785.6,0.0
-2026-10-16,CMP002,Search Growth Campaign,Google,Paid Ads,10104,434,32,1,499,1159.13,2854.77
-2026-10-16,CMP003,Creator Collaboration,YouTube,Influencer,4404,237,36,1,486,665.23,2330.41
-2026-10-16,CMP004,Weekly Newsletter,Email,Email,4311,270,45,2,434,309.09,5213.22
-2026-10-16,CMP005,Organic Search Boost,Website,SEO,6064,269,37,2,460,537.52,4492.38
-2026-10-17,CMP001,Summer Product Launch,Instagram,Social Media,6242,232,32,0,332,772.95,0.0
-2026-10-17,CMP002,Search Growth Campaign,Google,Paid Ads,6281,295,21,0,707,1418.96,0.0
-2026-10-17,CMP003,Creator Collaboration,YouTube,Influencer,4552,251,44,1,574,666.62,2942.05
-2026-10-17,CMP004,Weekly Newsletter,Email,Email,4451,292,51,1,417,268.34,2693.72
-2026-10-17,CMP005,Organic Search Boost,Website,SEO,5225,190,23,1,285,549.15,1481.2
-2026-10-18,CMP001,Summer Product Launch,Instagram,Social Media,4779,165,20,0,295,824.09,0.0
-2026-10-18,CMP002,Search Growth Campaign,Google,Paid Ads,7057,289,28,1,496,1445.04,2294.89
-2026-10-18,CMP003,Creator Collaboration,YouTube,Influencer,4296,234,31,1,458,682.09,2698.98
-2026-10-18,CMP004,Weekly Newsletter,Email,Email,3341,231,35,2,422,294.67,4257.66
-2026-10-18,CMP005,Organic Search Boost,Website,SEO,4388,187,23,1,329,491.52,1916.04
-2026-10-19,CMP001,Summer Product Launch,Instagram,Social Media,5384,230,27,0,280,842.01,0.0
-2026-10-19,CMP002,Search Growth Campaign,Google,Paid Ads,6138,295,26,0,404,1206.45,0.0
-2026-10-19,CMP003,Creator Collaboration,YouTube,Influencer,3534,194,25,1,393,614.97,2649.94
-2026-10-19,CMP004,Weekly Newsletter,Email,Email,4309,273,41,2,412,349.93,5020.53
-2026-10-19,CMP005,Organic Search Boost,Website,SEO,4709,165,19,0,274,436.06,0.0
-2026-10-20,CMP001,Summer Product Launch,Instagram,Social Media,5399,159,19,0,216,969.56,0.0
-2026-10-20,CMP002,Search Growth Campaign,Google,Paid Ads,6183,280,23,0,519,1217.24,0.0
-2026-10-20,CMP003,Creator Collaboration,YouTube,Influencer,3404,134,15,0,320,588.11,0.0
-2026-10-20,CMP004,Weekly Newsletter,Email,Email,3325,276,54,3,337,254.33,6957.39
-2026-10-20,CMP005,Organic Search Boost,Website,SEO,6079,196,21,0,277,425.17,0.0
-2026-10-21,CMP001,Summer Product Launch,Instagram,Social Media,4903,144,11,0,207,823.11,0.0
-2026-10-21,CMP002,Search Growth Campaign,Google,Paid Ads,7122,332,31,1,560,1333.23,2404.38
-2026-10-21,CMP003,Creator Collaboration,YouTube,Influencer,4488,204,22,0,435,626.06,0.0
-2026-10-21,CMP004,Weekly Newsletter,Email,Email,4074,341,63,4,532,314.09,9695.34
-2026-10-21,CMP005,Organic Search Boost,Website,SEO,4764,183,20,1,396,561.85,2382.29
-2026-10-22,CMP001,Summer Product Launch,Instagram,Social Media,3970,138,16,0,195,1052.63,0.0
-2026-10-22,CMP002,Search Growth Campaign,Google,Paid Ads,6821,233,20,1,507,1171.38,2109.89
-2026-10-22,CMP003,Creator Collaboration,YouTube,Influencer,4759,277,36,1,558,643.71,2051.83
-2026-10-22,CMP004,Weekly Newsletter,Email,Email,3333,233,32,1,531,307.04,2995.28
-2026-10-22,CMP005,Organic Search Boost,Website,SEO,4867,201,25,1,327,538.76,2514.59
-2026-10-23,CMP001,Summer Product Launch,Instagram,Social Media,5756,168,17,0,344,754.46,0.0
-2026-10-23,CMP002,Search Growth Campaign,Google,Paid Ads,7079,329,27,1,438,1163.71,2610.66
-2026-10-23,CMP003,Creator Collaboration,YouTube,Influencer,5212,278,35,1,519,717.72,2713.33
-2026-10-23,CMP004,Weekly Newsletter,Email,Email,5107,478,82,4,715,314.09,8426.77
-2026-10-23,CMP005,Organic Search Boost,Website,SEO,5608,231,33,2,350,508.55,4720.87
-2026-10-24,CMP001,Summer Product Launch,Instagram,Social Media,6583,221,26,0,491,880.75,0.0
-2026-10-24,CMP002,Search Growth Campaign,Google,Paid Ads,7095,282,25,1,675,1228.88,2468.74
-2026-10-24,CMP003,Creator Collaboration,YouTube,Influencer,4487,264,40,1,505,711.32,3169.6
-2026-10-24,CMP004,Weekly Newsletter,Email,Email,3840,300,54,2,606,299.06,3789.59
-2026-10-24,CMP005,Organic Search Boost,Website,SEO,5320,208,24,1,297,503.05,2711.29
-2026-10-25,CMP001,Summer Product Launch,Instagram,Social Media,4929,161,20,0,298,923.59,0.0
-2026-10-25,CMP002,Search Growth Campaign,Google,Paid Ads,6039,279,32,1,408,1171.45,2463.5
-2026-10-25,CMP003,Creator Collaboration,YouTube,Influencer,3284,178,24,0,319,684.63,0.0
-2026-10-25,CMP004,Weekly Newsletter,Email,Email,3851,263,41,1,479,285.57,2261.52
-2026-10-25,CMP005,Organic Search Boost,Website,SEO,4854,214,28,1,429,551.31,2393.08
-2026-10-26,CMP001,Summer Product Launch,Instagram,Social Media,4129,136,18,0,236,855.24,0.0
-2026-10-26,CMP002,Search Growth Campaign,Google,Paid Ads,7250,257,27,1,321,1304.53,2323.12
-2026-10-26,CMP003,Creator Collaboration,YouTube,Influencer,4184,208,37,1,394,754.3,1553.49
-2026-10-26,CMP004,Weekly Newsletter,Email,Email,4234,339,66,3,681,280.72,7774.48
-2026-10-26,CMP005,Organic Search Boost,Website,SEO,4356,197,29,1,234,463.32,2174.04
-2026-10-27,CMP001,Summer Product Launch,Instagram,Social Media,4576,167,22,0,231,935.86,0.0
-2026-10-27,CMP002,Search Growth Campaign,Google,Paid Ads,6002,303,26,1,346,1241.09,2031.53
-2026-10-27,CMP003,Creator Collaboration,YouTube,Influencer,4780,269,31,1,525,689.77,3608.92
-2026-10-27,CMP004,Weekly Newsletter,Email,Email,3435,321,41,2,709,359.83,4718.66
-2026-10-27,CMP005,Organic Search Boost,Website,SEO,4476,210,28,1,375,465.74,2204.1
-2026-10-28,CMP001,Summer Product Launch,Instagram,Social Media,6035,237,30,0,556,737.13,0.0
-2026-10-28,CMP002,Search Growth Campaign,Google,Paid Ads,6615,308,25,0,665,1238.23,0.0
-2026-10-28,CMP003,Creator Collaboration,YouTube,Influencer,4398,244,30,0,396,664.24,0.0
-2026-10-28,CMP004,Weekly Newsletter,Email,Email,2692,195,41,2,247,257.49,6449.07
-2026-10-28,CMP005,Organic Search Boost,Website,SEO,4916,206,25,1,249,606.08,2751.12
-2026-10-29,CMP001,Summer Product Launch,Instagram,Social Media,5559,171,24,0,319,874.08,0.0
-2026-10-29,CMP002,Search Growth Campaign,Google,Paid Ads,7059,286,20,0,319,1515.01,0.0
-2026-10-29,CMP003,Creator Collaboration,YouTube,Influencer,4104,249,40,1,532,702.39,2505.22
-2026-10-29,CMP004,Weekly Newsletter,Email,Email,3542,279,60,4,450,314.32,12006.75
-2026-10-29,CMP005,Organic Search Boost,Website,SEO,5615,239,46,1,281,465.53,2546.58
-2026-10-30,CMP001,Summer Product Launch,Instagram,Social Media,7196,231,31,1,396,909.9,2063.65
-2026-10-30,CMP002,Search Growth Campaign,Google,Paid Ads,8823,425,43,2,537,1240.16,5248.55
-2026-10-30,CMP003,Creator Collaboration,YouTube,Influencer,4297,206,25,1,449,698.11,2475.37
-2026-10-30,CMP004,Weekly Newsletter,Email,Email,3868,363,62,3,848,314.47,5271.66
-2026-10-30,CMP005,Organic Search Boost,Website,SEO,5958,188,28,1,446,481.53,2502.13
-2026-10-31,CMP001,Summer Product Launch,Instagram,Social Media,5688,219,23,0,274,782.06,0.0
-2026-10-31,CMP002,Search Growth Campaign,Google,Paid Ads,7669,292,24,1,661,1480.51,2537.8
-2026-10-31,CMP003,Creator Collaboration,YouTube,Influencer,5091,271,35,1,620,798.59,1511.28
-2026-10-31,CMP004,Weekly Newsletter,Email,Email,3939,299,67,3,530,279.6,7063.09
-2026-10-31,CMP005,Organic Search Boost,Website,SEO,5155,167,18,1,352,503.74,2557.88
-2026-11-01,CMP001,Summer Product Launch,Instagram,Social Media,4268,179,20,0,410,943.17,0.0
-2026-11-01,CMP002,Search Growth Campaign,Google,Paid Ads,6128,275,28,1,356,1292.03,1567.68
-2026-11-01,CMP003,Creator Collaboration,YouTube,Influencer,3708,205,29,1,273,696.32,2614.57
-2026-11-01,CMP004,Weekly Newsletter,Email,Email,2830,308,49,2,433,255.13,4881.53
-2026-11-01,CMP005,Organic Search Boost,Website,SEO,3980,179,24,1,328,411.44,3042.91
-2026-11-02,CMP001,Summer Product Launch,Instagram,Social Media,6153,241,31,0,540,862.89,0.0
-2026-11-02,CMP002,Search Growth Campaign,Google,Paid Ads,6596,224,26,1,252,1189.4,2203.89
-2026-11-02,CMP003,Creator Collaboration,YouTube,Influencer,3660,146,21,0,188,686.03,0.0
-2026-11-02,CMP004,Weekly Newsletter,Email,Email,2967,208,33,2,490,289.12,4486.49
-2026-11-02,CMP005,Organic Search Boost,Website,SEO,4898,203,24,1,462,390.68,2739.06
-2026-11-03,CMP001,Summer Product Launch,Instagram,Social Media,5088,175,23,0,246,799.86,0.0
-2026-11-03,CMP002,Search Growth Campaign,Google,Paid Ads,7514,248,19,0,551,1190.94,0.0
-2026-11-03,CMP003,Creator Collaboration,YouTube,Influencer,4253,247,30,1,544,673.37,2300.83
-2026-11-03,CMP004,Weekly Newsletter,Email,Email,2896,276,51,3,610,267.74,6230.68
-2026-11-03,CMP005,Organic Search Boost,Website,SEO,4841,195,23,0,315,436.67,0.0
-2026-11-04,CMP001,Summer Product Launch,Instagram,Social Media,4772,198,23,0,443,804.67,0.0
-2026-11-04,CMP002,Search Growth Campaign,Google,Paid Ads,5414,285,27,1,404,1156.0,2342.3
-2026-11-04,CMP003,Creator Collaboration,YouTube,Influencer,4708,268,39,1,547,780.94,2667.87
-2026-11-04,CMP004,Weekly Newsletter,Email,Email,3299,232,46,2,400,258.28,4667.88
-2026-11-04,CMP005,Organic Search Boost,Website,SEO,4670,149,20,1,169,595.4,2696.76
-2026-11-05,CMP001,Summer Product Launch,Instagram,Social Media,5710,166,17,0,339,666.55,0.0
-2026-11-05,CMP002,Search Growth Campaign,Google,Paid Ads,6882,269,28,1,556,1425.05,2402.36
-2026-11-05,CMP003,Creator Collaboration,YouTube,Influencer,3978,183,27,1,266,872.84,2182.36
-2026-11-05,CMP004,Weekly Newsletter,Email,Email,3351,274,52,2,506,332.59,4368.11
-2026-11-05,CMP005,Organic Search Boost,Website,SEO,5003,199,24,1,431,459.15,2504.28
-2026-11-06,CMP001,Summer Product Launch,Instagram,Social Media,7094,274,29,1,650,871.9,2219.18
-2026-11-06,CMP002,Search Growth Campaign,Google,Paid Ads,8137,375,37,1,527,1278.67,2420.68
-2026-11-06,CMP003,Creator Collaboration,YouTube,Influencer,5548,266,39,1,355,823.17,2083.78
-2026-11-06,CMP004,Weekly Newsletter,Email,Email,3721,309,44,2,621,235.43,4968.29
-2026-11-06,CMP005,Organic Search Boost,Website,SEO,4565,206,21,1,307,464.95,2960.55
-2026-11-07,CMP001,Summer Product Launch,Instagram,Social Media,5350,166,21,0,278,835.61,0.0
-2026-11-07,CMP002,Search Growth Campaign,Google,Paid Ads,7894,395,44,1,754,1213.89,1791.41
-2026-11-07,CMP003,Creator Collaboration,YouTube,Influencer,5101,244,35,1,371,705.24,2763.74
-2026-11-07,CMP004,Weekly Newsletter,Email,Email,4037,330,53,3,457,327.26,7504.64
-2026-11-07,CMP005,Organic Search Boost,Website,SEO,4559,182,24,1,417,515.04,2012.7
-2026-11-08,CMP001,Summer Product Launch,Instagram,Social Media,5340,193,16,0,243,898.0,0.0
-2026-11-08,CMP002,Search Growth Campaign,Google,Paid Ads,5872,303,30,1,603,1374.37,2162.86
-2026-11-08,CMP003,Creator Collaboration,YouTube,Influencer,3866,258,44,1,397,732.37,2677.02
-2026-11-08,CMP004,Weekly Newsletter,Email,Email,3518,256,48,2,318,315.04,4882.67
-2026-11-08,CMP005,Organic Search Boost,Website,SEO,4330,186,25,1,314,582.11,2508.98
-2026-11-09,CMP001,Summer Product Launch,Instagram,Social Media,5851,213,22,0,345,809.44,0.0
-2026-11-09,CMP002,Search Growth Campaign,Google,Paid Ads,7453,341,40,1,572,1308.45,2577.06
-2026-11-09,CMP003,Creator Collaboration,YouTube,Influencer,3260,169,26,1,262,716.81,2297.55
-2026-11-09,CMP004,Weekly Newsletter,Email,Email,3757,327,66,3,506,309.91,8439.55
-2026-11-09,CMP005,Organic Search Boost,Website,SEO,5118,205,26,1,388,494.22,2466.37
-2026-11-10,CMP001,Summer Product Launch,Instagram,Social Media,6009,181,20,0,273,1019.23,0.0
-2026-11-10,CMP002,Search Growth Campaign,Google,Paid Ads,6350,342,19,0,398,1591.41,0.0
-2026-11-10,CMP003,Creator Collaboration,YouTube,Influencer,4079,226,35,1,269,727.2,2211.07
-2026-11-10,CMP004,Weekly Newsletter,Email,Email,3298,231,30,1,413,273.11,1987.77
-2026-11-10,CMP005,Organic Search Boost,Website,SEO,4023,100,10,0,118,469.73,0.0
-2026-11-11,CMP001,Summer Product Launch,Instagram,Social Media,5749,200,23,0,290,845.0,0.0
-2026-11-11,CMP002,Search Growth Campaign,Google,Paid Ads,6607,263,30,1,290,1193.99,2450.92
-2026-11-11,CMP003,Creator Collaboration,YouTube,Influencer,3673,203,25,0,396,586.41,0.0
-2026-11-11,CMP004,Weekly Newsletter,Email,Email,3299,343,69,4,519,323.86,12194.01
-2026-11-11,CMP005,Organic Search Boost,Website,SEO,3255,123,17,0,185,513.77,0.0
-2026-11-12,CMP001,Summer Product Launch,Instagram,Social Media,5698,176,17,0,241,858.58,0.0
-2026-11-12,CMP002,Search Growth Campaign,Google,Paid Ads,6270,258,20,0,430,1225.62,0.0
-2026-11-12,CMP003,Creator Collaboration,YouTube,Influencer,4244,240,29,1,268,725.27,2650.67
-2026-11-12,CMP004,Weekly Newsletter,Email,Email,4066,325,65,3,638,245.62,7481.78
-2026-11-12,CMP005,Organic Search Boost,Website,SEO,5024,211,25,1,481,527.59,2549.26
-2026-11-13,CMP001,Summer Product Launch,Instagram,Social Media,6672,208,22,0,248,923.83,0.0
-2026-11-13,CMP002,Search Growth Campaign,Google,Paid Ads,7946,239,20,0,396,1205.42,0.0
-2026-11-13,CMP003,Creator Collaboration,YouTube,Influencer,4556,218,32,1,296,689.08,2297.88
-2026-11-13,CMP004,Weekly Newsletter,Email,Email,3172,241,43,2,462,326.99,5369.28
-2026-11-13,CMP005,Organic Search Boost,Website,SEO,5252,207,26,1,405,490.6,2488.36
-2026-11-14,CMP001,Summer Product Launch,Instagram,Social Media,5212,159,14,0,225,871.28,0.0
-2026-11-14,CMP002,Search Growth Campaign,Google,Paid Ads,9276,386,39,2,619,1126.63,4417.57
-2026-11-14,CMP003,Creator Collaboration,YouTube,Influencer,6120,348,60,2,765,725.76,4107.56
-2026-11-14,CMP004,Weekly Newsletter,Email,Email,3492,333,61,1,482,289.78,2628.88
-2026-11-14,CMP005,Organic Search Boost,Website,SEO,5808,208,21,1,363,501.58,2278.07
-2026-11-15,CMP001,Summer Product Launch,Instagram,Social Media,4149,150,18,0,188,737.88,0.0
-2026-11-15,CMP002,Search Growth Campaign,Google,Paid Ads,6592,235,12,0,357,1237.97,0.0
-2026-11-15,CMP003,Creator Collaboration,YouTube,Influencer,3862,233,30,1,522,701.77,2589.94
-2026-11-15,CMP004,Weekly Newsletter,Email,Email,3660,276,39,2,575,281.86,4402.09
-2026-11-15,CMP005,Organic Search Boost,Website,SEO,4267,162,21,1,330,508.74,1574.88
-2026-11-16,CMP001,Summer Product Launch,Instagram,Social Media,5108,191,18,0,342,792.85,0.0
-2026-11-16,CMP002,Search Growth Campaign,Google,Paid Ads,7418,307,28,1,633,1410.48,1738.55
-2026-11-16,CMP003,Creator Collaboration,YouTube,Influencer,3141,150,18,0,235,648.61,0.0
-2026-11-16,CMP004,Weekly Newsletter,Email,Email,4118,345,63,2,383,253.92,4002.59
-2026-11-16,CMP005,Organic Search Boost,Website,SEO,5189,230,32,1,347,501.23,2287.53
-2026-11-17,CMP001,Summer Product Launch,Instagram,Social Media,6471,178,20,0,407,725.4,0.0
-2026-11-17,CMP002,Search Growth Campaign,Google,Paid Ads,6617,240,26,1,461,1313.55,2095.37
-2026-11-17,CMP003,Creator Collaboration,YouTube,Influencer,3657,193,35,1,301,616.87,2463.12
-2026-11-17,CMP004,Weekly Newsletter,Email,Email,3082,215,36,2,297,317.35,5166.1
-2026-11-17,CMP005,Organic Search Boost,Website,SEO,4394,181,21,0,352,522.07,0.0
-2026-11-18,CMP001,Summer Product Launch,Instagram,Social Media,6193,212,29,1,287,725.28,2014.25
-2026-11-18,CMP002,Search Growth Campaign,Google,Paid Ads,6102,271,29,1,594,1288.52,2244.01
-2026-11-18,CMP003,Creator Collaboration,YouTube,Influencer,4134,228,32,1,426,786.84,2674.77
-2026-11-18,CMP004,Weekly Newsletter,Email,Email,3378,267,42,2,362,310.71,4038.18
-2026-11-18,CMP005,Organic Search Boost,Website,SEO,4757,150,19,0,226,548.64,0.0
-2026-11-19,CMP001,Summer Product Launch,Instagram,Social Media,5316,156,14,0,370,951.66,0.0
-2026-11-19,CMP002,Search Growth Campaign,Google,Paid Ads,7662,373,32,1,676,1317.04,2264.96
-2026-11-19,CMP003,Creator Collaboration,YouTube,Influencer,4226,185,28,0,238,725.94,0.0
-2026-11-19,CMP004,Weekly Newsletter,Email,Email,3273,256,59,4,379,310.63,9564.59
-2026-11-19,CMP005,Organic Search Boost,Website,SEO,5337,192,24,0,248,556.16,0.0
-2026-11-20,CMP001,Summer Product Launch,Instagram,Social Media,4653,174,18,0,402,903.26,0.0
-2026-11-20,CMP002,Search Growth Campaign,Google,Paid Ads,7289,332,31,1,692,1208.43,2518.86
-2026-11-20,CMP003,Creator Collaboration,YouTube,Influencer,4019,247,20,0,537,656.59,0.0
-2026-11-20,CMP004,Weekly Newsletter,Email,Email,4626,338,66,3,569,248.65,9195.57
-2026-11-20,CMP005,Organic Search Boost,Website,SEO,5641,236,31,1,490,541.36,1853.87
-2026-11-21,CMP001,Summer Product Launch,Instagram,Social Media,5628,180,22,0,316,820.82,0.0
-2026-11-21,CMP002,Search Growth Campaign,Google,Paid Ads,7091,309,29,1,516,1303.56,2482.13
-2026-11-21,CMP003,Creator Collaboration,YouTube,Influencer,3902,225,27,1,387,754.67,1955.17
-2026-11-21,CMP004,Weekly Newsletter,Email,Email,4863,405,68,3,741,284.69,5949.9
-2026-11-21,CMP005,Organic Search Boost,Website,SEO,4966,224,27,1,506,478.68,1481.54
-2026-11-22,CMP001,Summer Product Launch,Instagram,Social Media,4573,175,15,0,193,919.75,0.0
-2026-11-22,CMP002,Search Growth Campaign,Google,Paid Ads,6947,257,28,1,324,1043.57,2006.55
-2026-11-22,CMP003,Creator Collaboration,YouTube,Influencer,3284,188,19,0,381,796.07,0.0
-2026-11-22,CMP004,Weekly Newsletter,Email,Email,3238,290,55,3,320,332.85,6432.75
-2026-11-22,CMP005,Organic Search Boost,Website,SEO,4219,163,19,0,190,501.72,0.0
-2026-11-23,CMP001,Summer Product Launch,Instagram,Social Media,4590,156,17,0,309,669.88,0.0
-2026-11-23,CMP002,Search Growth Campaign,Google,Paid Ads,7795,330,32,1,686,1215.33,2833.6
-2026-11-23,CMP003,Creator Collaboration,YouTube,Influencer,4304,238,37,1,267,631.12,2176.5
-2026-11-23,CMP004,Weekly Newsletter,Email,Email,3504,304,65,2,714,277.98,3794.63
-2026-11-23,CMP005,Organic Search Boost,Website,SEO,4871,206,21,1,259,525.46,2311.53
-2026-11-24,CMP001,Summer Product Launch,Instagram,Social Media,6642,206,20,0,263,986.53,0.0
-2026-11-24,CMP002,Search Growth Campaign,Google,Paid Ads,6829,277,31,1,450,1217.49,2613.08
-2026-11-24,CMP003,Creator Collaboration,YouTube,Influencer,3984,219,34,1,280,740.98,2681.16
-2026-11-24,CMP004,Weekly Newsletter,Email,Email,3294,284,52,2,386,290.16,4741.97
-2026-11-24,CMP005,Organic Search Boost,Website,SEO,5535,234,36,1,486,504.07,2072.19
-2026-11-25,CMP001,Summer Product Launch,Instagram,Social Media,5208,152,16,0,282,885.15,0.0
-2026-11-25,CMP002,Search Growth Campaign,Google,Paid Ads,7182,316,17,0,724,1384.87,0.0
-2026-11-25,CMP003,Creator Collaboration,YouTube,Influencer,4879,243,34,1,506,813.91,2370.83
-2026-11-25,CMP004,Weekly Newsletter,Email,Email,4185,361,56,2,859,314.85,4363.12
-2026-11-25,CMP005,Organic Search Boost,Website,SEO,4669,153,24,1,289,454.74,2155.48
-2026-11-26,CMP001,Summer Product Launch,Instagram,Social Media,4513,177,28,1,422,842.18,2248.81
-2026-11-26,CMP002,Search Growth Campaign,Google,Paid Ads,8480,372,49,2,571,1032.4,4333.83
-2026-11-26,CMP003,Creator Collaboration,YouTube,Influencer,4060,221,44,1,315,716.03,2615.78
-2026-11-26,CMP004,Weekly Newsletter,Email,Email,3925,318,48,2,518,315.34,5029.32
-2026-11-26,CMP005,Organic Search Boost,Website,SEO,5496,244,32,1,314,470.0,2323.13
-2026-11-27,CMP001,Summer Product Launch,Instagram,Social Media,5681,176,17,0,250,830.03,0.0
-2026-11-27,CMP002,Search Growth Campaign,Google,Paid Ads,7498,283,29,1,413,1181.32,2247.04
-2026-11-27,CMP003,Creator Collaboration,YouTube,Influencer,4363,217,35,1,442,742.11,2723.98
-2026-11-27,CMP004,Weekly Newsletter,Email,Email,4724,395,81,4,768,301.47,9214.57
-2026-11-27,CMP005,Organic Search Boost,Website,SEO,5229,230,22,0,445,602.24,0.0
-2026-11-28,CMP001,Summer Product Launch,Instagram,Social Media,5429,197,21,0,417,922.15,0.0
-2026-11-28,CMP002,Search Growth Campaign,Google,Paid Ads,8490,430,43,3,854,1381.82,7541.12
-2026-11-28,CMP003,Creator Collaboration,YouTube,Influencer,4667,300,52,2,635,754.96,3921.04
-2026-11-28,CMP004,Weekly Newsletter,Email,Email,3603,236,44,2,544,327.1,5148.0
-2026-11-28,CMP005,Organic Search Boost,Website,SEO,4849,191,19,0,287,537.03,0.0
-2026-11-29,CMP001,Summer Product Launch,Instagram,Social Media,5371,174,22,0,224,693.1,0.0
-2026-11-29,CMP002,Search Growth Campaign,Google,Paid Ads,5760,320,24,1,463,1125.65,2717.89
-2026-11-29,CMP003,Creator Collaboration,YouTube,Influencer,3876,189,23,1,443,823.96,2568.11
-2026-11-29,CMP004,Weekly Newsletter,Email,Email,3386,349,63,4,806,277.79,9541.08
-2026-11-29,CMP005,Organic Search Boost,Website,SEO,4454,161,18,1,269,559.58,2929.25
-2026-11-30,CMP001,Summer Product Launch,Instagram,Social Media,5284,178,25,0,414,766.49,0.0
-2026-11-30,CMP002,Search Growth Campaign,Google,Paid Ads,6655,298,34,1,432,1416.23,1723.96
-2026-11-30,CMP003,Creator Collaboration,YouTube,Influencer,4441,199,25,0,412,701.52,0.0
-2026-11-30,CMP004,Weekly Newsletter,Email,Email,3248,276,53,3,326,311.97,7518.93
-2026-11-30,CMP005,Organic Search Boost,Website,SEO,5321,185,26,1,394,515.75,2796.0
-2026-12-01,CMP001,Summer Product Launch,Instagram,Social Media,5325,189,15,0,258,793.2,0.0
-2026-12-01,CMP002,Search Growth Campaign,Google,Paid Ads,7211,323,29,1,355,1373.93,2110.56
-2026-12-01,CMP003,Creator Collaboration,YouTube,Influencer,4527,191,26,0,312,690.63,0.0
-2026-12-01,CMP004,Weekly Newsletter,Email,Email,4431,340,63,4,484,283.5,12140.55
-2026-12-01,CMP005,Organic Search Boost,Website,SEO,5704,248,33,1,309,468.8,2426.53
-2026-12-02,CMP001,Summer Product Launch,Instagram,Social Media,5191,174,20,0,312,954.14,0.0
-2026-12-02,CMP002,Search Growth Campaign,Google,Paid Ads,7109,378,44,1,487,1216.99,2074.29
-2026-12-02,CMP003,Creator Collaboration,YouTube,Influencer,4889,222,23,0,332,720.11,0.0
-2026-12-02,CMP004,Weekly Newsletter,Email,Email,4107,259,54,2,538,321.94,3873.6
-2026-12-02,CMP005,Organic Search Boost,Website,SEO,4833,220,21,1,413,445.74,2576.92
-2026-12-03,CMP001,Summer Product Launch,Instagram,Social Media,6003,196,26,1,331,710.32,2614.32
-2026-12-03,CMP002,Search Growth Campaign,Google,Paid Ads,6588,253,28,0,377,1227.71,0.0
-2026-12-03,CMP003,Creator Collaboration,YouTube,Influencer,3791,191,27,1,253,860.12,1872.38
-2026-12-03,CMP004,Weekly Newsletter,Email,Email,3130,281,43,2,363,282.32,4746.66
-2026-12-03,CMP005,Organic Search Boost,Website,SEO,4972,198,20,1,391,497.35,2806.61
-2026-12-04,CMP001,Summer Product Launch,Instagram,Social Media,4980,173,24,0,351,833.03,0.0
-2026-12-04,CMP002,Search Growth Campaign,Google,Paid Ads,6979,286,31,0,608,1409.32,0.0
-2026-12-04,CMP003,Creator Collaboration,YouTube,Influencer,4989,269,31,1,496,631.73,2570.15
-2026-12-04,CMP004,Weekly Newsletter,Email,Email,4777,399,81,4,727,285.65,10263.14
-2026-12-04,CMP005,Organic Search Boost,Website,SEO,5556,193,21,1,284,544.33,2055.02
-2026-12-05,CMP001,Summer Product Launch,Instagram,Social Media,5647,198,28,1,235,917.65,3068.08
-2026-12-05,CMP002,Search Growth Campaign,Google,Paid Ads,7015,288,27,0,591,1224.07,0.0
-2026-12-05,CMP003,Creator Collaboration,YouTube,Influencer,4888,249,37,1,296,646.2,2227.44
-2026-12-05,CMP004,Weekly Newsletter,Email,Email,3668,267,48,2,429,284.6,3942.27
-2026-12-05,CMP005,Organic Search Boost,Website,SEO,5645,236,30,1,315,469.0,2257.44
-2026-12-06,CMP001,Summer Product Launch,Instagram,Social Media,4726,193,25,0,441,907.66,0.0
-2026-12-06,CMP002,Search Growth Campaign,Google,Paid Ads,6812,300,23,1,380,1277.12,2320.31
-2026-12-06,CMP003,Creator Collaboration,YouTube,Influencer,3336,196,27,1,372,725.0,1995.9
-2026-12-06,CMP004,Weekly Newsletter,Email,Email,2285,195,28,1,361,311.13,2610.82
-2026-12-06,CMP005,Organic Search Boost,Website,SEO,4193,201,32,1,330,516.87,2048.21
-2026-12-07,CMP001,Summer Product Launch,Instagram,Social Media,5101,190,20,0,235,863.95,0.0
-2026-12-07,CMP002,Search Growth Campaign,Google,Paid Ads,6327,238,29,1,278,1305.93,1936.6
-2026-12-07,CMP003,Creator Collaboration,YouTube,Influencer,4350,277,31,1,630,713.72,2702.6
-2026-12-07,CMP004,Weekly Newsletter,Email,Email,2924,251,52,2,499,312.16,4467.86
-2026-12-07,CMP005,Organic Search Boost,Website,SEO,5278,220,30,1,460,447.26,2206.79
-2026-12-08,CMP001,Summer Product Launch,Instagram,Social Media,4847,185,21,0,281,855.59,0.0
-2026-12-08,CMP002,Search Growth Campaign,Google,Paid Ads,7120,338,35,1,440,1160.47,2501.09
-2026-12-08,CMP003,Creator Collaboration,YouTube,Influencer,4931,314,48,2,606,693.84,3917.21
-2026-12-08,CMP004,Weekly Newsletter,Email,Email,3643,299,57,3,705,279.24,6482.77
-2026-12-08,CMP005,Organic Search Boost,Website,SEO,5134,195,24,1,369,501.58,2565.44
-2026-12-09,CMP001,Summer Product Launch,Instagram,Social Media,5318,200,17,0,413,954.45,0.0
-2026-12-09,CMP002,Search Growth Campaign,Google,Paid Ads,7595,268,29,1,554,1000.51,2931.79
-2026-12-09,CMP003,Creator Collaboration,YouTube,Influencer,4561,250,22,0,505,780.56,0.0
-2026-12-09,CMP004,Weekly Newsletter,Email,Email,3422,212,42,3,471,333.89,5112.73
-2026-12-09,CMP005,Organic Search Boost,Website,SEO,4222,136,17,0,294,428.49,0.0
-2026-12-10,CMP001,Summer Product Launch,Instagram,Social Media,4857,166,14,0,378,850.63,0.0
-2026-12-10,CMP002,Search Growth Campaign,Google,Paid Ads,6999,304,31,1,535,1238.06,2511.16
-2026-12-10,CMP003,Creator Collaboration,YouTube,Influencer,3781,221,28,1,264,701.98,2293.62
-2026-12-10,CMP004,Weekly Newsletter,Email,Email,3380,216,41,2,336,325.49,4427.98
-2026-12-10,CMP005,Organic Search Boost,Website,SEO,4485,160,17,0,208,576.63,0.0
-2026-12-11,CMP001,Summer Product Launch,Instagram,Social Media,5420,230,26,0,352,972.17,0.0
-2026-12-11,CMP002,Search Growth Campaign,Google,Paid Ads,8022,343,31,0,465,1215.18,0.0
-2026-12-11,CMP003,Creator Collaboration,YouTube,Influencer,4724,228,33,1,529,730.15,2458.36
-2026-12-11,CMP004,Weekly Newsletter,Email,Email,4514,225,42,3,320,254.75,6946.56
-2026-12-11,CMP005,Organic Search Boost,Website,SEO,5144,231,32,1,434,539.86,2405.86
-2026-12-12,CMP001,Summer Product Launch,Instagram,Social Media,6074,217,19,0,440,947.53,0.0
-2026-12-12,CMP002,Search Growth Campaign,Google,Paid Ads,7846,411,41,1,540,1017.69,2558.29
-2026-12-12,CMP003,Creator Collaboration,YouTube,Influencer,3838,239,37,1,332,740.85,2628.79
-2026-12-12,CMP004,Weekly Newsletter,Email,Email,4515,282,39,1,619,296.11,2535.85
-2026-12-12,CMP005,Organic Search Boost,Website,SEO,6035,274,30,1,578,457.61,2334.11
-2026-12-13,CMP001,Summer Product Launch,Instagram,Social Media,2552,115,14,0,147,1013.83,0.0
-2026-12-13,CMP002,Search Growth Campaign,Google,Paid Ads,5722,308,30,1,392,1400.47,2604.8
-2026-12-13,CMP003,Creator Collaboration,YouTube,Influencer,4236,303,44,1,647,711.94,2858.65
-2026-12-13,CMP004,Weekly Newsletter,Email,Email,3119,203,30,1,303,298.32,3019.18
-2026-12-13,CMP005,Organic Search Boost,Website,SEO,3715,135,21,1,322,501.41,2245.12
-2026-12-14,CMP001,Summer Product Launch,Instagram,Social Media,4580,167,26,0,326,784.07,0.0
-2026-12-14,CMP002,Search Growth Campaign,Google,Paid Ads,5662,276,32,1,398,1202.85,2063.45
-2026-12-14,CMP003,Creator Collaboration,YouTube,Influencer,3823,184,33,1,311,740.07,2709.19
-2026-12-14,CMP004,Weekly Newsletter,Email,Email,3421,282,48,2,423,310.25,4532.14
-2026-12-14,CMP005,Organic Search Boost,Website,SEO,4782,186,17,0,391,548.27,0.0
-2026-12-15,CMP001,Summer Product Launch,Instagram,Social Media,4863,147,18,0,351,781.04,0.0
-2026-12-15,CMP002,Search Growth Campaign,Google,Paid Ads,7555,308,30,1,539,1177.21,2302.14
-2026-12-15,CMP003,Creator Collaboration,YouTube,Influencer,4336,279,43,2,444,801.23,5198.8
-2026-12-15,CMP004,Weekly Newsletter,Email,Email,4035,364,71,2,671,274.76,4607.6
-2026-12-15,CMP005,Organic Search Boost,Website,SEO,4687,213,33,2,267,560.28,4074.1
-2026-12-16,CMP001,Summer Product Launch,Instagram,Social Media,4908,181,19,0,383,825.56,0.0
-2026-12-16,CMP002,Search Growth Campaign,Google,Paid Ads,8446,388,53,2,456,1252.81,3904.43
-2026-12-16,CMP003,Creator Collaboration,YouTube,Influencer,3852,195,32,1,248,779.24,2273.23
-2026-12-16,CMP004,Weekly Newsletter,Email,Email,3574,312,69,4,413,359.25,10856.07
-2026-12-16,CMP005,Organic Search Boost,Website,SEO,5167,248,41,2,364,501.28,4648.31
-2026-12-17,CMP001,Summer Product Launch,Instagram,Social Media,6244,229,29,1,368,822.13,2343.25
-2026-12-17,CMP002,Search Growth Campaign,Google,Paid Ads,8201,358,36,1,498,1339.58,2878.34
-2026-12-17,CMP003,Creator Collaboration,YouTube,Influencer,4200,246,33,1,473,721.98,2420.39
-2026-12-17,CMP004,Weekly Newsletter,Email,Email,3795,292,50,3,407,381.32,5935.41
-2026-12-17,CMP005,Organic Search Boost,Website,SEO,4160,164,24,1,353,508.6,2585.13
-2026-12-18,CMP001,Summer Product Launch,Instagram,Social Media,5827,203,18,0,232,754.67,0.0
-2026-12-18,CMP002,Search Growth Campaign,Google,Paid Ads,8318,291,22,1,451,902.67,2828.62
-2026-12-18,CMP003,Creator Collaboration,YouTube,Influencer,5129,252,40,2,399,540.88,5286.76
-2026-12-18,CMP004,Weekly Newsletter,Email,Email,3873,325,56,3,714,272.65,8019.57
-2026-12-18,CMP005,Organic Search Boost,Website,SEO,6105,232,23,1,436,496.63,3067.67
-2026-12-19,CMP001,Summer Product Launch,Instagram,Social Media,5481,189,23,1,302,887.19,2461.7
-2026-12-19,CMP002,Search Growth Campaign,Google,Paid Ads,7778,404,40,1,623,1179.44,2206.18
-2026-12-19,CMP003,Creator Collaboration,YouTube,Influencer,4345,281,38,1,543,526.49,2598.91
-2026-12-19,CMP004,Weekly Newsletter,Email,Email,3932,321,53,1,429,327.67,2485.06
-2026-12-19,CMP005,Organic Search Boost,Website,SEO,4860,160,21,1,311,510.16,1916.03
-2026-12-20,CMP001,Summer Product Launch,Instagram,Social Media,4646,179,23,0,280,896.35,0.0
-2026-12-20,CMP002,Search Growth Campaign,Google,Paid Ads,5966,281,21,1,649,1345.42,2416.44
-2026-12-20,CMP003,Creator Collaboration,YouTube,Influencer,3208,198,21,1,372,688.44,2366.46
-2026-12-20,CMP004,Weekly Newsletter,Email,Email,3176,272,39,2,449,302.67,4349.37
-2026-12-20,CMP005,Organic Search Boost,Website,SEO,2987,124,20,1,221,519.49,2294.41
-2026-12-21,CMP001,Summer Product Launch,Instagram,Social Media,5010,186,19,0,355,1031.32,0.0
-2026-12-21,CMP002,Search Growth Campaign,Google,Paid Ads,5702,280,27,1,459,1183.3,2690.72
-2026-12-21,CMP003,Creator Collaboration,YouTube,Influencer,3739,195,22,1,251,693.25,2625.58
-2026-12-21,CMP004,Weekly Newsletter,Email,Email,3145,244,51,2,506,273.88,4908.82
-2026-12-21,CMP005,Organic Search Boost,Website,SEO,4750,201,32,1,272,532.2,2651.75
-2026-12-22,CMP001,Summer Product Launch,Instagram,Social Media,4598,139,13,0,173,874.65,0.0
-2026-12-22,CMP002,Search Growth Campaign,Google,Paid Ads,8477,340,44,1,735,1148.45,1629.0
-2026-12-22,CMP003,Creator Collaboration,YouTube,Influencer,3558,170,18,0,312,749.8,0.0
-2026-12-22,CMP004,Weekly Newsletter,Email,Email,3694,249,42,2,577,313.93,5511.92
-2026-12-22,CMP005,Organic Search Boost,Website,SEO,4224,189,24,1,295,464.57,2204.02
-2026-12-23,CMP001,Summer Product Launch,Instagram,Social Media,5391,192,22,1,432,960.93,2147.63
-2026-12-23,CMP002,Search Growth Campaign,Google,Paid Ads,6625,303,27,1,648,1431.51,1940.23
-2026-12-23,CMP003,Creator Collaboration,YouTube,Influencer,3862,201,36,1,230,766.1,2307.47
-2026-12-23,CMP004,Weekly Newsletter,Email,Email,2972,260,50,3,417,293.68,7051.13
-2026-12-23,CMP005,Organic Search Boost,Website,SEO,5203,171,24,1,386,447.07,1670.39
-2026-12-24,CMP001,Summer Product Launch,Instagram,Social Media,6103,256,32,1,549,846.35,2733.66
-2026-12-24,CMP002,Search Growth Campaign,Google,Paid Ads,6380,263,18,0,319,1169.8,0.0
-2026-12-24,CMP003,Creator Collaboration,YouTube,Influencer,3999,266,48,1,621,675.19,2037.97
-2026-12-24,CMP004,Weekly Newsletter,Email,Email,3723,275,50,2,517,348.43,5182.87
-2026-12-24,CMP005,Organic Search Boost,Website,SEO,3195,126,21,1,277,407.65,2290.3
-2026-12-25,CMP001,Summer Product Launch,Instagram,Social Media,7047,253,26,0,402,628.37,0.0
-2026-12-25,CMP002,Search Growth Campaign,Google,Paid Ads,8510,293,27,1,657,1068.57,2480.21
-2026-12-25,CMP003,Creator Collaboration,YouTube,Influencer,5558,297,40,1,681,607.16,2322.69
-2026-12-25,CMP004,Weekly Newsletter,Email,Email,4079,359,69,3,557,304.1,8764.96
-2026-12-25,CMP005,Organic Search Boost,Website,SEO,5486,214,27,0,292,570.54,0.0
-2026-12-26,CMP001,Summer Product Launch,Instagram,Social Media,5592,181,25,1,268,867.74,2666.4
-2026-12-26,CMP002,Search Growth Campaign,Google,Paid Ads,7813,323,36,1,671,1435.64,2289.46
-2026-12-26,CMP003,Creator Collaboration,YouTube,Influencer,5088,280,37,1,357,762.57,2168.0
-2026-12-26,CMP004,Weekly Newsletter,Email,Email,4144,365,64,4,475,295.3,9267.24
-2026-12-26,CMP005,Organic Search Boost,Website,SEO,4662,163,19,1,220,498.34,2230.37
-2026-12-27,CMP001,Summer Product Launch,Instagram,Social Media,5647,227,23,0,473,1004.17,0.0
-2026-12-27,CMP002,Search Growth Campaign,Google,Paid Ads,6706,338,30,1,757,1365.82,1993.9
-2026-12-27,CMP003,Creator Collaboration,YouTube,Influencer,3141,152,19,0,171,677.46,0.0
-2026-12-27,CMP004,Weekly Newsletter,Email,Email,2744,230,48,2,285,293.92,5061.41
-2026-12-27,CMP005,Organic Search Boost,Website,SEO,4532,248,31,1,458,537.18,2975.87
+date,campaign_id,campaign_name,channel,campaign_type,impressions,clicks,leads,conversions,engagements,spend_inr,revenue_inr,budget_inr
+2026-07-01,CMP001,Summer Product Launch,Instagram,Social Media,5390,165,22,0,344,684.16,0.0,900
+2026-07-01,CMP002,Search Growth Campaign,Google,Paid Ads,6541,293,25,1,635,1347.22,2423.11,1200
+2026-07-01,CMP003,Creator Collaboration,YouTube,Influencer,4330,213,31,1,444,761.49,2382.53,750
+2026-07-01,CMP004,Weekly Newsletter,Email,Email,3305,303,53,2,350,289.44,5172.62,300
+2026-07-01,CMP005,Organic Search Boost,Website,SEO,4932,207,35,1,354,474.39,2115.18,550
+2026-07-02,CMP001,Summer Product Launch,Instagram,Social Media,5904,203,21,0,443,905.3,0.0,900
+2026-07-02,CMP002,Search Growth Campaign,Google,Paid Ads,5844,280,25,1,556,1264.59,2476.54,1200
+2026-07-02,CMP003,Creator Collaboration,YouTube,Influencer,4210,250,35,1,528,744.19,1890.0,750
+2026-07-02,CMP004,Weekly Newsletter,Email,Email,3396,250,43,3,458,274.03,8216.69,300
+2026-07-02,CMP005,Organic Search Boost,Website,SEO,4511,183,25,1,305,539.67,2277.95,550
+2026-07-03,CMP001,Summer Product Launch,Instagram,Social Media,6515,222,21,0,328,771.85,0.0,900
+2026-07-03,CMP002,Search Growth Campaign,Google,Paid Ads,8383,357,36,1,470,1211.33,2559.87,1200
+2026-07-03,CMP003,Creator Collaboration,YouTube,Influencer,4536,238,27,1,308,667.14,2404.37,750
+2026-07-03,CMP004,Weekly Newsletter,Email,Email,4332,374,66,3,454,297.61,5428.3,300
+2026-07-03,CMP005,Organic Search Boost,Website,SEO,4658,164,22,0,346,481.09,0.0,550
+2026-07-04,CMP001,Summer Product Launch,Instagram,Social Media,6440,200,23,0,272,821.18,0.0,900
+2026-07-04,CMP002,Search Growth Campaign,Google,Paid Ads,8174,378,34,1,628,1259.02,2214.68,1200
+2026-07-04,CMP003,Creator Collaboration,YouTube,Influencer,4725,309,41,1,538,712.55,2477.0,750
+2026-07-04,CMP004,Weekly Newsletter,Email,Email,4500,375,82,3,695,280.81,6227.1,300
+2026-07-04,CMP005,Organic Search Boost,Website,SEO,4628,199,25,0,240,449.22,0.0,550
+2026-07-05,CMP001,Summer Product Launch,Instagram,Social Media,5925,279,35,1,427,668.78,2493.7,900
+2026-07-05,CMP002,Search Growth Campaign,Google,Paid Ads,5781,241,23,1,438,1269.63,2344.48,1200
+2026-07-05,CMP003,Creator Collaboration,YouTube,Influencer,2866,148,20,1,339,709.12,2743.96,750
+2026-07-05,CMP004,Weekly Newsletter,Email,Email,2728,192,30,2,290,275.36,5386.94,300
+2026-07-05,CMP005,Organic Search Boost,Website,SEO,4755,198,25,1,229,467.26,2556.13,550
+2026-07-06,CMP001,Summer Product Launch,Instagram,Social Media,4435,131,16,0,232,863.6,0.0,900
+2026-07-06,CMP002,Search Growth Campaign,Google,Paid Ads,7865,363,34,1,523,1303.59,2937.51,1200
+2026-07-06,CMP003,Creator Collaboration,YouTube,Influencer,3497,160,27,1,300,687.43,2265.88,750
+2026-07-06,CMP004,Weekly Newsletter,Email,Email,3121,222,43,2,248,299.85,4685.59,300
+2026-07-06,CMP005,Organic Search Boost,Website,SEO,5493,222,31,0,411,497.56,0.0,550
+2026-07-07,CMP001,Summer Product Launch,Instagram,Social Media,4652,156,21,0,232,852.6,0.0,900
+2026-07-07,CMP002,Search Growth Campaign,Google,Paid Ads,7618,364,43,1,663,1163.01,2321.65,1200
+2026-07-07,CMP003,Creator Collaboration,YouTube,Influencer,4186,200,28,1,462,876.22,3056.9,750
+2026-07-07,CMP004,Weekly Newsletter,Email,Email,3475,229,37,2,489,336.18,4289.64,300
+2026-07-07,CMP005,Organic Search Boost,Website,SEO,3488,136,14,0,302,456.16,0.0,550
+2026-07-08,CMP001,Summer Product Launch,Instagram,Social Media,4284,188,18,0,223,1006.14,0.0,900
+2026-07-08,CMP002,Search Growth Campaign,Google,Paid Ads,6499,304,38,1,399,1219.34,2672.07,1200
+2026-07-08,CMP003,Creator Collaboration,YouTube,Influencer,3914,211,23,0,246,681.35,0.0,750
+2026-07-08,CMP004,Weekly Newsletter,Email,Email,3803,341,62,3,752,301.59,7200.09,300
+2026-07-08,CMP005,Organic Search Boost,Website,SEO,4878,192,32,2,304,519.29,4265.86,550
+2026-07-09,CMP001,Summer Product Launch,Instagram,Social Media,5362,162,22,0,355,890.81,0.0,900
+2026-07-09,CMP002,Search Growth Campaign,Google,Paid Ads,7170,279,25,1,355,1256.56,2297.74,1200
+2026-07-09,CMP003,Creator Collaboration,YouTube,Influencer,3976,222,37,0,321,683.42,0.0,750
+2026-07-09,CMP004,Weekly Newsletter,Email,Email,3439,217,40,2,331,253.98,5404.68,300
+2026-07-09,CMP005,Organic Search Boost,Website,SEO,4665,163,20,1,248,529.13,3006.31,550
+2026-07-10,CMP001,Summer Product Launch,Instagram,Social Media,6253,264,33,1,389,824.79,2423.29,900
+2026-07-10,CMP002,Search Growth Campaign,Google,Paid Ads,8627,333,37,1,680,1396.41,2662.8,1200
+2026-07-10,CMP003,Creator Collaboration,YouTube,Influencer,5074,226,31,0,478,663.72,0.0,750
+2026-07-10,CMP004,Weekly Newsletter,Email,Email,3838,269,48,2,493,279.87,5018.41,300
+2026-07-10,CMP005,Organic Search Boost,Website,SEO,5748,166,22,1,311,520.69,2965.67,550
+2026-07-11,CMP001,Summer Product Launch,Instagram,Social Media,5611,210,19,0,442,881.31,0.0,900
+2026-07-11,CMP002,Search Growth Campaign,Google,Paid Ads,8484,430,44,2,648,1283.79,4195.66,1200
+2026-07-11,CMP003,Creator Collaboration,YouTube,Influencer,4639,266,42,1,483,691.25,2918.51,750
+2026-07-11,CMP004,Weekly Newsletter,Email,Email,3784,310,62,3,724,339.87,8099.63,300
+2026-07-11,CMP005,Organic Search Boost,Website,SEO,5717,292,36,1,325,580.21,2239.81,550
+2026-07-12,CMP001,Summer Product Launch,Instagram,Social Media,5497,155,15,0,355,782.5,0.0,900
+2026-07-12,CMP002,Search Growth Campaign,Google,Paid Ads,6345,237,15,0,293,1191.03,0.0,1200
+2026-07-12,CMP003,Creator Collaboration,YouTube,Influencer,3758,225,32,1,474,650.67,2337.14,750
+2026-07-12,CMP004,Weekly Newsletter,Email,Email,3594,273,52,2,515,296.47,5380.66,300
+2026-07-12,CMP005,Organic Search Boost,Website,SEO,3498,115,9,0,241,537.47,0.0,550
+2026-07-13,CMP001,Summer Product Launch,Instagram,Social Media,5879,238,28,1,309,857.83,2106.91,900
+2026-07-13,CMP002,Search Growth Campaign,Google,Paid Ads,5591,224,21,1,262,1465.1,1916.24,1200
+2026-07-13,CMP003,Creator Collaboration,YouTube,Influencer,3588,208,28,0,278,764.98,0.0,750
+2026-07-13,CMP004,Weekly Newsletter,Email,Email,3137,231,44,2,538,309.86,5053.35,300
+2026-07-13,CMP005,Organic Search Boost,Website,SEO,4506,148,22,1,260,555.73,2534.18,550
+2026-07-14,CMP001,Summer Product Launch,Instagram,Social Media,5417,233,36,1,385,863.62,2776.68,900
+2026-07-14,CMP002,Search Growth Campaign,Google,Paid Ads,7071,317,33,1,479,1051.3,1674.46,1200
+2026-07-14,CMP003,Creator Collaboration,YouTube,Influencer,3874,205,37,1,412,632.65,2521.7,750
+2026-07-14,CMP004,Weekly Newsletter,Email,Email,3477,284,55,2,543,331.92,4000.64,300
+2026-07-14,CMP005,Organic Search Boost,Website,SEO,6165,253,39,1,449,529.04,2380.13,550
+2026-07-15,CMP001,Summer Product Launch,Instagram,Social Media,4713,173,18,0,253,942.25,0.0,900
+2026-07-15,CMP002,Search Growth Campaign,Google,Paid Ads,7170,310,35,1,686,1208.05,1703.22,1200
+2026-07-15,CMP003,Creator Collaboration,YouTube,Influencer,4771,290,36,1,694,492.48,2209.78,750
+2026-07-15,CMP004,Weekly Newsletter,Email,Email,3787,282,54,2,314,291.08,4869.63,300
+2026-07-15,CMP005,Organic Search Boost,Website,SEO,5146,214,30,1,390,544.89,2970.13,550
+2026-07-16,CMP001,Summer Product Launch,Instagram,Social Media,4646,188,21,0,391,812.38,0.0,900
+2026-07-16,CMP002,Search Growth Campaign,Google,Paid Ads,7010,374,35,1,524,1193.93,2558.32,1200
+2026-07-16,CMP003,Creator Collaboration,YouTube,Influencer,4413,227,37,0,498,644.94,0.0,750
+2026-07-16,CMP004,Weekly Newsletter,Email,Email,3706,290,50,2,522,306.1,4094.02,300
+2026-07-16,CMP005,Organic Search Boost,Website,SEO,5073,212,29,1,483,601.75,2369.52,550
+2026-07-17,CMP001,Summer Product Launch,Instagram,Social Media,5509,168,16,0,322,843.99,0.0,900
+2026-07-17,CMP002,Search Growth Campaign,Google,Paid Ads,7195,358,39,1,536,1168.39,2591.95,1200
+2026-07-17,CMP003,Creator Collaboration,YouTube,Influencer,4002,218,31,1,415,713.29,1890.81,750
+2026-07-17,CMP004,Weekly Newsletter,Email,Email,4679,362,68,2,806,265.31,4594.35,300
+2026-07-17,CMP005,Organic Search Boost,Website,SEO,5807,287,30,1,683,511.77,2963.89,550
+2026-07-18,CMP001,Summer Product Launch,Instagram,Social Media,6135,261,23,0,621,813.99,0.0,900
+2026-07-18,CMP002,Search Growth Campaign,Google,Paid Ads,8017,283,30,1,606,1409.31,2180.34,1200
+2026-07-18,CMP003,Creator Collaboration,YouTube,Influencer,4981,299,44,1,591,737.66,2037.99,750
+2026-07-18,CMP004,Weekly Newsletter,Email,Email,3524,297,46,1,417,321.41,2484.58,300
+2026-07-18,CMP005,Organic Search Boost,Website,SEO,6223,235,30,1,381,469.02,2564.9,550
+2026-07-19,CMP001,Summer Product Launch,Instagram,Social Media,4423,180,18,0,267,986.93,0.0,900
+2026-07-19,CMP002,Search Growth Campaign,Google,Paid Ads,4539,196,18,0,302,1110.83,0.0,1200
+2026-07-19,CMP003,Creator Collaboration,YouTube,Influencer,2954,176,32,1,325,676.39,2350.3,750
+2026-07-19,CMP004,Weekly Newsletter,Email,Email,2492,203,34,2,241,294.77,5967.52,300
+2026-07-19,CMP005,Organic Search Boost,Website,SEO,4561,189,21,1,443,560.63,2286.67,550
+2026-07-20,CMP001,Summer Product Launch,Instagram,Social Media,5189,161,18,0,367,705.02,0.0,900
+2026-07-20,CMP002,Search Growth Campaign,Google,Paid Ads,6373,198,22,1,300,1160.77,1939.11,1200
+2026-07-20,CMP003,Creator Collaboration,YouTube,Influencer,4271,302,44,1,519,688.32,2685.87,750
+2026-07-20,CMP004,Weekly Newsletter,Email,Email,4140,310,52,2,604,323.72,5848.86,300
+2026-07-20,CMP005,Organic Search Boost,Website,SEO,4460,185,23,1,213,387.41,2110.65,550
+2026-07-21,CMP001,Summer Product Launch,Instagram,Social Media,3752,116,12,0,144,944.6,0.0,900
+2026-07-21,CMP002,Search Growth Campaign,Google,Paid Ads,6753,342,29,1,561,1319.82,2322.46,1200
+2026-07-21,CMP003,Creator Collaboration,YouTube,Influencer,4093,244,28,1,374,685.25,1974.44,750
+2026-07-21,CMP004,Weekly Newsletter,Email,Email,3896,298,45,2,513,333.84,3203.48,300
+2026-07-21,CMP005,Organic Search Boost,Website,SEO,4179,196,26,1,396,442.99,2008.16,550
+2026-07-22,CMP001,Summer Product Launch,Instagram,Social Media,5236,195,22,0,222,863.44,0.0,900
+2026-07-22,CMP002,Search Growth Campaign,Google,Paid Ads,5478,180,20,1,199,1122.42,1749.06,1200
+2026-07-22,CMP003,Creator Collaboration,YouTube,Influencer,4557,304,45,1,697,637.48,2404.01,750
+2026-07-22,CMP004,Weekly Newsletter,Email,Email,3161,315,71,4,673,272.37,10797.03,300
+2026-07-22,CMP005,Organic Search Boost,Website,SEO,4949,227,32,1,351,531.85,2519.28,550
+2026-07-23,CMP001,Summer Product Launch,Instagram,Social Media,5252,171,16,0,385,996.96,0.0,900
+2026-07-23,CMP002,Search Growth Campaign,Google,Paid Ads,7902,356,36,1,850,1299.62,2421.14,1200
+2026-07-23,CMP003,Creator Collaboration,YouTube,Influencer,4074,221,39,1,496,700.8,2487.08,750
+2026-07-23,CMP004,Weekly Newsletter,Email,Email,3512,244,42,1,478,262.49,2578.93,300
+2026-07-23,CMP005,Organic Search Boost,Website,SEO,3692,145,21,1,274,551.29,2413.62,550
+2026-07-24,CMP001,Summer Product Launch,Instagram,Social Media,5303,193,24,1,459,943.5,2353.72,900
+2026-07-24,CMP002,Search Growth Campaign,Google,Paid Ads,7559,349,33,1,426,1281.61,2223.61,1200
+2026-07-24,CMP003,Creator Collaboration,YouTube,Influencer,4868,254,36,1,345,620.24,2231.57,750
+2026-07-24,CMP004,Weekly Newsletter,Email,Email,3637,217,28,1,447,300.93,2358.84,300
+2026-07-24,CMP005,Organic Search Boost,Website,SEO,3897,163,26,1,348,481.01,2136.49,550
+2026-07-25,CMP001,Summer Product Launch,Instagram,Social Media,5776,236,36,1,480,1011.93,2412.45,900
+2026-07-25,CMP002,Search Growth Campaign,Google,Paid Ads,7743,353,37,2,664,1356.41,4304.91,1200
+2026-07-25,CMP003,Creator Collaboration,YouTube,Influencer,4536,234,37,1,306,719.5,2404.89,750
+2026-07-25,CMP004,Weekly Newsletter,Email,Email,4323,265,52,2,595,256.73,4759.11,300
+2026-07-25,CMP005,Organic Search Boost,Website,SEO,5013,220,22,1,254,470.76,2383.69,550
+2026-07-26,CMP001,Summer Product Launch,Instagram,Social Media,4051,154,18,0,228,683.52,0.0,900
+2026-07-26,CMP002,Search Growth Campaign,Google,Paid Ads,6035,270,27,1,322,1111.11,1989.81,1200
+2026-07-26,CMP003,Creator Collaboration,YouTube,Influencer,3832,242,31,0,436,580.72,0.0,750
+2026-07-26,CMP004,Weekly Newsletter,Email,Email,3063,246,42,2,365,279.72,4196.38,300
+2026-07-26,CMP005,Organic Search Boost,Website,SEO,3363,140,18,0,175,579.41,0.0,550
+2026-07-27,CMP001,Summer Product Launch,Instagram,Social Media,5059,149,18,0,251,786.1,0.0,900
+2026-07-27,CMP002,Search Growth Campaign,Google,Paid Ads,6292,316,37,2,448,1316.18,5754.4,1200
+2026-07-27,CMP003,Creator Collaboration,YouTube,Influencer,3943,194,27,0,347,688.37,0.0,750
+2026-07-27,CMP004,Weekly Newsletter,Email,Email,3778,293,53,2,685,313.45,5615.72,300
+2026-07-27,CMP005,Organic Search Boost,Website,SEO,4874,208,22,1,476,547.01,2703.09,550
+2026-07-28,CMP001,Summer Product Launch,Instagram,Social Media,5753,213,30,1,508,819.77,2517.54,900
+2026-07-28,CMP002,Search Growth Campaign,Google,Paid Ads,7112,179,13,0,208,1309.69,0.0,1200
+2026-07-28,CMP003,Creator Collaboration,YouTube,Influencer,4774,247,46,1,568,728.56,2965.91,750
+2026-07-28,CMP004,Weekly Newsletter,Email,Email,3166,249,44,1,422,292.33,2140.23,300
+2026-07-28,CMP005,Organic Search Boost,Website,SEO,4719,182,23,1,372,530.84,2050.1,550
+2026-07-29,CMP001,Summer Product Launch,Instagram,Social Media,5889,195,18,0,259,889.39,0.0,900
+2026-07-29,CMP002,Search Growth Campaign,Google,Paid Ads,7400,347,37,1,679,1291.38,2294.08,1200
+2026-07-29,CMP003,Creator Collaboration,YouTube,Influencer,4528,293,52,2,596,692.32,5046.9,750
+2026-07-29,CMP004,Weekly Newsletter,Email,Email,3652,296,59,3,494,278.12,6764.8,300
+2026-07-29,CMP005,Organic Search Boost,Website,SEO,4701,195,27,1,297,537.81,2532.59,550
+2026-07-30,CMP001,Summer Product Launch,Instagram,Social Media,6099,200,18,0,291,763.21,0.0,900
+2026-07-30,CMP002,Search Growth Campaign,Google,Paid Ads,6525,315,33,1,633,1301.23,2615.65,1200
+2026-07-30,CMP003,Creator Collaboration,YouTube,Influencer,3920,159,22,0,257,773.19,0.0,750
+2026-07-30,CMP004,Weekly Newsletter,Email,Email,3383,286,47,2,662,329.58,4409.56,300
+2026-07-30,CMP005,Organic Search Boost,Website,SEO,5082,179,26,1,253,505.1,2133.19,550
+2026-07-31,CMP001,Summer Product Launch,Instagram,Social Media,5644,210,21,0,439,744.45,0.0,900
+2026-07-31,CMP002,Search Growth Campaign,Google,Paid Ads,9815,368,44,2,685,1301.4,4882.84,1200
+2026-07-31,CMP003,Creator Collaboration,YouTube,Influencer,4639,299,38,1,459,654.89,2378.91,750
+2026-07-31,CMP004,Weekly Newsletter,Email,Email,4336,407,72,3,976,266.56,6959.24,300
+2026-07-31,CMP005,Organic Search Boost,Website,SEO,4890,200,31,2,238,470.67,5804.71,550
+2026-08-01,CMP001,Summer Product Launch,Instagram,Social Media,5885,216,26,0,471,815.29,0.0,900
+2026-08-01,CMP002,Search Growth Campaign,Google,Paid Ads,8353,363,33,1,867,1349.37,2463.13,1200
+2026-08-01,CMP003,Creator Collaboration,YouTube,Influencer,5318,347,52,2,573,786.94,5591.07,750
+2026-08-01,CMP004,Weekly Newsletter,Email,Email,4398,373,56,3,612,259.33,6365.67,300
+2026-08-01,CMP005,Organic Search Boost,Website,SEO,5878,277,34,1,621,487.98,2435.71,550
+2026-08-02,CMP001,Summer Product Launch,Instagram,Social Media,5387,180,22,0,300,888.28,0.0,900
+2026-08-02,CMP002,Search Growth Campaign,Google,Paid Ads,5927,260,24,1,576,1237.69,2314.64,1200
+2026-08-02,CMP003,Creator Collaboration,YouTube,Influencer,3250,173,21,1,248,688.45,2850.96,750
+2026-08-02,CMP004,Weekly Newsletter,Email,Email,3256,257,46,3,352,230.41,5098.38,300
+2026-08-02,CMP005,Organic Search Boost,Website,SEO,4238,183,25,1,296,550.95,2760.57,550
+2026-08-03,CMP001,Summer Product Launch,Instagram,Social Media,5800,209,22,0,494,859.4,0.0,900
+2026-08-03,CMP002,Search Growth Campaign,Google,Paid Ads,4800,179,14,0,328,1218.17,0.0,1200
+2026-08-03,CMP003,Creator Collaboration,YouTube,Influencer,3676,261,46,1,452,674.55,1997.78,750
+2026-08-03,CMP004,Weekly Newsletter,Email,Email,3549,249,44,1,361,277.14,2452.02,300
+2026-08-03,CMP005,Organic Search Boost,Website,SEO,4935,166,24,1,228,531.64,2396.28,550
+2026-08-04,CMP001,Summer Product Launch,Instagram,Social Media,5002,182,23,0,421,980.2,0.0,900
+2026-08-04,CMP002,Search Growth Campaign,Google,Paid Ads,7412,410,53,1,503,1134.18,2919.72,1200
+2026-08-04,CMP003,Creator Collaboration,YouTube,Influencer,3449,178,26,1,279,654.46,2164.03,750
+2026-08-04,CMP004,Weekly Newsletter,Email,Email,3220,328,61,3,757,285.33,7004.75,300
+2026-08-04,CMP005,Organic Search Boost,Website,SEO,3204,106,10,0,220,440.23,0.0,550
+2026-08-05,CMP001,Summer Product Launch,Instagram,Social Media,6005,220,29,0,513,894.54,0.0,900
+2026-08-05,CMP002,Search Growth Campaign,Google,Paid Ads,7256,348,31,1,562,1101.98,2430.28,1200
+2026-08-05,CMP003,Creator Collaboration,YouTube,Influencer,3710,204,31,1,380,808.63,2846.94,750
+2026-08-05,CMP004,Weekly Newsletter,Email,Email,4327,324,67,3,521,287.64,5301.92,300
+2026-08-05,CMP005,Organic Search Boost,Website,SEO,3820,170,27,1,257,515.1,2146.11,550
+2026-08-06,CMP001,Summer Product Launch,Instagram,Social Media,5683,197,29,0,271,934.94,0.0,900
+2026-08-06,CMP002,Search Growth Campaign,Google,Paid Ads,6435,287,28,1,565,1332.76,2627.59,1200
+2026-08-06,CMP003,Creator Collaboration,YouTube,Influencer,4856,313,41,1,359,656.35,2408.17,750
+2026-08-06,CMP004,Weekly Newsletter,Email,Email,4299,358,62,4,610,234.88,6780.26,300
+2026-08-06,CMP005,Organic Search Boost,Website,SEO,4734,195,20,0,283,600.18,0.0,550
+2026-08-07,CMP001,Summer Product Launch,Instagram,Social Media,5706,190,15,0,420,921.87,0.0,900
+2026-08-07,CMP002,Search Growth Campaign,Google,Paid Ads,6875,273,27,0,500,1326.78,0.0,1200
+2026-08-07,CMP003,Creator Collaboration,YouTube,Influencer,3494,169,28,0,360,675.67,0.0,750
+2026-08-07,CMP004,Weekly Newsletter,Email,Email,3848,322,62,4,548,293.91,10126.46,300
+2026-08-07,CMP005,Organic Search Boost,Website,SEO,6076,220,26,1,374,421.86,2480.07,550
+2026-08-08,CMP001,Summer Product Launch,Instagram,Social Media,6162,174,20,0,405,690.37,0.0,900
+2026-08-08,CMP002,Search Growth Campaign,Google,Paid Ads,8040,379,48,2,729,1332.24,6697.52,1200
+2026-08-08,CMP003,Creator Collaboration,YouTube,Influencer,4322,249,37,1,286,627.73,3208.45,750
+2026-08-08,CMP004,Weekly Newsletter,Email,Email,3823,339,60,3,424,316.87,5843.52,300
+2026-08-08,CMP005,Organic Search Boost,Website,SEO,5812,285,39,1,460,474.64,2256.38,550
+2026-08-09,CMP001,Summer Product Launch,Instagram,Social Media,4444,172,15,0,404,817.73,0.0,900
+2026-08-09,CMP002,Search Growth Campaign,Google,Paid Ads,7204,372,42,1,865,1353.64,2541.7,1200
+2026-08-09,CMP003,Creator Collaboration,YouTube,Influencer,3678,211,32,1,425,720.39,2915.76,750
+2026-08-09,CMP004,Weekly Newsletter,Email,Email,2001,153,26,0,183,302.83,0.0,300
+2026-08-09,CMP005,Organic Search Boost,Website,SEO,4419,157,18,1,214,472.87,2561.77,550
+2026-08-10,CMP001,Summer Product Launch,Instagram,Social Media,6362,238,27,1,276,730.17,2813.89,900
+2026-08-10,CMP002,Search Growth Campaign,Google,Paid Ads,6633,280,25,1,535,1281.99,2628.11,1200
+2026-08-10,CMP003,Creator Collaboration,YouTube,Influencer,4352,227,42,1,276,788.27,2878.77,750
+2026-08-10,CMP004,Weekly Newsletter,Email,Email,4563,408,84,4,545,293.48,9306.83,300
+2026-08-10,CMP005,Organic Search Boost,Website,SEO,5490,224,25,1,295,546.06,2629.13,550
+2026-08-11,CMP001,Summer Product Launch,Instagram,Social Media,5030,156,16,0,260,870.14,0.0,900
+2026-08-11,CMP002,Search Growth Campaign,Google,Paid Ads,4388,167,19,0,233,1295.07,0.0,1200
+2026-08-11,CMP003,Creator Collaboration,YouTube,Influencer,4029,229,43,2,269,678.54,4384.75,750
+2026-08-11,CMP004,Weekly Newsletter,Email,Email,3820,301,50,3,578,296.57,9614.57,300
+2026-08-11,CMP005,Organic Search Boost,Website,SEO,5706,238,35,1,513,457.31,2560.9,550
+2026-08-12,CMP001,Summer Product Launch,Instagram,Social Media,5225,154,14,0,209,699.75,0.0,900
+2026-08-12,CMP002,Search Growth Campaign,Google,Paid Ads,6789,222,21,0,288,1512.0,0.0,1200
+2026-08-12,CMP003,Creator Collaboration,YouTube,Influencer,4939,286,43,1,379,723.1,2672.16,750
+2026-08-12,CMP004,Weekly Newsletter,Email,Email,3979,265,50,2,481,281.51,4784.12,300
+2026-08-12,CMP005,Organic Search Boost,Website,SEO,4095,156,16,0,262,442.5,0.0,550
+2026-08-13,CMP001,Summer Product Launch,Instagram,Social Media,4846,156,22,0,220,832.0,0.0,900
+2026-08-13,CMP002,Search Growth Campaign,Google,Paid Ads,6764,377,38,1,595,1318.52,2713.46,1200
+2026-08-13,CMP003,Creator Collaboration,YouTube,Influencer,3272,184,22,1,441,677.94,1722.91,750
+2026-08-13,CMP004,Weekly Newsletter,Email,Email,2412,187,32,1,209,332.37,2819.48,300
+2026-08-13,CMP005,Organic Search Boost,Website,SEO,3496,150,21,1,186,549.07,1992.31,550
+2026-08-14,CMP001,Summer Product Launch,Instagram,Social Media,5381,205,18,0,309,978.89,0.0,900
+2026-08-14,CMP002,Search Growth Campaign,Google,Paid Ads,8013,356,42,1,528,1027.41,2118.87,1200
+2026-08-14,CMP003,Creator Collaboration,YouTube,Influencer,4909,219,27,0,434,674.42,0.0,750
+2026-08-14,CMP004,Weekly Newsletter,Email,Email,3825,334,67,3,661,288.24,7346.92,300
+2026-08-14,CMP005,Organic Search Boost,Website,SEO,4758,168,19,0,279,508.1,0.0,550
+2026-08-15,CMP001,Summer Product Launch,Instagram,Social Media,5995,204,25,0,225,726.44,0.0,900
+2026-08-15,CMP002,Search Growth Campaign,Google,Paid Ads,8659,286,30,1,347,1230.87,2592.57,1200
+2026-08-15,CMP003,Creator Collaboration,YouTube,Influencer,4656,206,18,0,354,631.05,0.0,750
+2026-08-15,CMP004,Weekly Newsletter,Email,Email,3530,276,44,2,634,313.58,5024.59,300
+2026-08-15,CMP005,Organic Search Boost,Website,SEO,6294,219,28,1,293,563.23,1902.38,550
+2026-08-16,CMP001,Summer Product Launch,Instagram,Social Media,5527,205,25,0,298,817.38,0.0,900
+2026-08-16,CMP002,Search Growth Campaign,Google,Paid Ads,6085,276,24,1,446,1614.28,1778.05,1200
+2026-08-16,CMP003,Creator Collaboration,YouTube,Influencer,3315,194,27,1,428,782.29,2467.35,750
+2026-08-16,CMP004,Weekly Newsletter,Email,Email,2227,212,40,2,442,263.4,4218.46,300
+2026-08-16,CMP005,Organic Search Boost,Website,SEO,4220,174,26,0,310,548.69,0.0,550
+2026-08-17,CMP001,Summer Product Launch,Instagram,Social Media,4282,158,12,0,277,723.17,0.0,900
+2026-08-17,CMP002,Search Growth Campaign,Google,Paid Ads,7754,341,30,1,675,1409.11,2587.7,1200
+2026-08-17,CMP003,Creator Collaboration,YouTube,Influencer,3983,177,26,0,421,752.63,0.0,750
+2026-08-17,CMP004,Weekly Newsletter,Email,Email,3124,246,56,3,550,279.11,7435.17,300
+2026-08-17,CMP005,Organic Search Boost,Website,SEO,4859,178,22,0,374,506.76,0.0,550
+2026-08-18,CMP001,Summer Product Launch,Instagram,Social Media,4192,164,20,0,332,826.15,0.0,900
+2026-08-18,CMP002,Search Growth Campaign,Google,Paid Ads,6361,328,29,1,529,1182.71,2486.78,1200
+2026-08-18,CMP003,Creator Collaboration,YouTube,Influencer,4529,233,24,0,417,662.77,0.0,750
+2026-08-18,CMP004,Weekly Newsletter,Email,Email,3398,349,46,2,672,266.16,4454.62,300
+2026-08-18,CMP005,Organic Search Boost,Website,SEO,3388,139,23,1,313,512.99,2758.72,550
+2026-08-19,CMP001,Summer Product Launch,Instagram,Social Media,4837,123,16,0,282,763.92,0.0,900
+2026-08-19,CMP002,Search Growth Campaign,Google,Paid Ads,6368,307,24,1,732,1075.29,2168.05,1200
+2026-08-19,CMP003,Creator Collaboration,YouTube,Influencer,4654,258,31,1,579,705.13,2413.13,750
+2026-08-19,CMP004,Weekly Newsletter,Email,Email,3586,279,39,1,368,327.44,1921.08,300
+2026-08-19,CMP005,Organic Search Boost,Website,SEO,4237,171,20,1,340,525.33,1940.87,550
+2026-08-20,CMP001,Summer Product Launch,Instagram,Social Media,4716,153,19,0,349,925.89,0.0,900
+2026-08-20,CMP002,Search Growth Campaign,Google,Paid Ads,6264,262,30,1,500,1463.74,3193.68,1200
+2026-08-20,CMP003,Creator Collaboration,YouTube,Influencer,4134,195,24,0,318,626.0,0.0,750
+2026-08-20,CMP004,Weekly Newsletter,Email,Email,3074,270,41,3,462,286.46,7275.62,300
+2026-08-20,CMP005,Organic Search Boost,Website,SEO,5662,256,34,1,527,510.53,2007.5,550
+2026-08-21,CMP001,Summer Product Launch,Instagram,Social Media,6484,229,17,0,538,908.46,0.0,900
+2026-08-21,CMP002,Search Growth Campaign,Google,Paid Ads,6520,304,35,1,638,1249.01,2495.84,1200
+2026-08-21,CMP003,Creator Collaboration,YouTube,Influencer,3803,200,26,1,382,660.56,2244.95,750
+2026-08-21,CMP004,Weekly Newsletter,Email,Email,4331,333,56,3,582,242.37,7700.89,300
+2026-08-21,CMP005,Organic Search Boost,Website,SEO,5427,242,22,0,348,513.69,0.0,550
+2026-08-22,CMP001,Summer Product Launch,Instagram,Social Media,5691,215,29,1,497,827.83,1662.31,900
+2026-08-22,CMP002,Search Growth Campaign,Google,Paid Ads,8816,427,37,1,1016,1357.57,2945.59,1200
+2026-08-22,CMP003,Creator Collaboration,YouTube,Influencer,4603,275,38,1,483,729.02,2602.53,750
+2026-08-22,CMP004,Weekly Newsletter,Email,Email,4234,328,72,3,441,282.38,7211.53,300
+2026-08-22,CMP005,Organic Search Boost,Website,SEO,4560,153,13,0,231,444.08,0.0,550
+2026-08-23,CMP001,Summer Product Launch,Instagram,Social Media,4279,153,17,0,172,890.39,0.0,900
+2026-08-23,CMP002,Search Growth Campaign,Google,Paid Ads,6971,328,25,1,703,1114.42,2894.38,1200
+2026-08-23,CMP003,Creator Collaboration,YouTube,Influencer,3832,214,29,1,291,674.05,2482.45,750
+2026-08-23,CMP004,Weekly Newsletter,Email,Email,2997,222,32,1,381,245.15,2655.44,300
+2026-08-23,CMP005,Organic Search Boost,Website,SEO,5033,162,23,1,270,477.16,2435.51,550
+2026-08-24,CMP001,Summer Product Launch,Instagram,Social Media,5366,163,20,0,279,896.14,0.0,900
+2026-08-24,CMP002,Search Growth Campaign,Google,Paid Ads,5872,195,18,0,259,1056.12,0.0,1200
+2026-08-24,CMP003,Creator Collaboration,YouTube,Influencer,3570,183,29,1,427,690.9,2616.69,750
+2026-08-24,CMP004,Weekly Newsletter,Email,Email,3613,294,49,2,353,276.59,5156.87,300
+2026-08-24,CMP005,Organic Search Boost,Website,SEO,3054,139,9,0,286,551.27,0.0,550
+2026-08-25,CMP001,Summer Product Launch,Instagram,Social Media,4517,177,15,0,417,845.32,0.0,900
+2026-08-25,CMP002,Search Growth Campaign,Google,Paid Ads,5969,296,32,0,608,1199.55,0.0,1200
+2026-08-25,CMP003,Creator Collaboration,YouTube,Influencer,3435,225,31,0,518,652.59,0.0,750
+2026-08-25,CMP004,Weekly Newsletter,Email,Email,3640,248,30,1,382,245.91,2136.74,300
+2026-08-25,CMP005,Organic Search Boost,Website,SEO,4208,208,27,1,369,411.18,2171.11,550
+2026-08-26,CMP001,Summer Product Launch,Instagram,Social Media,4560,176,17,0,305,800.19,0.0,900
+2026-08-26,CMP002,Search Growth Campaign,Google,Paid Ads,6578,287,25,1,480,1279.8,2368.99,1200
+2026-08-26,CMP003,Creator Collaboration,YouTube,Influencer,4491,240,32,1,467,818.76,1930.88,750
+2026-08-26,CMP004,Weekly Newsletter,Email,Email,2782,228,50,2,362,305.12,4407.69,300
+2026-08-26,CMP005,Organic Search Boost,Website,SEO,4557,165,20,1,203,461.64,2117.8,550
+2026-08-27,CMP001,Summer Product Launch,Instagram,Social Media,5443,202,25,1,429,857.47,2537.2,900
+2026-08-27,CMP002,Search Growth Campaign,Google,Paid Ads,6725,283,37,1,365,1166.77,2551.9,1200
+2026-08-27,CMP003,Creator Collaboration,YouTube,Influencer,3408,212,29,0,365,783.21,0.0,750
+2026-08-27,CMP004,Weekly Newsletter,Email,Email,4367,376,67,4,457,304.78,9560.68,300
+2026-08-27,CMP005,Organic Search Boost,Website,SEO,5028,212,27,1,470,506.5,2375.57,550
+2026-08-28,CMP001,Summer Product Launch,Instagram,Social Media,5061,189,13,0,253,809.36,0.0,900
+2026-08-28,CMP002,Search Growth Campaign,Google,Paid Ads,8358,358,36,1,707,1192.18,2748.79,1200
+2026-08-28,CMP003,Creator Collaboration,YouTube,Influencer,4859,296,45,2,653,646.56,3834.6,750
+2026-08-28,CMP004,Weekly Newsletter,Email,Email,4425,375,68,2,472,323.01,3942.71,300
+2026-08-28,CMP005,Organic Search Boost,Website,SEO,7016,292,41,1,592,409.49,2189.05,550
+2026-08-29,CMP001,Summer Product Launch,Instagram,Social Media,5077,214,26,0,405,823.73,0.0,900
+2026-08-29,CMP002,Search Growth Campaign,Google,Paid Ads,7793,373,36,1,543,1074.14,1707.79,1200
+2026-08-29,CMP003,Creator Collaboration,YouTube,Influencer,4742,220,30,1,267,549.08,2079.71,750
+2026-08-29,CMP004,Weekly Newsletter,Email,Email,4307,296,54,3,530,323.31,7099.95,300
+2026-08-29,CMP005,Organic Search Boost,Website,SEO,5050,213,28,1,446,506.59,2686.57,550
+2026-08-30,CMP001,Summer Product Launch,Instagram,Social Media,5169,199,20,0,243,981.2,0.0,900
+2026-08-30,CMP002,Search Growth Campaign,Google,Paid Ads,5537,272,26,1,333,1425.11,2033.45,1200
+2026-08-30,CMP003,Creator Collaboration,YouTube,Influencer,3794,218,32,1,360,713.9,2571.28,750
+2026-08-30,CMP004,Weekly Newsletter,Email,Email,3267,264,49,3,433,316.65,7246.43,300
+2026-08-30,CMP005,Organic Search Boost,Website,SEO,4268,170,22,1,369,473.81,2547.8,550
+2026-08-31,CMP001,Summer Product Launch,Instagram,Social Media,5261,235,26,0,419,782.1,0.0,900
+2026-08-31,CMP002,Search Growth Campaign,Google,Paid Ads,7490,349,41,1,639,1208.48,3346.39,1200
+2026-08-31,CMP003,Creator Collaboration,YouTube,Influencer,3746,188,22,1,269,674.49,2444.58,750
+2026-08-31,CMP004,Weekly Newsletter,Email,Email,3916,281,42,2,523,318.03,5032.77,300
+2026-08-31,CMP005,Organic Search Boost,Website,SEO,5082,185,22,0,425,565.06,0.0,550
+2026-09-01,CMP001,Summer Product Launch,Instagram,Social Media,5978,279,24,0,471,797.63,0.0,900
+2026-09-01,CMP002,Search Growth Campaign,Google,Paid Ads,6555,251,26,1,288,1310.13,2577.7,1200
+2026-09-01,CMP003,Creator Collaboration,YouTube,Influencer,3916,270,39,1,604,629.83,1790.82,750
+2026-09-01,CMP004,Weekly Newsletter,Email,Email,3547,267,62,3,421,321.78,6222.37,300
+2026-09-01,CMP005,Organic Search Boost,Website,SEO,4720,192,18,0,297,500.7,0.0,550
+2026-09-02,CMP001,Summer Product Launch,Instagram,Social Media,4863,166,20,0,378,941.87,0.0,900
+2026-09-02,CMP002,Search Growth Campaign,Google,Paid Ads,7157,345,32,1,421,1372.45,2852.09,1200
+2026-09-02,CMP003,Creator Collaboration,YouTube,Influencer,3673,202,28,1,387,654.55,1880.05,750
+2026-09-02,CMP004,Weekly Newsletter,Email,Email,3268,264,41,1,364,307.03,2452.82,300
+2026-09-02,CMP005,Organic Search Boost,Website,SEO,5932,245,34,1,334,435.65,2953.99,550
+2026-09-03,CMP001,Summer Product Launch,Instagram,Social Media,4548,158,18,0,319,824.08,0.0,900
+2026-09-03,CMP002,Search Growth Campaign,Google,Paid Ads,5662,283,30,1,313,1052.23,2139.38,1200
+2026-09-03,CMP003,Creator Collaboration,YouTube,Influencer,4673,225,31,1,342,533.31,2761.83,750
+2026-09-03,CMP004,Weekly Newsletter,Email,Email,3743,308,64,3,492,228.68,6375.98,300
+2026-09-03,CMP005,Organic Search Boost,Website,SEO,4590,194,28,1,445,489.29,1753.78,550
+2026-09-04,CMP001,Summer Product Launch,Instagram,Social Media,6239,189,24,0,259,860.78,0.0,900
+2026-09-04,CMP002,Search Growth Campaign,Google,Paid Ads,9359,393,27,1,503,1251.67,2786.73,1200
+2026-09-04,CMP003,Creator Collaboration,YouTube,Influencer,4940,283,43,2,373,767.97,3693.76,750
+2026-09-04,CMP004,Weekly Newsletter,Email,Email,4633,424,71,4,926,327.83,13201.52,300
+2026-09-04,CMP005,Organic Search Boost,Website,SEO,5118,197,23,0,325,361.87,0.0,550
+2026-09-05,CMP001,Summer Product Launch,Instagram,Social Media,5672,244,29,1,284,872.22,2689.24,900
+2026-09-05,CMP002,Search Growth Campaign,Google,Paid Ads,8936,404,43,2,636,1213.96,5083.49,1200
+2026-09-05,CMP003,Creator Collaboration,YouTube,Influencer,4581,264,43,2,341,700.82,3131.63,750
+2026-09-05,CMP004,Weekly Newsletter,Email,Email,3181,299,55,3,387,272.94,5569.87,300
+2026-09-05,CMP005,Organic Search Boost,Website,SEO,5386,202,26,1,241,541.73,2767.32,550
+2026-09-06,CMP001,Summer Product Launch,Instagram,Social Media,5603,191,15,0,274,919.0,0.0,900
+2026-09-06,CMP002,Search Growth Campaign,Google,Paid Ads,5555,295,32,1,666,1327.7,2386.96,1200
+2026-09-06,CMP003,Creator Collaboration,YouTube,Influencer,3106,126,18,0,250,784.65,0.0,750
+2026-09-06,CMP004,Weekly Newsletter,Email,Email,2808,215,41,3,383,344.4,8375.37,300
+2026-09-06,CMP005,Organic Search Boost,Website,SEO,3731,163,17,0,370,494.26,0.0,550
+2026-09-07,CMP001,Summer Product Launch,Instagram,Social Media,3677,136,14,0,276,842.63,0.0,900
+2026-09-07,CMP002,Search Growth Campaign,Google,Paid Ads,5549,234,25,1,390,1048.9,2633.99,1200
+2026-09-07,CMP003,Creator Collaboration,YouTube,Influencer,4077,171,26,0,315,721.62,0.0,750
+2026-09-07,CMP004,Weekly Newsletter,Email,Email,3409,266,43,2,514,286.62,5486.13,300
+2026-09-07,CMP005,Organic Search Boost,Website,SEO,4306,154,15,0,305,482.27,0.0,550
+2026-09-08,CMP001,Summer Product Launch,Instagram,Social Media,4637,192,17,0,358,944.35,0.0,900
+2026-09-08,CMP002,Search Growth Campaign,Google,Paid Ads,6284,303,19,0,353,1214.91,0.0,1200
+2026-09-08,CMP003,Creator Collaboration,YouTube,Influencer,4149,259,47,1,320,698.82,3037.72,750
+2026-09-08,CMP004,Weekly Newsletter,Email,Email,4043,283,51,2,459,271.26,4111.83,300
+2026-09-08,CMP005,Organic Search Boost,Website,SEO,5261,207,27,1,448,451.42,2658.89,550
+2026-09-09,CMP001,Summer Product Launch,Instagram,Social Media,6824,228,25,0,266,919.62,0.0,900
+2026-09-09,CMP002,Search Growth Campaign,Google,Paid Ads,7241,293,27,1,367,1374.49,2188.39,1200
+2026-09-09,CMP003,Creator Collaboration,YouTube,Influencer,3157,147,16,0,202,616.78,0.0,750
+2026-09-09,CMP004,Weekly Newsletter,Email,Email,3409,316,62,3,722,286.17,6745.11,300
+2026-09-09,CMP005,Organic Search Boost,Website,SEO,5029,179,23,0,200,510.59,0.0,550
+2026-09-10,CMP001,Summer Product Launch,Instagram,Social Media,6333,198,24,0,348,841.47,0.0,900
+2026-09-10,CMP002,Search Growth Campaign,Google,Paid Ads,7491,392,39,2,581,1162.28,5336.17,1200
+2026-09-10,CMP003,Creator Collaboration,YouTube,Influencer,4636,322,44,1,364,661.63,2831.16,750
+2026-09-10,CMP004,Weekly Newsletter,Email,Email,3707,332,64,4,588,327.58,11730.38,300
+2026-09-10,CMP005,Organic Search Boost,Website,SEO,5210,200,23,1,224,510.81,2681.71,550
+2026-09-11,CMP001,Summer Product Launch,Instagram,Social Media,5614,196,28,1,434,704.52,2324.66,900
+2026-09-11,CMP002,Search Growth Campaign,Google,Paid Ads,7645,269,34,1,412,1241.25,2270.0,1200
+2026-09-11,CMP003,Creator Collaboration,YouTube,Influencer,4448,278,42,1,350,710.19,2338.76,750
+2026-09-11,CMP004,Weekly Newsletter,Email,Email,3764,269,36,2,439,318.94,5136.17,300
+2026-09-11,CMP005,Organic Search Boost,Website,SEO,5224,228,29,1,319,484.41,3107.22,550
+2026-09-12,CMP001,Summer Product Launch,Instagram,Social Media,6291,175,20,0,254,672.77,0.0,900
+2026-09-12,CMP002,Search Growth Campaign,Google,Paid Ads,6107,302,36,2,708,1294.87,4832.24,1200
+2026-09-12,CMP003,Creator Collaboration,YouTube,Influencer,5542,346,41,1,510,730.77,1766.63,750
+2026-09-12,CMP004,Weekly Newsletter,Email,Email,5121,441,96,5,730,297.8,12667.22,300
+2026-09-12,CMP005,Organic Search Boost,Website,SEO,4861,223,34,1,411,548.4,2369.56,550
+2026-09-13,CMP001,Summer Product Launch,Instagram,Social Media,4967,194,23,1,426,876.3,2618.46,900
+2026-09-13,CMP002,Search Growth Campaign,Google,Paid Ads,7881,374,41,1,603,1147.16,2833.26,1200
+2026-09-13,CMP003,Creator Collaboration,YouTube,Influencer,2748,169,21,1,239,693.85,2471.65,750
+2026-09-13,CMP004,Weekly Newsletter,Email,Email,2852,200,34,2,379,260.07,3632.38,300
+2026-09-13,CMP005,Organic Search Boost,Website,SEO,3889,148,13,0,320,499.62,0.0,550
+2026-09-14,CMP001,Summer Product Launch,Instagram,Social Media,6234,200,21,0,294,867.97,0.0,900
+2026-09-14,CMP002,Search Growth Campaign,Google,Paid Ads,7904,418,36,1,667,1261.27,2054.82,1200
+2026-09-14,CMP003,Creator Collaboration,YouTube,Influencer,4102,256,42,1,510,685.02,2632.5,750
+2026-09-14,CMP004,Weekly Newsletter,Email,Email,3854,305,46,2,426,343.41,4690.5,300
+2026-09-14,CMP005,Organic Search Boost,Website,SEO,4410,182,32,1,253,405.11,2850.31,550
+2026-09-15,CMP001,Summer Product Launch,Instagram,Social Media,5187,168,20,0,262,834.71,0.0,900
+2026-09-15,CMP002,Search Growth Campaign,Google,Paid Ads,6228,268,21,0,605,1264.85,0.0,1200
+2026-09-15,CMP003,Creator Collaboration,YouTube,Influencer,4090,207,31,1,276,667.49,2569.82,750
+2026-09-15,CMP004,Weekly Newsletter,Email,Email,3757,357,69,2,747,313.62,5663.0,300
+2026-09-15,CMP005,Organic Search Boost,Website,SEO,5261,193,19,0,268,412.18,0.0,550
+2026-09-16,CMP001,Summer Product Launch,Instagram,Social Media,4008,118,11,0,236,818.91,0.0,900
+2026-09-16,CMP002,Search Growth Campaign,Google,Paid Ads,7204,329,34,1,392,1357.15,2010.78,1200
+2026-09-16,CMP003,Creator Collaboration,YouTube,Influencer,4683,264,35,1,564,499.69,2505.79,750
+2026-09-16,CMP004,Weekly Newsletter,Email,Email,3578,310,55,2,445,295.76,4847.29,300
+2026-09-16,CMP005,Organic Search Boost,Website,SEO,4791,215,23,1,429,564.5,1792.89,550
+2026-09-17,CMP001,Summer Product Launch,Instagram,Social Media,4834,161,16,0,331,1006.51,0.0,900
+2026-09-17,CMP002,Search Growth Campaign,Google,Paid Ads,5737,311,28,1,653,1199.65,2069.45,1200
+2026-09-17,CMP003,Creator Collaboration,YouTube,Influencer,5309,340,41,1,519,641.79,1778.27,750
+2026-09-17,CMP004,Weekly Newsletter,Email,Email,4101,369,61,3,419,322.49,7611.07,300
+2026-09-17,CMP005,Organic Search Boost,Website,SEO,3786,153,23,0,303,531.94,0.0,550
+2026-09-18,CMP001,Summer Product Launch,Instagram,Social Media,6524,209,18,0,450,925.58,0.0,900
+2026-09-18,CMP002,Search Growth Campaign,Google,Paid Ads,6333,344,38,1,666,1370.97,2601.85,1200
+2026-09-18,CMP003,Creator Collaboration,YouTube,Influencer,4634,241,47,2,402,667.53,5125.85,750
+2026-09-18,CMP004,Weekly Newsletter,Email,Email,4789,352,68,4,559,311.54,9732.26,300
+2026-09-18,CMP005,Organic Search Boost,Website,SEO,5373,200,24,1,391,494.57,2124.97,550
+2026-09-19,CMP001,Summer Product Launch,Instagram,Social Media,6666,252,32,1,413,898.74,2174.75,900
+2026-09-19,CMP002,Search Growth Campaign,Google,Paid Ads,8611,428,36,1,725,1263.59,3004.15,1200
+2026-09-19,CMP003,Creator Collaboration,YouTube,Influencer,4851,222,28,1,244,670.56,2213.17,750
+2026-09-19,CMP004,Weekly Newsletter,Email,Email,3908,257,51,3,290,325.3,5582.23,300
+2026-09-19,CMP005,Organic Search Boost,Website,SEO,5786,202,26,1,382,592.11,3073.57,550
+2026-09-20,CMP001,Summer Product Launch,Instagram,Social Media,6236,194,26,1,310,765.37,2572.64,900
+2026-09-20,CMP002,Search Growth Campaign,Google,Paid Ads,6572,303,35,1,355,1229.02,2783.62,1200
+2026-09-20,CMP003,Creator Collaboration,YouTube,Influencer,4050,204,24,0,345,656.54,0.0,750
+2026-09-20,CMP004,Weekly Newsletter,Email,Email,3172,297,64,3,329,275.34,8854.15,300
+2026-09-20,CMP005,Organic Search Boost,Website,SEO,4301,165,18,0,259,531.64,0.0,550
+2026-09-21,CMP001,Summer Product Launch,Instagram,Social Media,4522,134,17,0,229,855.49,0.0,900
+2026-09-21,CMP002,Search Growth Campaign,Google,Paid Ads,6247,244,17,0,526,969.65,0.0,1200
+2026-09-21,CMP003,Creator Collaboration,YouTube,Influencer,3691,212,31,1,474,752.67,2799.28,750
+2026-09-21,CMP004,Weekly Newsletter,Email,Email,3731,316,58,2,412,290.03,4227.71,300
+2026-09-21,CMP005,Organic Search Boost,Website,SEO,4646,171,20,0,308,548.94,0.0,550
+2026-09-22,CMP001,Summer Product Launch,Instagram,Social Media,5704,186,17,0,235,804.35,0.0,900
+2026-09-22,CMP002,Search Growth Campaign,Google,Paid Ads,7732,348,28,1,778,1189.38,3060.77,1200
+2026-09-22,CMP003,Creator Collaboration,YouTube,Influencer,3000,172,31,1,202,828.17,2043.08,750
+2026-09-22,CMP004,Weekly Newsletter,Email,Email,3288,270,39,1,489,279.71,2714.49,300
+2026-09-22,CMP005,Organic Search Boost,Website,SEO,4856,162,20,0,352,543.48,0.0,550
+2026-09-23,CMP001,Summer Product Launch,Instagram,Social Media,4728,111,9,0,138,815.89,0.0,900
+2026-09-23,CMP002,Search Growth Campaign,Google,Paid Ads,7832,353,33,1,516,1278.4,2960.02,1200
+2026-09-23,CMP003,Creator Collaboration,YouTube,Influencer,4457,279,32,1,478,679.38,1519.37,750
+2026-09-23,CMP004,Weekly Newsletter,Email,Email,3160,268,49,2,426,358.53,3911.64,300
+2026-09-23,CMP005,Organic Search Boost,Website,SEO,4871,177,23,0,336,570.5,0.0,550
+2026-09-24,CMP001,Summer Product Launch,Instagram,Social Media,5179,203,24,0,341,800.36,0.0,900
+2026-09-24,CMP002,Search Growth Campaign,Google,Paid Ads,6160,273,24,1,530,1238.78,2940.83,1200
+2026-09-24,CMP003,Creator Collaboration,YouTube,Influencer,4227,195,25,1,366,811.02,2477.69,750
+2026-09-24,CMP004,Weekly Newsletter,Email,Email,3876,370,66,5,494,285.44,10658.69,300
+2026-09-24,CMP005,Organic Search Boost,Website,SEO,6014,264,32,1,588,534.38,3088.14,550
+2026-09-25,CMP001,Summer Product Launch,Instagram,Social Media,5814,192,16,0,239,827.02,0.0,900
+2026-09-25,CMP002,Search Growth Campaign,Google,Paid Ads,7531,321,32,1,581,1179.16,2179.16,1200
+2026-09-25,CMP003,Creator Collaboration,YouTube,Influencer,4901,203,23,1,326,728.13,2133.23,750
+2026-09-25,CMP004,Weekly Newsletter,Email,Email,4145,360,51,2,712,308.19,4730.12,300
+2026-09-25,CMP005,Organic Search Boost,Website,SEO,4711,196,29,1,396,506.96,2366.44,550
+2026-09-26,CMP001,Summer Product Launch,Instagram,Social Media,5935,239,28,0,347,808.16,0.0,900
+2026-09-26,CMP002,Search Growth Campaign,Google,Paid Ads,8216,392,44,2,707,1374.48,4146.03,1200
+2026-09-26,CMP003,Creator Collaboration,YouTube,Influencer,4677,243,28,1,280,666.78,2164.85,750
+2026-09-26,CMP004,Weekly Newsletter,Email,Email,4649,380,93,5,567,291.3,12007.23,300
+2026-09-26,CMP005,Organic Search Boost,Website,SEO,5650,282,32,1,571,510.39,1850.12,550
+2026-09-27,CMP001,Summer Product Launch,Instagram,Social Media,5470,171,20,0,229,743.0,0.0,900
+2026-09-27,CMP002,Search Growth Campaign,Google,Paid Ads,5215,241,22,0,567,1342.42,0.0,1200
+2026-09-27,CMP003,Creator Collaboration,YouTube,Influencer,3765,231,38,1,277,765.62,2125.55,750
+2026-09-27,CMP004,Weekly Newsletter,Email,Email,2750,255,41,3,293,317.74,6133.18,300
+2026-09-27,CMP005,Organic Search Boost,Website,SEO,4670,210,27,1,365,537.92,2446.13,550
+2026-09-28,CMP001,Summer Product Launch,Instagram,Social Media,4692,168,23,1,247,916.26,2500.55,900
+2026-09-28,CMP002,Search Growth Campaign,Google,Paid Ads,6255,276,24,0,502,1291.69,0.0,1200
+2026-09-28,CMP003,Creator Collaboration,YouTube,Influencer,4368,247,37,1,480,728.9,2145.85,750
+2026-09-28,CMP004,Weekly Newsletter,Email,Email,3888,286,51,2,445,284.2,4012.55,300
+2026-09-28,CMP005,Organic Search Boost,Website,SEO,5301,225,37,1,329,651.59,2320.36,550
+2026-09-29,CMP001,Summer Product Launch,Instagram,Social Media,4951,181,24,0,389,1001.02,0.0,900
+2026-09-29,CMP002,Search Growth Campaign,Google,Paid Ads,6058,286,28,1,507,1152.94,3335.12,1200
+2026-09-29,CMP003,Creator Collaboration,YouTube,Influencer,3383,170,23,1,258,738.84,2636.82,750
+2026-09-29,CMP004,Weekly Newsletter,Email,Email,3747,268,43,1,415,264.35,2772.47,300
+2026-09-29,CMP005,Organic Search Boost,Website,SEO,5250,210,30,1,364,543.15,2461.99,550
+2026-09-30,CMP001,Summer Product Launch,Instagram,Social Media,5437,167,15,0,200,898.02,0.0,900
+2026-09-30,CMP002,Search Growth Campaign,Google,Paid Ads,5999,246,23,0,514,1072.24,0.0,1200
+2026-09-30,CMP003,Creator Collaboration,YouTube,Influencer,3519,190,30,0,382,685.55,0.0,750
+2026-09-30,CMP004,Weekly Newsletter,Email,Email,3352,305,52,3,348,312.87,6840.01,300
+2026-09-30,CMP005,Organic Search Boost,Website,SEO,4880,219,26,1,266,496.92,2646.45,550
+2026-10-01,CMP001,Summer Product Launch,Instagram,Social Media,5834,215,20,0,506,1039.9,0.0,900
+2026-10-01,CMP002,Search Growth Campaign,Google,Paid Ads,6869,247,17,0,353,1176.0,0.0,1200
+2026-10-01,CMP003,Creator Collaboration,YouTube,Influencer,4402,199,25,1,461,624.73,2704.42,750
+2026-10-01,CMP004,Weekly Newsletter,Email,Email,3835,347,69,4,420,265.45,11159.12,300
+2026-10-01,CMP005,Organic Search Boost,Website,SEO,4846,199,27,1,437,457.81,1927.55,550
+2026-10-02,CMP001,Summer Product Launch,Instagram,Social Media,6095,242,28,0,274,932.12,0.0,900
+2026-10-02,CMP002,Search Growth Campaign,Google,Paid Ads,7291,392,34,1,696,1263.43,2017.74,1200
+2026-10-02,CMP003,Creator Collaboration,YouTube,Influencer,5508,285,42,0,608,697.27,0.0,750
+2026-10-02,CMP004,Weekly Newsletter,Email,Email,4607,354,62,3,540,242.5,6011.41,300
+2026-10-02,CMP005,Organic Search Boost,Website,SEO,4214,153,18,1,231,538.43,2204.99,550
+2026-10-03,CMP001,Summer Product Launch,Instagram,Social Media,5517,216,20,0,419,815.48,0.0,900
+2026-10-03,CMP002,Search Growth Campaign,Google,Paid Ads,8046,340,36,1,598,1327.55,2554.78,1200
+2026-10-03,CMP003,Creator Collaboration,YouTube,Influencer,4497,251,38,2,558,765.76,5483.19,750
+2026-10-03,CMP004,Weekly Newsletter,Email,Email,4362,369,73,3,616,286.68,6668.52,300
+2026-10-03,CMP005,Organic Search Boost,Website,SEO,5306,215,32,1,495,491.91,2165.5,550
+2026-10-04,CMP001,Summer Product Launch,Instagram,Social Media,5162,145,16,0,258,916.2,0.0,900
+2026-10-04,CMP002,Search Growth Campaign,Google,Paid Ads,6597,299,26,1,368,1252.37,2387.86,1200
+2026-10-04,CMP003,Creator Collaboration,YouTube,Influencer,3494,193,25,0,367,734.16,0.0,750
+2026-10-04,CMP004,Weekly Newsletter,Email,Email,3089,269,60,3,436,255.95,6956.01,300
+2026-10-04,CMP005,Organic Search Boost,Website,SEO,4330,184,20,1,336,521.02,2688.98,550
+2026-10-05,CMP001,Summer Product Launch,Instagram,Social Media,4984,117,12,0,129,763.34,0.0,900
+2026-10-05,CMP002,Search Growth Campaign,Google,Paid Ads,4956,228,19,0,350,1089.77,0.0,1200
+2026-10-05,CMP003,Creator Collaboration,YouTube,Influencer,4249,237,31,0,261,596.6,0.0,750
+2026-10-05,CMP004,Weekly Newsletter,Email,Email,3337,286,49,2,609,291.66,4958.1,300
+2026-10-05,CMP005,Organic Search Boost,Website,SEO,5759,211,27,1,402,498.83,2224.78,550
+2026-10-06,CMP001,Summer Product Launch,Instagram,Social Media,4881,148,13,0,241,761.0,0.0,900
+2026-10-06,CMP002,Search Growth Campaign,Google,Paid Ads,6062,264,19,0,442,1299.87,0.0,1200
+2026-10-06,CMP003,Creator Collaboration,YouTube,Influencer,4617,207,23,1,361,816.98,2572.7,750
+2026-10-06,CMP004,Weekly Newsletter,Email,Email,2932,233,28,0,473,303.88,0.0,300
+2026-10-06,CMP005,Organic Search Boost,Website,SEO,4736,192,28,1,372,561.42,2402.8,550
+2026-10-07,CMP001,Summer Product Launch,Instagram,Social Media,5864,181,30,1,424,882.37,2583.78,900
+2026-10-07,CMP002,Search Growth Campaign,Google,Paid Ads,7446,270,32,1,357,1263.39,1952.26,1200
+2026-10-07,CMP003,Creator Collaboration,YouTube,Influencer,3779,210,28,1,369,838.76,2416.28,750
+2026-10-07,CMP004,Weekly Newsletter,Email,Email,3438,311,53,2,348,329.36,4423.19,300
+2026-10-07,CMP005,Organic Search Boost,Website,SEO,3808,165,27,1,214,573.09,2103.86,550
+2026-10-08,CMP001,Summer Product Launch,Instagram,Social Media,4611,156,20,0,267,729.93,0.0,900
+2026-10-08,CMP002,Search Growth Campaign,Google,Paid Ads,7201,404,48,1,625,1427.63,2727.74,1200
+2026-10-08,CMP003,Creator Collaboration,YouTube,Influencer,3950,245,37,1,433,742.75,1651.87,750
+2026-10-08,CMP004,Weekly Newsletter,Email,Email,4091,328,54,3,727,329.24,8575.54,300
+2026-10-08,CMP005,Organic Search Boost,Website,SEO,5309,231,31,1,387,488.14,1975.67,550
+2026-10-09,CMP001,Summer Product Launch,Instagram,Social Media,5804,209,30,1,437,935.3,2777.76,900
+2026-10-09,CMP002,Search Growth Campaign,Google,Paid Ads,8305,362,43,2,626,1101.19,4913.07,1200
+2026-10-09,CMP003,Creator Collaboration,YouTube,Influencer,4625,268,40,1,310,735.75,1912.16,750
+2026-10-09,CMP004,Weekly Newsletter,Email,Email,4604,384,65,3,532,298.2,7213.21,300
+2026-10-09,CMP005,Organic Search Boost,Website,SEO,4994,200,24,0,390,453.98,0.0,550
+2026-10-10,CMP001,Summer Product Launch,Instagram,Social Media,5154,147,17,0,192,834.13,0.0,900
+2026-10-10,CMP002,Search Growth Campaign,Google,Paid Ads,8204,310,35,1,610,1357.89,2115.04,1200
+2026-10-10,CMP003,Creator Collaboration,YouTube,Influencer,4888,263,39,1,619,654.57,2961.92,750
+2026-10-10,CMP004,Weekly Newsletter,Email,Email,3811,325,51,2,697,331.01,3607.13,300
+2026-10-10,CMP005,Organic Search Boost,Website,SEO,5262,205,28,1,426,458.68,2651.2,550
+2026-10-11,CMP001,Summer Product Launch,Instagram,Social Media,3896,133,19,0,199,910.97,0.0,900
+2026-10-11,CMP002,Search Growth Campaign,Google,Paid Ads,6814,333,37,1,458,1240.95,2187.07,1200
+2026-10-11,CMP003,Creator Collaboration,YouTube,Influencer,3857,216,32,0,273,745.15,0.0,750
+2026-10-11,CMP004,Weekly Newsletter,Email,Email,3213,266,62,2,566,306.1,4240.24,300
+2026-10-11,CMP005,Organic Search Boost,Website,SEO,4202,195,32,1,257,481.17,3272.46,550
+2026-10-12,CMP001,Summer Product Launch,Instagram,Social Media,4843,133,19,0,252,1055.51,0.0,900
+2026-10-12,CMP002,Search Growth Campaign,Google,Paid Ads,6857,338,25,1,557,1348.31,2386.38,1200
+2026-10-12,CMP003,Creator Collaboration,YouTube,Influencer,3723,190,24,0,224,760.32,0.0,750
+2026-10-12,CMP004,Weekly Newsletter,Email,Email,3750,290,54,2,604,273.5,5536.45,300
+2026-10-12,CMP005,Organic Search Boost,Website,SEO,5840,234,26,1,541,531.54,2654.41,550
+2026-10-13,CMP001,Summer Product Launch,Instagram,Social Media,4792,165,19,0,352,827.59,0.0,900
+2026-10-13,CMP002,Search Growth Campaign,Google,Paid Ads,5701,208,25,1,383,1169.07,2304.1,1200
+2026-10-13,CMP003,Creator Collaboration,YouTube,Influencer,4800,251,42,1,420,800.07,2489.84,750
+2026-10-13,CMP004,Weekly Newsletter,Email,Email,3910,336,63,3,478,357.46,6247.72,300
+2026-10-13,CMP005,Organic Search Boost,Website,SEO,4708,197,23,1,409,491.56,1846.32,550
+2026-10-14,CMP001,Summer Product Launch,Instagram,Social Media,4513,125,15,0,298,894.77,0.0,900
+2026-10-14,CMP002,Search Growth Campaign,Google,Paid Ads,5689,316,26,1,486,1164.13,2427.89,1200
+2026-10-14,CMP003,Creator Collaboration,YouTube,Influencer,4376,244,31,1,519,718.74,1975.55,750
+2026-10-14,CMP004,Weekly Newsletter,Email,Email,4734,440,87,4,962,241.84,7748.8,300
+2026-10-14,CMP005,Organic Search Boost,Website,SEO,4254,155,19,0,240,438.66,0.0,550
+2026-10-15,CMP001,Summer Product Launch,Instagram,Social Media,4737,150,19,0,292,834.82,0.0,900
+2026-10-15,CMP002,Search Growth Campaign,Google,Paid Ads,6572,312,34,1,469,1260.08,2126.37,1200
+2026-10-15,CMP003,Creator Collaboration,YouTube,Influencer,4478,259,38,1,553,703.23,2643.74,750
+2026-10-15,CMP004,Weekly Newsletter,Email,Email,3993,315,68,3,521,318.97,7496.19,300
+2026-10-15,CMP005,Organic Search Boost,Website,SEO,4285,185,34,1,210,503.55,2243.83,550
+2026-10-16,CMP001,Summer Product Launch,Instagram,Social Media,6943,223,24,0,383,785.6,0.0,900
+2026-10-16,CMP002,Search Growth Campaign,Google,Paid Ads,10104,434,32,1,499,1159.13,2854.77,1200
+2026-10-16,CMP003,Creator Collaboration,YouTube,Influencer,4404,237,36,1,486,665.23,2330.41,750
+2026-10-16,CMP004,Weekly Newsletter,Email,Email,4311,270,45,2,434,309.09,5213.22,300
+2026-10-16,CMP005,Organic Search Boost,Website,SEO,6064,269,37,2,460,537.52,4492.38,550
+2026-10-17,CMP001,Summer Product Launch,Instagram,Social Media,6242,232,32,0,332,772.95,0.0,900
+2026-10-17,CMP002,Search Growth Campaign,Google,Paid Ads,6281,295,21,0,707,1418.96,0.0,1200
+2026-10-17,CMP003,Creator Collaboration,YouTube,Influencer,4552,251,44,1,574,666.62,2942.05,750
+2026-10-17,CMP004,Weekly Newsletter,Email,Email,4451,292,51,1,417,268.34,2693.72,300
+2026-10-17,CMP005,Organic Search Boost,Website,SEO,5225,190,23,1,285,549.15,1481.2,550
+2026-10-18,CMP001,Summer Product Launch,Instagram,Social Media,4779,165,20,0,295,824.09,0.0,900
+2026-10-18,CMP002,Search Growth Campaign,Google,Paid Ads,7057,289,28,1,496,1445.04,2294.89,1200
+2026-10-18,CMP003,Creator Collaboration,YouTube,Influencer,4296,234,31,1,458,682.09,2698.98,750
+2026-10-18,CMP004,Weekly Newsletter,Email,Email,3341,231,35,2,422,294.67,4257.66,300
+2026-10-18,CMP005,Organic Search Boost,Website,SEO,4388,187,23,1,329,491.52,1916.04,550
+2026-10-19,CMP001,Summer Product Launch,Instagram,Social Media,5384,230,27,0,280,842.01,0.0,900
+2026-10-19,CMP002,Search Growth Campaign,Google,Paid Ads,6138,295,26,0,404,1206.45,0.0,1200
+2026-10-19,CMP003,Creator Collaboration,YouTube,Influencer,3534,194,25,1,393,614.97,2649.94,750
+2026-10-19,CMP004,Weekly Newsletter,Email,Email,4309,273,41,2,412,349.93,5020.53,300
+2026-10-19,CMP005,Organic Search Boost,Website,SEO,4709,165,19,0,274,436.06,0.0,550
+2026-10-20,CMP001,Summer Product Launch,Instagram,Social Media,5399,159,19,0,216,969.56,0.0,900
+2026-10-20,CMP002,Search Growth Campaign,Google,Paid Ads,6183,280,23,0,519,1217.24,0.0,1200
+2026-10-20,CMP003,Creator Collaboration,YouTube,Influencer,3404,134,15,0,320,588.11,0.0,750
+2026-10-20,CMP004,Weekly Newsletter,Email,Email,3325,276,54,3,337,254.33,6957.39,300
+2026-10-20,CMP005,Organic Search Boost,Website,SEO,6079,196,21,0,277,425.17,0.0,550
+2026-10-21,CMP001,Summer Product Launch,Instagram,Social Media,4903,144,11,0,207,823.11,0.0,900
+2026-10-21,CMP002,Search Growth Campaign,Google,Paid Ads,7122,332,31,1,560,1333.23,2404.38,1200
+2026-10-21,CMP003,Creator Collaboration,YouTube,Influencer,4488,204,22,0,435,626.06,0.0,750
+2026-10-21,CMP004,Weekly Newsletter,Email,Email,4074,341,63,4,532,314.09,9695.34,300
+2026-10-21,CMP005,Organic Search Boost,Website,SEO,4764,183,20,1,396,561.85,2382.29,550
+2026-10-22,CMP001,Summer Product Launch,Instagram,Social Media,3970,138,16,0,195,1052.63,0.0,900
+2026-10-22,CMP002,Search Growth Campaign,Google,Paid Ads,6821,233,20,1,507,1171.38,2109.89,1200
+2026-10-22,CMP003,Creator Collaboration,YouTube,Influencer,4759,277,36,1,558,643.71,2051.83,750
+2026-10-22,CMP004,Weekly Newsletter,Email,Email,3333,233,32,1,531,307.04,2995.28,300
+2026-10-22,CMP005,Organic Search Boost,Website,SEO,4867,201,25,1,327,538.76,2514.59,550
+2026-10-23,CMP001,Summer Product Launch,Instagram,Social Media,5756,168,17,0,344,754.46,0.0,900
+2026-10-23,CMP002,Search Growth Campaign,Google,Paid Ads,7079,329,27,1,438,1163.71,2610.66,1200
+2026-10-23,CMP003,Creator Collaboration,YouTube,Influencer,5212,278,35,1,519,717.72,2713.33,750
+2026-10-23,CMP004,Weekly Newsletter,Email,Email,5107,478,82,4,715,314.09,8426.77,300
+2026-10-23,CMP005,Organic Search Boost,Website,SEO,5608,231,33,2,350,508.55,4720.87,550
+2026-10-24,CMP001,Summer Product Launch,Instagram,Social Media,6583,221,26,0,491,880.75,0.0,900
+2026-10-24,CMP002,Search Growth Campaign,Google,Paid Ads,7095,282,25,1,675,1228.88,2468.74,1200
+2026-10-24,CMP003,Creator Collaboration,YouTube,Influencer,4487,264,40,1,505,711.32,3169.6,750
+2026-10-24,CMP004,Weekly Newsletter,Email,Email,3840,300,54,2,606,299.06,3789.59,300
+2026-10-24,CMP005,Organic Search Boost,Website,SEO,5320,208,24,1,297,503.05,2711.29,550
+2026-10-25,CMP001,Summer Product Launch,Instagram,Social Media,4929,161,20,0,298,923.59,0.0,900
+2026-10-25,CMP002,Search Growth Campaign,Google,Paid Ads,6039,279,32,1,408,1171.45,2463.5,1200
+2026-10-25,CMP003,Creator Collaboration,YouTube,Influencer,3284,178,24,0,319,684.63,0.0,750
+2026-10-25,CMP004,Weekly Newsletter,Email,Email,3851,263,41,1,479,285.57,2261.52,300
+2026-10-25,CMP005,Organic Search Boost,Website,SEO,4854,214,28,1,429,551.31,2393.08,550
+2026-10-26,CMP001,Summer Product Launch,Instagram,Social Media,4129,136,18,0,236,855.24,0.0,900
+2026-10-26,CMP002,Search Growth Campaign,Google,Paid Ads,7250,257,27,1,321,1304.53,2323.12,1200
+2026-10-26,CMP003,Creator Collaboration,YouTube,Influencer,4184,208,37,1,394,754.3,1553.49,750
+2026-10-26,CMP004,Weekly Newsletter,Email,Email,4234,339,66,3,681,280.72,7774.48,300
+2026-10-26,CMP005,Organic Search Boost,Website,SEO,4356,197,29,1,234,463.32,2174.04,550
+2026-10-27,CMP001,Summer Product Launch,Instagram,Social Media,4576,167,22,0,231,935.86,0.0,900
+2026-10-27,CMP002,Search Growth Campaign,Google,Paid Ads,6002,303,26,1,346,1241.09,2031.53,1200
+2026-10-27,CMP003,Creator Collaboration,YouTube,Influencer,4780,269,31,1,525,689.77,3608.92,750
+2026-10-27,CMP004,Weekly Newsletter,Email,Email,3435,321,41,2,709,359.83,4718.66,300
+2026-10-27,CMP005,Organic Search Boost,Website,SEO,4476,210,28,1,375,465.74,2204.1,550
+2026-10-28,CMP001,Summer Product Launch,Instagram,Social Media,6035,237,30,0,556,737.13,0.0,900
+2026-10-28,CMP002,Search Growth Campaign,Google,Paid Ads,6615,308,25,0,665,1238.23,0.0,1200
+2026-10-28,CMP003,Creator Collaboration,YouTube,Influencer,4398,244,30,0,396,664.24,0.0,750
+2026-10-28,CMP004,Weekly Newsletter,Email,Email,2692,195,41,2,247,257.49,6449.07,300
+2026-10-28,CMP005,Organic Search Boost,Website,SEO,4916,206,25,1,249,606.08,2751.12,550
+2026-10-29,CMP001,Summer Product Launch,Instagram,Social Media,5559,171,24,0,319,874.08,0.0,900
+2026-10-29,CMP002,Search Growth Campaign,Google,Paid Ads,7059,286,20,0,319,1515.01,0.0,1200
+2026-10-29,CMP003,Creator Collaboration,YouTube,Influencer,4104,249,40,1,532,702.39,2505.22,750
+2026-10-29,CMP004,Weekly Newsletter,Email,Email,3542,279,60,4,450,314.32,12006.75,300
+2026-10-29,CMP005,Organic Search Boost,Website,SEO,5615,239,46,1,281,465.53,2546.58,550
+2026-10-30,CMP001,Summer Product Launch,Instagram,Social Media,7196,231,31,1,396,909.9,2063.65,900
+2026-10-30,CMP002,Search Growth Campaign,Google,Paid Ads,8823,425,43,2,537,1240.16,5248.55,1200
+2026-10-30,CMP003,Creator Collaboration,YouTube,Influencer,4297,206,25,1,449,698.11,2475.37,750
+2026-10-30,CMP004,Weekly Newsletter,Email,Email,3868,363,62,3,848,314.47,5271.66,300
+2026-10-30,CMP005,Organic Search Boost,Website,SEO,5958,188,28,1,446,481.53,2502.13,550
+2026-10-31,CMP001,Summer Product Launch,Instagram,Social Media,5688,219,23,0,274,782.06,0.0,900
+2026-10-31,CMP002,Search Growth Campaign,Google,Paid Ads,7669,292,24,1,661,1480.51,2537.8,1200
+2026-10-31,CMP003,Creator Collaboration,YouTube,Influencer,5091,271,35,1,620,798.59,1511.28,750
+2026-10-31,CMP004,Weekly Newsletter,Email,Email,3939,299,67,3,530,279.6,7063.09,300
+2026-10-31,CMP005,Organic Search Boost,Website,SEO,5155,167,18,1,352,503.74,2557.88,550
+2026-11-01,CMP001,Summer Product Launch,Instagram,Social Media,4268,179,20,0,410,943.17,0.0,900
+2026-11-01,CMP002,Search Growth Campaign,Google,Paid Ads,6128,275,28,1,356,1292.03,1567.68,1200
+2026-11-01,CMP003,Creator Collaboration,YouTube,Influencer,3708,205,29,1,273,696.32,2614.57,750
+2026-11-01,CMP004,Weekly Newsletter,Email,Email,2830,308,49,2,433,255.13,4881.53,300
+2026-11-01,CMP005,Organic Search Boost,Website,SEO,3980,179,24,1,328,411.44,3042.91,550
+2026-11-02,CMP001,Summer Product Launch,Instagram,Social Media,6153,241,31,0,540,862.89,0.0,900
+2026-11-02,CMP002,Search Growth Campaign,Google,Paid Ads,6596,224,26,1,252,1189.4,2203.89,1200
+2026-11-02,CMP003,Creator Collaboration,YouTube,Influencer,3660,146,21,0,188,686.03,0.0,750
+2026-11-02,CMP004,Weekly Newsletter,Email,Email,2967,208,33,2,490,289.12,4486.49,300
+2026-11-02,CMP005,Organic Search Boost,Website,SEO,4898,203,24,1,462,390.68,2739.06,550
+2026-11-03,CMP001,Summer Product Launch,Instagram,Social Media,5088,175,23,0,246,799.86,0.0,900
+2026-11-03,CMP002,Search Growth Campaign,Google,Paid Ads,7514,248,19,0,551,1190.94,0.0,1200
+2026-11-03,CMP003,Creator Collaboration,YouTube,Influencer,4253,247,30,1,544,673.37,2300.83,750
+2026-11-03,CMP004,Weekly Newsletter,Email,Email,2896,276,51,3,610,267.74,6230.68,300
+2026-11-03,CMP005,Organic Search Boost,Website,SEO,4841,195,23,0,315,436.67,0.0,550
+2026-11-04,CMP001,Summer Product Launch,Instagram,Social Media,4772,198,23,0,443,804.67,0.0,900
+2026-11-04,CMP002,Search Growth Campaign,Google,Paid Ads,5414,285,27,1,404,1156.0,2342.3,1200
+2026-11-04,CMP003,Creator Collaboration,YouTube,Influencer,4708,268,39,1,547,780.94,2667.87,750
+2026-11-04,CMP004,Weekly Newsletter,Email,Email,3299,232,46,2,400,258.28,4667.88,300
+2026-11-04,CMP005,Organic Search Boost,Website,SEO,4670,149,20,1,169,595.4,2696.76,550
+2026-11-05,CMP001,Summer Product Launch,Instagram,Social Media,5710,166,17,0,339,666.55,0.0,900
+2026-11-05,CMP002,Search Growth Campaign,Google,Paid Ads,6882,269,28,1,556,1425.05,2402.36,1200
+2026-11-05,CMP003,Creator Collaboration,YouTube,Influencer,3978,183,27,1,266,872.84,2182.36,750
+2026-11-05,CMP004,Weekly Newsletter,Email,Email,3351,274,52,2,506,332.59,4368.11,300
+2026-11-05,CMP005,Organic Search Boost,Website,SEO,5003,199,24,1,431,459.15,2504.28,550
+2026-11-06,CMP001,Summer Product Launch,Instagram,Social Media,7094,274,29,1,650,871.9,2219.18,900
+2026-11-06,CMP002,Search Growth Campaign,Google,Paid Ads,8137,375,37,1,527,1278.67,2420.68,1200
+2026-11-06,CMP003,Creator Collaboration,YouTube,Influencer,5548,266,39,1,355,823.17,2083.78,750
+2026-11-06,CMP004,Weekly Newsletter,Email,Email,3721,309,44,2,621,235.43,4968.29,300
+2026-11-06,CMP005,Organic Search Boost,Website,SEO,4565,206,21,1,307,464.95,2960.55,550
+2026-11-07,CMP001,Summer Product Launch,Instagram,Social Media,5350,166,21,0,278,835.61,0.0,900
+2026-11-07,CMP002,Search Growth Campaign,Google,Paid Ads,7894,395,44,1,754,1213.89,1791.41,1200
+2026-11-07,CMP003,Creator Collaboration,YouTube,Influencer,5101,244,35,1,371,705.24,2763.74,750
+2026-11-07,CMP004,Weekly Newsletter,Email,Email,4037,330,53,3,457,327.26,7504.64,300
+2026-11-07,CMP005,Organic Search Boost,Website,SEO,4559,182,24,1,417,515.04,2012.7,550
+2026-11-08,CMP001,Summer Product Launch,Instagram,Social Media,5340,193,16,0,243,898.0,0.0,900
+2026-11-08,CMP002,Search Growth Campaign,Google,Paid Ads,5872,303,30,1,603,1374.37,2162.86,1200
+2026-11-08,CMP003,Creator Collaboration,YouTube,Influencer,3866,258,44,1,397,732.37,2677.02,750
+2026-11-08,CMP004,Weekly Newsletter,Email,Email,3518,256,48,2,318,315.04,4882.67,300
+2026-11-08,CMP005,Organic Search Boost,Website,SEO,4330,186,25,1,314,582.11,2508.98,550
+2026-11-09,CMP001,Summer Product Launch,Instagram,Social Media,5851,213,22,0,345,809.44,0.0,900
+2026-11-09,CMP002,Search Growth Campaign,Google,Paid Ads,7453,341,40,1,572,1308.45,2577.06,1200
+2026-11-09,CMP003,Creator Collaboration,YouTube,Influencer,3260,169,26,1,262,716.81,2297.55,750
+2026-11-09,CMP004,Weekly Newsletter,Email,Email,3757,327,66,3,506,309.91,8439.55,300
+2026-11-09,CMP005,Organic Search Boost,Website,SEO,5118,205,26,1,388,494.22,2466.37,550
+2026-11-10,CMP001,Summer Product Launch,Instagram,Social Media,6009,181,20,0,273,1019.23,0.0,900
+2026-11-10,CMP002,Search Growth Campaign,Google,Paid Ads,6350,342,19,0,398,1591.41,0.0,1200
+2026-11-10,CMP003,Creator Collaboration,YouTube,Influencer,4079,226,35,1,269,727.2,2211.07,750
+2026-11-10,CMP004,Weekly Newsletter,Email,Email,3298,231,30,1,413,273.11,1987.77,300
+2026-11-10,CMP005,Organic Search Boost,Website,SEO,4023,100,10,0,118,469.73,0.0,550
+2026-11-11,CMP001,Summer Product Launch,Instagram,Social Media,5749,200,23,0,290,845.0,0.0,900
+2026-11-11,CMP002,Search Growth Campaign,Google,Paid Ads,6607,263,30,1,290,1193.99,2450.92,1200
+2026-11-11,CMP003,Creator Collaboration,YouTube,Influencer,3673,203,25,0,396,586.41,0.0,750
+2026-11-11,CMP004,Weekly Newsletter,Email,Email,3299,343,69,4,519,323.86,12194.01,300
+2026-11-11,CMP005,Organic Search Boost,Website,SEO,3255,123,17,0,185,513.77,0.0,550
+2026-11-12,CMP001,Summer Product Launch,Instagram,Social Media,5698,176,17,0,241,858.58,0.0,900
+2026-11-12,CMP002,Search Growth Campaign,Google,Paid Ads,6270,258,20,0,430,1225.62,0.0,1200
+2026-11-12,CMP003,Creator Collaboration,YouTube,Influencer,4244,240,29,1,268,725.27,2650.67,750
+2026-11-12,CMP004,Weekly Newsletter,Email,Email,4066,325,65,3,638,245.62,7481.78,300
+2026-11-12,CMP005,Organic Search Boost,Website,SEO,5024,211,25,1,481,527.59,2549.26,550
+2026-11-13,CMP001,Summer Product Launch,Instagram,Social Media,6672,208,22,0,248,923.83,0.0,900
+2026-11-13,CMP002,Search Growth Campaign,Google,Paid Ads,7946,239,20,0,396,1205.42,0.0,1200
+2026-11-13,CMP003,Creator Collaboration,YouTube,Influencer,4556,218,32,1,296,689.08,2297.88,750
+2026-11-13,CMP004,Weekly Newsletter,Email,Email,3172,241,43,2,462,326.99,5369.28,300
+2026-11-13,CMP005,Organic Search Boost,Website,SEO,5252,207,26,1,405,490.6,2488.36,550
+2026-11-14,CMP001,Summer Product Launch,Instagram,Social Media,5212,159,14,0,225,871.28,0.0,900
+2026-11-14,CMP002,Search Growth Campaign,Google,Paid Ads,9276,386,39,2,619,1126.63,4417.57,1200
+2026-11-14,CMP003,Creator Collaboration,YouTube,Influencer,6120,348,60,2,765,725.76,4107.56,750
+2026-11-14,CMP004,Weekly Newsletter,Email,Email,3492,333,61,1,482,289.78,2628.88,300
+2026-11-14,CMP005,Organic Search Boost,Website,SEO,5808,208,21,1,363,501.58,2278.07,550
+2026-11-15,CMP001,Summer Product Launch,Instagram,Social Media,4149,150,18,0,188,737.88,0.0,900
+2026-11-15,CMP002,Search Growth Campaign,Google,Paid Ads,6592,235,12,0,357,1237.97,0.0,1200
+2026-11-15,CMP003,Creator Collaboration,YouTube,Influencer,3862,233,30,1,522,701.77,2589.94,750
+2026-11-15,CMP004,Weekly Newsletter,Email,Email,3660,276,39,2,575,281.86,4402.09,300
+2026-11-15,CMP005,Organic Search Boost,Website,SEO,4267,162,21,1,330,508.74,1574.88,550
+2026-11-16,CMP001,Summer Product Launch,Instagram,Social Media,5108,191,18,0,342,792.85,0.0,900
+2026-11-16,CMP002,Search Growth Campaign,Google,Paid Ads,7418,307,28,1,633,1410.48,1738.55,1200
+2026-11-16,CMP003,Creator Collaboration,YouTube,Influencer,3141,150,18,0,235,648.61,0.0,750
+2026-11-16,CMP004,Weekly Newsletter,Email,Email,4118,345,63,2,383,253.92,4002.59,300
+2026-11-16,CMP005,Organic Search Boost,Website,SEO,5189,230,32,1,347,501.23,2287.53,550
+2026-11-17,CMP001,Summer Product Launch,Instagram,Social Media,6471,178,20,0,407,725.4,0.0,900
+2026-11-17,CMP002,Search Growth Campaign,Google,Paid Ads,6617,240,26,1,461,1313.55,2095.37,1200
+2026-11-17,CMP003,Creator Collaboration,YouTube,Influencer,3657,193,35,1,301,616.87,2463.12,750
+2026-11-17,CMP004,Weekly Newsletter,Email,Email,3082,215,36,2,297,317.35,5166.1,300
+2026-11-17,CMP005,Organic Search Boost,Website,SEO,4394,181,21,0,352,522.07,0.0,550
+2026-11-18,CMP001,Summer Product Launch,Instagram,Social Media,6193,212,29,1,287,725.28,2014.25,900
+2026-11-18,CMP002,Search Growth Campaign,Google,Paid Ads,6102,271,29,1,594,1288.52,2244.01,1200
+2026-11-18,CMP003,Creator Collaboration,YouTube,Influencer,4134,228,32,1,426,786.84,2674.77,750
+2026-11-18,CMP004,Weekly Newsletter,Email,Email,3378,267,42,2,362,310.71,4038.18,300
+2026-11-18,CMP005,Organic Search Boost,Website,SEO,4757,150,19,0,226,548.64,0.0,550
+2026-11-19,CMP001,Summer Product Launch,Instagram,Social Media,5316,156,14,0,370,951.66,0.0,900
+2026-11-19,CMP002,Search Growth Campaign,Google,Paid Ads,7662,373,32,1,676,1317.04,2264.96,1200
+2026-11-19,CMP003,Creator Collaboration,YouTube,Influencer,4226,185,28,0,238,725.94,0.0,750
+2026-11-19,CMP004,Weekly Newsletter,Email,Email,3273,256,59,4,379,310.63,9564.59,300
+2026-11-19,CMP005,Organic Search Boost,Website,SEO,5337,192,24,0,248,556.16,0.0,550
+2026-11-20,CMP001,Summer Product Launch,Instagram,Social Media,4653,174,18,0,402,903.26,0.0,900
+2026-11-20,CMP002,Search Growth Campaign,Google,Paid Ads,7289,332,31,1,692,1208.43,2518.86,1200
+2026-11-20,CMP003,Creator Collaboration,YouTube,Influencer,4019,247,20,0,537,656.59,0.0,750
+2026-11-20,CMP004,Weekly Newsletter,Email,Email,4626,338,66,3,569,248.65,9195.57,300
+2026-11-20,CMP005,Organic Search Boost,Website,SEO,5641,236,31,1,490,541.36,1853.87,550
+2026-11-21,CMP001,Summer Product Launch,Instagram,Social Media,5628,180,22,0,316,820.82,0.0,900
+2026-11-21,CMP002,Search Growth Campaign,Google,Paid Ads,7091,309,29,1,516,1303.56,2482.13,1200
+2026-11-21,CMP003,Creator Collaboration,YouTube,Influencer,3902,225,27,1,387,754.67,1955.17,750
+2026-11-21,CMP004,Weekly Newsletter,Email,Email,4863,405,68,3,741,284.69,5949.9,300
+2026-11-21,CMP005,Organic Search Boost,Website,SEO,4966,224,27,1,506,478.68,1481.54,550
+2026-11-22,CMP001,Summer Product Launch,Instagram,Social Media,4573,175,15,0,193,919.75,0.0,900
+2026-11-22,CMP002,Search Growth Campaign,Google,Paid Ads,6947,257,28,1,324,1043.57,2006.55,1200
+2026-11-22,CMP003,Creator Collaboration,YouTube,Influencer,3284,188,19,0,381,796.07,0.0,750
+2026-11-22,CMP004,Weekly Newsletter,Email,Email,3238,290,55,3,320,332.85,6432.75,300
+2026-11-22,CMP005,Organic Search Boost,Website,SEO,4219,163,19,0,190,501.72,0.0,550
+2026-11-23,CMP001,Summer Product Launch,Instagram,Social Media,4590,156,17,0,309,669.88,0.0,900
+2026-11-23,CMP002,Search Growth Campaign,Google,Paid Ads,7795,330,32,1,686,1215.33,2833.6,1200
+2026-11-23,CMP003,Creator Collaboration,YouTube,Influencer,4304,238,37,1,267,631.12,2176.5,750
+2026-11-23,CMP004,Weekly Newsletter,Email,Email,3504,304,65,2,714,277.98,3794.63,300
+2026-11-23,CMP005,Organic Search Boost,Website,SEO,4871,206,21,1,259,525.46,2311.53,550
+2026-11-24,CMP001,Summer Product Launch,Instagram,Social Media,6642,206,20,0,263,986.53,0.0,900
+2026-11-24,CMP002,Search Growth Campaign,Google,Paid Ads,6829,277,31,1,450,1217.49,2613.08,1200
+2026-11-24,CMP003,Creator Collaboration,YouTube,Influencer,3984,219,34,1,280,740.98,2681.16,750
+2026-11-24,CMP004,Weekly Newsletter,Email,Email,3294,284,52,2,386,290.16,4741.97,300
+2026-11-24,CMP005,Organic Search Boost,Website,SEO,5535,234,36,1,486,504.07,2072.19,550
+2026-11-25,CMP001,Summer Product Launch,Instagram,Social Media,5208,152,16,0,282,885.15,0.0,900
+2026-11-25,CMP002,Search Growth Campaign,Google,Paid Ads,7182,316,17,0,724,1384.87,0.0,1200
+2026-11-25,CMP003,Creator Collaboration,YouTube,Influencer,4879,243,34,1,506,813.91,2370.83,750
+2026-11-25,CMP004,Weekly Newsletter,Email,Email,4185,361,56,2,859,314.85,4363.12,300
+2026-11-25,CMP005,Organic Search Boost,Website,SEO,4669,153,24,1,289,454.74,2155.48,550
+2026-11-26,CMP001,Summer Product Launch,Instagram,Social Media,4513,177,28,1,422,842.18,2248.81,900
+2026-11-26,CMP002,Search Growth Campaign,Google,Paid Ads,8480,372,49,2,571,1032.4,4333.83,1200
+2026-11-26,CMP003,Creator Collaboration,YouTube,Influencer,4060,221,44,1,315,716.03,2615.78,750
+2026-11-26,CMP004,Weekly Newsletter,Email,Email,3925,318,48,2,518,315.34,5029.32,300
+2026-11-26,CMP005,Organic Search Boost,Website,SEO,5496,244,32,1,314,470.0,2323.13,550
+2026-11-27,CMP001,Summer Product Launch,Instagram,Social Media,5681,176,17,0,250,830.03,0.0,900
+2026-11-27,CMP002,Search Growth Campaign,Google,Paid Ads,7498,283,29,1,413,1181.32,2247.04,1200
+2026-11-27,CMP003,Creator Collaboration,YouTube,Influencer,4363,217,35,1,442,742.11,2723.98,750
+2026-11-27,CMP004,Weekly Newsletter,Email,Email,4724,395,81,4,768,301.47,9214.57,300
+2026-11-27,CMP005,Organic Search Boost,Website,SEO,5229,230,22,0,445,602.24,0.0,550
+2026-11-28,CMP001,Summer Product Launch,Instagram,Social Media,5429,197,21,0,417,922.15,0.0,900
+2026-11-28,CMP002,Search Growth Campaign,Google,Paid Ads,8490,430,43,3,854,1381.82,7541.12,1200
+2026-11-28,CMP003,Creator Collaboration,YouTube,Influencer,4667,300,52,2,635,754.96,3921.04,750
+2026-11-28,CMP004,Weekly Newsletter,Email,Email,3603,236,44,2,544,327.1,5148.0,300
+2026-11-28,CMP005,Organic Search Boost,Website,SEO,4849,191,19,0,287,537.03,0.0,550
+2026-11-29,CMP001,Summer Product Launch,Instagram,Social Media,5371,174,22,0,224,693.1,0.0,900
+2026-11-29,CMP002,Search Growth Campaign,Google,Paid Ads,5760,320,24,1,463,1125.65,2717.89,1200
+2026-11-29,CMP003,Creator Collaboration,YouTube,Influencer,3876,189,23,1,443,823.96,2568.11,750
+2026-11-29,CMP004,Weekly Newsletter,Email,Email,3386,349,63,4,806,277.79,9541.08,300
+2026-11-29,CMP005,Organic Search Boost,Website,SEO,4454,161,18,1,269,559.58,2929.25,550
+2026-11-30,CMP001,Summer Product Launch,Instagram,Social Media,5284,178,25,0,414,766.49,0.0,900
+2026-11-30,CMP002,Search Growth Campaign,Google,Paid Ads,6655,298,34,1,432,1416.23,1723.96,1200
+2026-11-30,CMP003,Creator Collaboration,YouTube,Influencer,4441,199,25,0,412,701.52,0.0,750
+2026-11-30,CMP004,Weekly Newsletter,Email,Email,3248,276,53,3,326,311.97,7518.93,300
+2026-11-30,CMP005,Organic Search Boost,Website,SEO,5321,185,26,1,394,515.75,2796.0,550
+2026-12-01,CMP001,Summer Product Launch,Instagram,Social Media,5325,189,15,0,258,793.2,0.0,900
+2026-12-01,CMP002,Search Growth Campaign,Google,Paid Ads,7211,323,29,1,355,1373.93,2110.56,1200
+2026-12-01,CMP003,Creator Collaboration,YouTube,Influencer,4527,191,26,0,312,690.63,0.0,750
+2026-12-01,CMP004,Weekly Newsletter,Email,Email,4431,340,63,4,484,283.5,12140.55,300
+2026-12-01,CMP005,Organic Search Boost,Website,SEO,5704,248,33,1,309,468.8,2426.53,550
+2026-12-02,CMP001,Summer Product Launch,Instagram,Social Media,5191,174,20,0,312,954.14,0.0,900
+2026-12-02,CMP002,Search Growth Campaign,Google,Paid Ads,7109,378,44,1,487,1216.99,2074.29,1200
+2026-12-02,CMP003,Creator Collaboration,YouTube,Influencer,4889,222,23,0,332,720.11,0.0,750
+2026-12-02,CMP004,Weekly Newsletter,Email,Email,4107,259,54,2,538,321.94,3873.6,300
+2026-12-02,CMP005,Organic Search Boost,Website,SEO,4833,220,21,1,413,445.74,2576.92,550
+2026-12-03,CMP001,Summer Product Launch,Instagram,Social Media,6003,196,26,1,331,710.32,2614.32,900
+2026-12-03,CMP002,Search Growth Campaign,Google,Paid Ads,6588,253,28,0,377,1227.71,0.0,1200
+2026-12-03,CMP003,Creator Collaboration,YouTube,Influencer,3791,191,27,1,253,860.12,1872.38,750
+2026-12-03,CMP004,Weekly Newsletter,Email,Email,3130,281,43,2,363,282.32,4746.66,300
+2026-12-03,CMP005,Organic Search Boost,Website,SEO,4972,198,20,1,391,497.35,2806.61,550
+2026-12-04,CMP001,Summer Product Launch,Instagram,Social Media,4980,173,24,0,351,833.03,0.0,900
+2026-12-04,CMP002,Search Growth Campaign,Google,Paid Ads,6979,286,31,0,608,1409.32,0.0,1200
+2026-12-04,CMP003,Creator Collaboration,YouTube,Influencer,4989,269,31,1,496,631.73,2570.15,750
+2026-12-04,CMP004,Weekly Newsletter,Email,Email,4777,399,81,4,727,285.65,10263.14,300
+2026-12-04,CMP005,Organic Search Boost,Website,SEO,5556,193,21,1,284,544.33,2055.02,550
+2026-12-05,CMP001,Summer Product Launch,Instagram,Social Media,5647,198,28,1,235,917.65,3068.08,900
+2026-12-05,CMP002,Search Growth Campaign,Google,Paid Ads,7015,288,27,0,591,1224.07,0.0,1200
+2026-12-05,CMP003,Creator Collaboration,YouTube,Influencer,4888,249,37,1,296,646.2,2227.44,750
+2026-12-05,CMP004,Weekly Newsletter,Email,Email,3668,267,48,2,429,284.6,3942.27,300
+2026-12-05,CMP005,Organic Search Boost,Website,SEO,5645,236,30,1,315,469.0,2257.44,550
+2026-12-06,CMP001,Summer Product Launch,Instagram,Social Media,4726,193,25,0,441,907.66,0.0,900
+2026-12-06,CMP002,Search Growth Campaign,Google,Paid Ads,6812,300,23,1,380,1277.12,2320.31,1200
+2026-12-06,CMP003,Creator Collaboration,YouTube,Influencer,3336,196,27,1,372,725.0,1995.9,750
+2026-12-06,CMP004,Weekly Newsletter,Email,Email,2285,195,28,1,361,311.13,2610.82,300
+2026-12-06,CMP005,Organic Search Boost,Website,SEO,4193,201,32,1,330,516.87,2048.21,550
+2026-12-07,CMP001,Summer Product Launch,Instagram,Social Media,5101,190,20,0,235,863.95,0.0,900
+2026-12-07,CMP002,Search Growth Campaign,Google,Paid Ads,6327,238,29,1,278,1305.93,1936.6,1200
+2026-12-07,CMP003,Creator Collaboration,YouTube,Influencer,4350,277,31,1,630,713.72,2702.6,750
+2026-12-07,CMP004,Weekly Newsletter,Email,Email,2924,251,52,2,499,312.16,4467.86,300
+2026-12-07,CMP005,Organic Search Boost,Website,SEO,5278,220,30,1,460,447.26,2206.79,550
+2026-12-08,CMP001,Summer Product Launch,Instagram,Social Media,4847,185,21,0,281,855.59,0.0,900
+2026-12-08,CMP002,Search Growth Campaign,Google,Paid Ads,7120,338,35,1,440,1160.47,2501.09,1200
+2026-12-08,CMP003,Creator Collaboration,YouTube,Influencer,4931,314,48,2,606,693.84,3917.21,750
+2026-12-08,CMP004,Weekly Newsletter,Email,Email,3643,299,57,3,705,279.24,6482.77,300
+2026-12-08,CMP005,Organic Search Boost,Website,SEO,5134,195,24,1,369,501.58,2565.44,550
+2026-12-09,CMP001,Summer Product Launch,Instagram,Social Media,5318,200,17,0,413,954.45,0.0,900
+2026-12-09,CMP002,Search Growth Campaign,Google,Paid Ads,7595,268,29,1,554,1000.51,2931.79,1200
+2026-12-09,CMP003,Creator Collaboration,YouTube,Influencer,4561,250,22,0,505,780.56,0.0,750
+2026-12-09,CMP004,Weekly Newsletter,Email,Email,3422,212,42,3,471,333.89,5112.73,300
+2026-12-09,CMP005,Organic Search Boost,Website,SEO,4222,136,17,0,294,428.49,0.0,550
+2026-12-10,CMP001,Summer Product Launch,Instagram,Social Media,4857,166,14,0,378,850.63,0.0,900
+2026-12-10,CMP002,Search Growth Campaign,Google,Paid Ads,6999,304,31,1,535,1238.06,2511.16,1200
+2026-12-10,CMP003,Creator Collaboration,YouTube,Influencer,3781,221,28,1,264,701.98,2293.62,750
+2026-12-10,CMP004,Weekly Newsletter,Email,Email,3380,216,41,2,336,325.49,4427.98,300
+2026-12-10,CMP005,Organic Search Boost,Website,SEO,4485,160,17,0,208,576.63,0.0,550
+2026-12-11,CMP001,Summer Product Launch,Instagram,Social Media,5420,230,26,0,352,972.17,0.0,900
+2026-12-11,CMP002,Search Growth Campaign,Google,Paid Ads,8022,343,31,0,465,1215.18,0.0,1200
+2026-12-11,CMP003,Creator Collaboration,YouTube,Influencer,4724,228,33,1,529,730.15,2458.36,750
+2026-12-11,CMP004,Weekly Newsletter,Email,Email,4514,225,42,3,320,254.75,6946.56,300
+2026-12-11,CMP005,Organic Search Boost,Website,SEO,5144,231,32,1,434,539.86,2405.86,550
+2026-12-12,CMP001,Summer Product Launch,Instagram,Social Media,6074,217,19,0,440,947.53,0.0,900
+2026-12-12,CMP002,Search Growth Campaign,Google,Paid Ads,7846,411,41,1,540,1017.69,2558.29,1200
+2026-12-12,CMP003,Creator Collaboration,YouTube,Influencer,3838,239,37,1,332,740.85,2628.79,750
+2026-12-12,CMP004,Weekly Newsletter,Email,Email,4515,282,39,1,619,296.11,2535.85,300
+2026-12-12,CMP005,Organic Search Boost,Website,SEO,6035,274,30,1,578,457.61,2334.11,550
+2026-12-13,CMP001,Summer Product Launch,Instagram,Social Media,2552,115,14,0,147,1013.83,0.0,900
+2026-12-13,CMP002,Search Growth Campaign,Google,Paid Ads,5722,308,30,1,392,1400.47,2604.8,1200
+2026-12-13,CMP003,Creator Collaboration,YouTube,Influencer,4236,303,44,1,647,711.94,2858.65,750
+2026-12-13,CMP004,Weekly Newsletter,Email,Email,3119,203,30,1,303,298.32,3019.18,300
+2026-12-13,CMP005,Organic Search Boost,Website,SEO,3715,135,21,1,322,501.41,2245.12,550
+2026-12-14,CMP001,Summer Product Launch,Instagram,Social Media,4580,167,26,0,326,784.07,0.0,900
+2026-12-14,CMP002,Search Growth Campaign,Google,Paid Ads,5662,276,32,1,398,1202.85,2063.45,1200
+2026-12-14,CMP003,Creator Collaboration,YouTube,Influencer,3823,184,33,1,311,740.07,2709.19,750
+2026-12-14,CMP004,Weekly Newsletter,Email,Email,3421,282,48,2,423,310.25,4532.14,300
+2026-12-14,CMP005,Organic Search Boost,Website,SEO,4782,186,17,0,391,548.27,0.0,550
+2026-12-15,CMP001,Summer Product Launch,Instagram,Social Media,4863,147,18,0,351,781.04,0.0,900
+2026-12-15,CMP002,Search Growth Campaign,Google,Paid Ads,7555,308,30,1,539,1177.21,2302.14,1200
+2026-12-15,CMP003,Creator Collaboration,YouTube,Influencer,4336,279,43,2,444,801.23,5198.8,750
+2026-12-15,CMP004,Weekly Newsletter,Email,Email,4035,364,71,2,671,274.76,4607.6,300
+2026-12-15,CMP005,Organic Search Boost,Website,SEO,4687,213,33,2,267,560.28,4074.1,550
+2026-12-16,CMP001,Summer Product Launch,Instagram,Social Media,4908,181,19,0,383,825.56,0.0,900
+2026-12-16,CMP002,Search Growth Campaign,Google,Paid Ads,8446,388,53,2,456,1252.81,3904.43,1200
+2026-12-16,CMP003,Creator Collaboration,YouTube,Influencer,3852,195,32,1,248,779.24,2273.23,750
+2026-12-16,CMP004,Weekly Newsletter,Email,Email,3574,312,69,4,413,359.25,10856.07,300
+2026-12-16,CMP005,Organic Search Boost,Website,SEO,5167,248,41,2,364,501.28,4648.31,550
+2026-12-17,CMP001,Summer Product Launch,Instagram,Social Media,6244,229,29,1,368,822.13,2343.25,900
+2026-12-17,CMP002,Search Growth Campaign,Google,Paid Ads,8201,358,36,1,498,1339.58,2878.34,1200
+2026-12-17,CMP003,Creator Collaboration,YouTube,Influencer,4200,246,33,1,473,721.98,2420.39,750
+2026-12-17,CMP004,Weekly Newsletter,Email,Email,3795,292,50,3,407,381.32,5935.41,300
+2026-12-17,CMP005,Organic Search Boost,Website,SEO,4160,164,24,1,353,508.6,2585.13,550
+2026-12-18,CMP001,Summer Product Launch,Instagram,Social Media,5827,203,18,0,232,754.67,0.0,900
+2026-12-18,CMP002,Search Growth Campaign,Google,Paid Ads,8318,291,22,1,451,902.67,2828.62,1200
+2026-12-18,CMP003,Creator Collaboration,YouTube,Influencer,5129,252,40,2,399,540.88,5286.76,750
+2026-12-18,CMP004,Weekly Newsletter,Email,Email,3873,325,56,3,714,272.65,8019.57,300
+2026-12-18,CMP005,Organic Search Boost,Website,SEO,6105,232,23,1,436,496.63,3067.67,550
+2026-12-19,CMP001,Summer Product Launch,Instagram,Social Media,5481,189,23,1,302,887.19,2461.7,900
+2026-12-19,CMP002,Search Growth Campaign,Google,Paid Ads,7778,404,40,1,623,1179.44,2206.18,1200
+2026-12-19,CMP003,Creator Collaboration,YouTube,Influencer,4345,281,38,1,543,526.49,2598.91,750
+2026-12-19,CMP004,Weekly Newsletter,Email,Email,3932,321,53,1,429,327.67,2485.06,300
+2026-12-19,CMP005,Organic Search Boost,Website,SEO,4860,160,21,1,311,510.16,1916.03,550
+2026-12-20,CMP001,Summer Product Launch,Instagram,Social Media,4646,179,23,0,280,896.35,0.0,900
+2026-12-20,CMP002,Search Growth Campaign,Google,Paid Ads,5966,281,21,1,649,1345.42,2416.44,1200
+2026-12-20,CMP003,Creator Collaboration,YouTube,Influencer,3208,198,21,1,372,688.44,2366.46,750
+2026-12-20,CMP004,Weekly Newsletter,Email,Email,3176,272,39,2,449,302.67,4349.37,300
+2026-12-20,CMP005,Organic Search Boost,Website,SEO,2987,124,20,1,221,519.49,2294.41,550
+2026-12-21,CMP001,Summer Product Launch,Instagram,Social Media,5010,186,19,0,355,1031.32,0.0,900
+2026-12-21,CMP002,Search Growth Campaign,Google,Paid Ads,5702,280,27,1,459,1183.3,2690.72,1200
+2026-12-21,CMP003,Creator Collaboration,YouTube,Influencer,3739,195,22,1,251,693.25,2625.58,750
+2026-12-21,CMP004,Weekly Newsletter,Email,Email,3145,244,51,2,506,273.88,4908.82,300
+2026-12-21,CMP005,Organic Search Boost,Website,SEO,4750,201,32,1,272,532.2,2651.75,550
+2026-12-22,CMP001,Summer Product Launch,Instagram,Social Media,4598,139,13,0,173,874.65,0.0,900
+2026-12-22,CMP002,Search Growth Campaign,Google,Paid Ads,8477,340,44,1,735,1148.45,1629.0,1200
+2026-12-22,CMP003,Creator Collaboration,YouTube,Influencer,3558,170,18,0,312,749.8,0.0,750
+2026-12-22,CMP004,Weekly Newsletter,Email,Email,3694,249,42,2,577,313.93,5511.92,300
+2026-12-22,CMP005,Organic Search Boost,Website,SEO,4224,189,24,1,295,464.57,2204.02,550
+2026-12-23,CMP001,Summer Product Launch,Instagram,Social Media,5391,192,22,1,432,960.93,2147.63,900
+2026-12-23,CMP002,Search Growth Campaign,Google,Paid Ads,6625,303,27,1,648,1431.51,1940.23,1200
+2026-12-23,CMP003,Creator Collaboration,YouTube,Influencer,3862,201,36,1,230,766.1,2307.47,750
+2026-12-23,CMP004,Weekly Newsletter,Email,Email,2972,260,50,3,417,293.68,7051.13,300
+2026-12-23,CMP005,Organic Search Boost,Website,SEO,5203,171,24,1,386,447.07,1670.39,550
+2026-12-24,CMP001,Summer Product Launch,Instagram,Social Media,6103,256,32,1,549,846.35,2733.66,900
+2026-12-24,CMP002,Search Growth Campaign,Google,Paid Ads,6380,263,18,0,319,1169.8,0.0,1200
+2026-12-24,CMP003,Creator Collaboration,YouTube,Influencer,3999,266,48,1,621,675.19,2037.97,750
+2026-12-24,CMP004,Weekly Newsletter,Email,Email,3723,275,50,2,517,348.43,5182.87,300
+2026-12-24,CMP005,Organic Search Boost,Website,SEO,3195,126,21,1,277,407.65,2290.3,550
+2026-12-25,CMP001,Summer Product Launch,Instagram,Social Media,7047,253,26,0,402,628.37,0.0,900
+2026-12-25,CMP002,Search Growth Campaign,Google,Paid Ads,8510,293,27,1,657,1068.57,2480.21,1200
+2026-12-25,CMP003,Creator Collaboration,YouTube,Influencer,5558,297,40,1,681,607.16,2322.69,750
+2026-12-25,CMP004,Weekly Newsletter,Email,Email,4079,359,69,3,557,304.1,8764.96,300
+2026-12-25,CMP005,Organic Search Boost,Website,SEO,5486,214,27,0,292,570.54,0.0,550
+2026-12-26,CMP001,Summer Product Launch,Instagram,Social Media,5592,181,25,1,268,867.74,2666.4,900
+2026-12-26,CMP002,Search Growth Campaign,Google,Paid Ads,7813,323,36,1,671,1435.64,2289.46,1200
+2026-12-26,CMP003,Creator Collaboration,YouTube,Influencer,5088,280,37,1,357,762.57,2168.0,750
+2026-12-26,CMP004,Weekly Newsletter,Email,Email,4144,365,64,4,475,295.3,9267.24,300
+2026-12-26,CMP005,Organic Search Boost,Website,SEO,4662,163,19,1,220,498.34,2230.37,550
+2026-12-27,CMP001,Summer Product Launch,Instagram,Social Media,5647,227,23,0,473,1004.17,0.0,900
+2026-12-27,CMP002,Search Growth Campaign,Google,Paid Ads,6706,338,30,1,757,1365.82,1993.9,1200
+2026-12-27,CMP003,Creator Collaboration,YouTube,Influencer,3141,152,19,0,171,677.46,0.0,750
+2026-12-27,CMP004,Weekly Newsletter,Email,Email,2744,230,48,2,285,293.92,5061.41,300
+2026-12-27,CMP005,Organic Search Boost,Website,SEO,4532,248,31,1,458,537.18,2975.87,550

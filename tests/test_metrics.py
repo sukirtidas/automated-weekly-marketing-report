@@ -802,18 +802,18 @@ def test_cleaning_preserves_missing_optional_budgets() -> None:
     assert quality["invalid_optional_numeric_values_treated_as_missing"] == 0
 
 
-def test_campaign_budget_analysis_counts_each_campaign_budget_once() -> None:
+def test_campaign_budget_analysis_sums_daily_budgets() -> None:
     data = _example_data()
     data["budget_inr"] = [100.0, 100.0, 100.0]
 
     budget = campaign_budget_analysis(data)
 
     assert len(budget) == 1
-    assert budget.iloc[0]["planned_budget_inr"] == 100
+    assert budget.iloc[0]["planned_budget_inr"] == 300
     assert budget.iloc[0]["actual_spend_inr"] == 150
-    assert budget.iloc[0]["remaining_budget_inr"] == -50
-    assert budget.iloc[0]["budget_utilisation_pct"] == 150
-    assert budget.iloc[0]["budget_status"] == "Budget Exceeded"
+    assert budget.iloc[0]["remaining_budget_inr"] == 150
+    assert budget.iloc[0]["budget_utilisation_pct"] == 50
+    assert budget.iloc[0]["budget_status"] == "Within Budget"
 
 
 def test_campaign_budget_analysis_marks_all_missing_budgets_unavailable() -> None:
@@ -829,7 +829,7 @@ def test_campaign_budget_analysis_marks_all_missing_budgets_unavailable() -> Non
     assert budget.iloc[0]["actual_spend_inr"] == 150
 
 
-def test_campaign_budget_analysis_handles_some_missing_budgets() -> None:
+def test_campaign_budget_analysis_marks_campaign_with_any_missing_budget() -> None:
     data = _example_data()
     data = pd.concat([data, data.iloc[[0]].assign(campaign_id="CMP2", campaign_name="Search")])
     data["budget_inr"] = [100.0, 100.0, 100.0, float("nan")]
@@ -842,7 +842,7 @@ def test_campaign_budget_analysis_handles_some_missing_budgets() -> None:
     assert pd.isna(missing["remaining_budget_inr"])
     assert pd.isna(missing["budget_utilisation_pct"])
     assert missing["budget_status"] == "No Budget Configured"
-    assert configured["planned_budget_inr"] == 100
+    assert configured["planned_budget_inr"] == 300
     assert configured["actual_spend_inr"] == 150
 
 
@@ -866,22 +866,22 @@ def test_campaign_budget_analysis_handles_zero_actual_spend() -> None:
     budget = campaign_budget_analysis(data)
 
     assert budget.iloc[0]["actual_spend_inr"] == 0
-    assert budget.iloc[0]["remaining_budget_inr"] == 100
+    assert budget.iloc[0]["remaining_budget_inr"] == 300
     assert budget.iloc[0]["budget_utilisation_pct"] == 0
     assert budget.iloc[0]["budget_status"] == "Budget Not Utilised"
 
 
 def test_campaign_budget_analysis_uses_valid_budget_across_multiple_weeks() -> None:
     data = _example_data()
-    data["budget_inr"] = [100.0, float("nan"), 120.0]
+    data["budget_inr"] = [100.0, 120.0, 120.0]
 
     budget = campaign_budget_analysis(data)
 
-    assert budget.iloc[0]["planned_budget_inr"] == 120
+    assert budget.iloc[0]["planned_budget_inr"] == 340
     assert budget.iloc[0]["actual_spend_inr"] == 150
-    assert budget.iloc[0]["remaining_budget_inr"] == -30
-    assert budget.iloc[0]["budget_utilisation_pct"] == 125
-    assert budget.iloc[0]["budget_status"] == "Budget Exceeded"
+    assert budget.iloc[0]["remaining_budget_inr"] == 190
+    assert budget.iloc[0]["budget_utilisation_pct"] == 44.11764705882353
+    assert budget.iloc[0]["budget_status"] == "Within Budget"
 
 
 def test_google_sheets_url_loader_preserves_and_normalizes_budget(

@@ -52,13 +52,24 @@ def campaign_budget_analysis(data: pd.DataFrame) -> pd.DataFrame:
         campaign_spend["planned_budget_inr"] = float("nan")
     else:
         campaign_budgets = (
-            data.groupby(
+            data.assign(
+                planned_budget_inr=data["budget_inr"]
+            )
+            .groupby(
                 ["campaign_id", "campaign_name"],
                 dropna=False,
                 as_index=False,
             )
-            .agg(planned_budget_inr=("budget_inr", "max"))
+            .agg(
+                planned_budget_inr=("planned_budget_inr", "sum"),
+                has_missing_budget=("planned_budget_inr", lambda values: values.isna().any()),
+            )
         )
+        campaign_budgets.loc[
+            campaign_budgets["has_missing_budget"],
+            "planned_budget_inr",
+        ] = float("nan")
+        campaign_budgets = campaign_budgets.drop(columns="has_missing_budget")
         campaign_spend = campaign_spend.merge(
             campaign_budgets,
             on=["campaign_id", "campaign_name"],
