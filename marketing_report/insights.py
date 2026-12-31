@@ -135,3 +135,25 @@ def build_smart_insights(
         "highest_spend_campaign": highest_spend_campaign,
         "suggestions": suggestions,
     }
+
+
+def negative_roi_campaign_warnings(
+    campaign_summary: _pd.DataFrame,
+) -> list[dict[str, Any]]:
+    """Return display-ready warnings for every campaign with negative ROI."""
+    if campaign_summary.empty or "roi_pct" not in campaign_summary.columns:
+        return []
+
+    negative = campaign_summary.loc[
+        campaign_summary["roi_pct"].notna()
+        & campaign_summary["roi_pct"].lt(0)
+    ].copy()
+    return [
+        {
+            "campaign_name": row["campaign_name"],
+            "spend_inr": float(row["spend_inr"]),
+            "revenue_inr": float(row["revenue_inr"]),
+            "roi_pct": float(row["roi_pct"]),
+        }
+        for _, row in negative.sort_values("campaign_name").iterrows()
+    ]

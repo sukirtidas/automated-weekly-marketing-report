@@ -14,7 +14,11 @@ from marketing_report.data import (
     load_marketing_data_url,
 )
 from marketing_report.excel_report import add_data_source_to_summary, write_excel_report
-from marketing_report.insights import build_smart_insights, select_distinct_extreme
+from marketing_report.insights import (
+    build_smart_insights,
+    negative_roi_campaign_warnings,
+    select_distinct_extreme,
+)
 from marketing_report.metrics import (
     aggregate_by,
     calculate_metrics,
@@ -576,6 +580,7 @@ def render_smart_insights(
     ctr_leader = insights["ctr_leader"]
     ctr_laggard = insights["ctr_laggard"]
     roas_leader = insights["roas_leader"]
+    negative_roi_warnings = negative_roi_campaign_warnings(campaign_summary)
 
     insight_columns = st.columns(4)
     insight_columns[0].metric(
@@ -675,6 +680,14 @@ def render_smart_insights(
             f"({format_percent(metrics['roi_pct'])}). "
             "Review spend allocation and pause or optimize campaigns that "
             "do not justify their cost."
+        )
+
+    for warning in negative_roi_warnings:
+        st.warning(
+            f"**{warning['campaign_name']}** has negative ROI: "
+            f"spend ₹{warning['spend_inr']:,.2f}, "
+            f"revenue ₹{warning['revenue_inr']:,.2f}, "
+            f"ROI {format_percent(warning['roi_pct'])}."
         )
 
     st.markdown("**Actionable suggestions**")

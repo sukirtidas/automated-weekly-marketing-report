@@ -14,7 +14,11 @@ from marketing_report.data import (
     load_marketing_data_url,
 )
 from marketing_report.excel_report import add_data_source_to_summary, write_excel_report
-from marketing_report.insights import build_smart_insights, select_distinct_extreme
+from marketing_report.insights import (
+    build_smart_insights,
+    negative_roi_campaign_warnings,
+    select_distinct_extreme,
+)
 from marketing_report.metrics import (
     calculate_metrics,
     campaign_budget_analysis,
@@ -279,6 +283,53 @@ def test_smart_insights_do_not_conflict_scale_and_review_for_one_campaign() -> N
 
     assert "controlled scaling" in suggestions
     assert "Review creative" not in suggestions
+
+
+def test_negative_roi_warnings_include_every_selected_campaign() -> None:
+    campaigns = pd.DataFrame(
+        [
+            {
+                "campaign_name": "A",
+                "spend_inr": 100.0,
+                "revenue_inr": 80.0,
+                "roi_pct": -20.0,
+            },
+            {
+                "campaign_name": "B",
+                "spend_inr": 50.0,
+                "revenue_inr": 75.0,
+                "roi_pct": 50.0,
+            },
+            {
+                "campaign_name": "C",
+                "spend_inr": 200.0,
+                "revenue_inr": 150.0,
+                "roi_pct": -25.0,
+            },
+        ]
+    )
+
+    warnings = negative_roi_campaign_warnings(campaigns)
+
+    assert [warning["campaign_name"] for warning in warnings] == ["A", "C"]
+    assert warnings[0]["spend_inr"] == 100.0
+    assert warnings[0]["revenue_inr"] == 80.0
+    assert warnings[0]["roi_pct"] == -20.0
+
+
+def test_negative_roi_warning_handles_one_selected_campaign() -> None:
+    campaigns = pd.DataFrame(
+        [{
+            "campaign_name": "Only",
+            "spend_inr": 100.0,
+            "revenue_inr": 80.0,
+            "roi_pct": -20.0,
+        }]
+    )
+
+    warnings = negative_roi_campaign_warnings(campaigns)
+
+    assert [warning["campaign_name"] for warning in warnings] == ["Only"]
 
 
 def test_completed_weeks_excludes_current_week() -> None:
