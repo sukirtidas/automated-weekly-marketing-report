@@ -2,8 +2,9 @@
 
 import logging
 import os
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -24,6 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_PATH = PROJECT_ROOT / "weekly_marketing_campaign_dataset.csv"
 DEFAULT_REPORTS_DIR = PROJECT_ROOT / "reports"
 LOGGER = logging.getLogger(__name__)
+INDIA_TIME_ZONE = ZoneInfo("Asia/Kolkata")
 
 
 def _require_google_sheets() -> bool:
@@ -34,6 +36,37 @@ def _require_google_sheets() -> bool:
         "yes",
         "on",
     }
+
+
+def _today_in_india() -> date:
+    """Return today's date in India for reporting freshness checks."""
+    return datetime.now(INDIA_TIME_ZONE).date()
+
+
+def _last_completed_week(today: date) -> tuple[date, date]:
+    """Return the Monday-to-Sunday week preceding today's Monday."""
+    current_week_start = today - timedelta(days=today.weekday())
+    week_start = current_week_start - timedelta(days=7)
+    week_end = current_week_start - timedelta(days=1)
+    return week_start, week_end
+
+
+def _ensure_google_sheets_is_current(
+    data: pd.DataFrame,
+    today: date | None = None,
+) -> None:
+    """Require at least one row in the last completed India reporting week."""
+    week_start, week_end = _last_completed_week(today or _today_in_india())
+    has_current_rows = data["date"].between(
+        pd.Timestamp(week_start),
+        pd.Timestamp(week_end),
+    ).any()
+    if not has_current_rows:
+        raise RuntimeError(
+            "Google Sheets is required, but it has no rows in the last "
+            f"completed reporting week ({week_start.isoformat()} to "
+            f"{week_end.isoformat()}) in Asia/Kolkata."
+        )
 
 
 def _load_report_source_with_metadata(
@@ -65,8 +98,12 @@ def _load_report_source_with_metadata(
     if configured_sheet_url:
         try:
             LOGGER.info("Loading live campaign data from Google Sheets.")
+            data, cleaning_summary = load_marketing_data_url(configured_sheet_url)
+            if require_google_sheets:
+                _ensure_google_sheets_is_current(data)
             return (
-                *load_marketing_data_url(configured_sheet_url),
+                data,
+                cleaning_summary,
                 {
                     "name": "Google Sheets (Live Data)",
                     "location": configured_sheet_url,

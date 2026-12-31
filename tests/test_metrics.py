@@ -1,6 +1,7 @@
 """Small unit tests for the calculations used by the weekly report."""
 
 import ast
+from datetime import date
 from pathlib import Path
 from types import ModuleType
 
@@ -22,6 +23,7 @@ from marketing_report.metrics import (
     weekly_performance,
 )
 from marketing_report.pipeline import load_report_source, run_pipeline
+from marketing_report import pipeline
 
 
 def _load_dashboard_get_data() -> object:
@@ -800,6 +802,58 @@ def test_pipeline_strict_mode_loads_google_sheets_successfully(
 
     assert calls == ["https://example.test/export.csv"]
     assert loaded["campaign_id"].tolist() == source_data["campaign_id"].tolist()
+
+
+def test_pipeline_strict_mode_accepts_google_sheets_with_current_week(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    source_data = clean_marketing_data(_example_data())[0]
+    source_data["date"] = pd.to_datetime(
+        ["2026-12-21", "2026-12-22", "2026-12-27"]
+    )
+    monkeypatch.setenv("REQUIRE_GOOGLE_SHEETS", "true")
+    monkeypatch.setenv("GOOGLE_SHEET_CSV_URL", "https://example.test/export.csv")
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data_url",
+        lambda url: (source_data, {}),
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "_today_in_india",
+        lambda: date(2026, 12, 31),
+    )
+
+    loaded, _ = load_report_source()
+
+    assert loaded["date"].min() == pd.Timestamp("2026-12-21")
+
+
+def test_pipeline_strict_mode_rejects_stale_google_sheets(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    source_data = clean_marketing_data(_example_data())[0]
+    source_data["date"] = pd.to_datetime(
+        ["2026-12-14", "2026-12-15", "2026-12-20"]
+    )
+    monkeypatch.setenv("REQUIRE_GOOGLE_SHEETS", "true")
+    monkeypatch.setenv("GOOGLE_SHEET_CSV_URL", "https://example.test/export.csv")
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data_url",
+        lambda url: (source_data, {}),
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "_today_in_india",
+        lambda: date(2026, 12, 31),
+    )
+
+    try:
+        load_report_source()
+    except RuntimeError as error:
+        assert "last completed reporting week (2026-12-21 to 2026-12-27)" in str(error)
+        assert "Asia/Kolkata" in str(error)
+    else:
+        raise AssertionError("Strict mode should reject stale Google Sheets data.")
 
 
 def test_pipeline_explicit_local_csv_input_is_preserved_in_strict_mode(
