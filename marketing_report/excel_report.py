@@ -6,7 +6,13 @@ from typing import Any
 import pandas as pd
 from openpyxl.styles import Alignment, Font, PatternFill
 
-CURRENCY_COLUMNS = {"spend_inr", "revenue_inr"}
+CURRENCY_COLUMNS = {
+    "spend_inr",
+    "revenue_inr",
+    "planned_budget_inr",
+    "actual_spend_inr",
+    "remaining_budget_inr",
+}
 PERCENT_COLUMNS = {"conversion_rate_pct", "roi_pct", "change_pct"}
 
 
@@ -52,6 +58,7 @@ def write_excel_report(
     channels: pd.DataFrame,
     cleaned_data: pd.DataFrame,
     cleaning_summary: dict[str, Any],
+    budget_analysis: pd.DataFrame | None = None,
 ) -> Path:
     """Write the summary, comparisons, breakdowns, and cleaned source to Excel."""
     path = Path(output_path)
@@ -65,6 +72,12 @@ def write_excel_report(
         weekly.to_excel(writer, sheet_name="Weekly Trend", index=False)
         campaigns.to_excel(writer, sheet_name="Campaigns", index=False)
         channels.to_excel(writer, sheet_name="Channels", index=False)
+        if budget_analysis is not None:
+            budget_analysis.to_excel(
+                writer,
+                sheet_name="Budget Utilisation",
+                index=False,
+            )
         quality.to_excel(writer, sheet_name="Data Quality", index=False)
         cleaned_data.to_excel(writer, sheet_name="Cleaned Data", index=False)
     _style_workbook(path)

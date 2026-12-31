@@ -21,6 +21,7 @@ REQUIRED_COLUMNS = [
 TEXT_COLUMNS = ["campaign_id", "campaign_name", "channel", "campaign_type"]
 COUNT_COLUMNS = ["impressions", "clicks", "leads", "conversions", "engagements"]
 NUMERIC_COLUMNS = COUNT_COLUMNS + ["spend_inr", "revenue_inr"]
+OPTIONAL_NUMERIC_COLUMNS = ["budget_inr"]
 
 
 def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
@@ -40,7 +41,18 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
     bad_original_keys = original_keys.isna().any(axis=1) | original_keys.eq("").any(axis=1)
     rows_removed_for_date_or_key = int((original_dates.isna() | bad_original_keys).sum())
 
-    data = data[REQUIRED_COLUMNS].copy()
+    source_columns = REQUIRED_COLUMNS.copy()
+    optional_numeric_columns_present = []
+    for column in OPTIONAL_NUMERIC_COLUMNS:
+        if column in data.columns:
+            source_columns.append(column)
+            optional_numeric_columns_present.append(column)
+
+    data = data[source_columns].copy()
+    for column in OPTIONAL_NUMERIC_COLUMNS:
+        if column not in data.columns:
+            data[column] = float("nan")
+
     data["date"] = pd.to_datetime(
         data["date"], errors="coerce", format="mixed"
     ).dt.normalize()
@@ -53,8 +65,16 @@ def clean_marketing_data(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
     data = data.loc[data["date"].notna() & ~missing_keys].copy()
 
     invalid_numeric_values = 0
-    for column in NUMERIC_COLUMNS:
-        converted = pd.to_numeric(data[column], errors="coerce")
+    numeric_columns = NUMERIC_COLUMNS.copy()
+    numeric_columns.extend(
+        column
+        for column in optional_numeric_columns_present
+    )
+    for column in numeric_columns:
+        values = data[column]
+        if values.dtype == "object":
+            values = values.astype("string").str.replace(",", "", regex=False)
+        converted = pd.to_numeric(values, errors="coerce")
         invalid_numeric_values += int(converted.isna().sum())
         data[column] = converted.fillna(0)
     negative_count_values = int((data[COUNT_COLUMNS] < 0).sum().sum())
@@ -90,4 +110,22 @@ def load_marketing_data(csv_path: str | Path) -> tuple[pd.DataFrame, dict[str, i
     cleaned_data, cleaning_summary = clean_marketing_data(raw_data)
     if cleaned_data.empty:
         raise ValueError("No valid rows remain after cleaning the marketing dataset.")
+    return cleaned_data, cleaning_summary
+
+
+def load_marketing_data_url(
+    csv_url: str,
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Read and clean campaign data directly from a CSV export URL."""
+    if not csv_url or not csv_url.strip():
+        raise ValueError("Google Sheets CSV URL is empty.")
+
+    raw_data = pd.read_csv(csv_url, thousands=",")
+    if raw_data.empty:
+        raise ValueError("Google Sheets CSV contains no rows.")
+
+    cleaned_data, cleaning_summary = clean_marketing_data(raw_data)
+    if cleaned_data.empty:
+        raise ValueError("No valid rows remain after cleaning Google Sheets data.")
+
     return cleaned_data, cleaning_summary

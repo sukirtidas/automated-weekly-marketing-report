@@ -1,3 +1,4 @@
+
 """Interactive business analytics dashboard for weekly marketing performance."""
 
 from datetime import datetime, timezone
@@ -16,6 +17,7 @@ from marketing_report.excel_report import write_excel_report
 from marketing_report.metrics import (
     aggregate_by,
     calculate_metrics,
+    campaign_budget_analysis,
     compare_latest_weeks,
     weekly_performance,
 )
@@ -93,7 +95,7 @@ def get_data(source: str, use_google_sheets: bool) -> pd.DataFrame:
     """Load and clean campaign data from Google Sheets or local CSV."""
 
     if use_google_sheets:
-        raw_data = pd.read_csv(source)
+        raw_data = pd.read_csv(source, thousands=",")
 
         if raw_data.empty:
             raise ValueError("Google Sheet contains no campaign records.")
@@ -114,6 +116,16 @@ def get_data(source: str, use_google_sheets: bool) -> pd.DataFrame:
 def format_percent(value: float) -> str:
     """Format percentages and display undefined rates as a dash."""
     return f"{value:,.2f}%" if pd.notna(value) else "—"
+
+
+def format_currency(value: float) -> str:
+    """Format INR values and display undefined costs as a dash."""
+    return f"₹{value:,.2f}" if pd.notna(value) else "—"
+
+
+def format_ratio(value: float) -> str:
+    """Format ROAS as a revenue-to-spend ratio."""
+    return f"{value:,.2f}x" if pd.notna(value) else "—"
 
 
 def delta_text(
@@ -275,30 +287,75 @@ if filtered.empty:
     st.stop()
 
 
-# Key performance indicators
+# Calculate overall metrics
 metrics = calculate_metrics(filtered)
 
+
+# Advanced KPI dashboard
+st.subheader("Key performance indicators")
+
 kpi_rows = [
-    ("Total revenue", f"₹{metrics['revenue_inr']:,.2f}"),
-    ("Marketing spend", f"₹{metrics['spend_inr']:,.2f}"),
-    ("Clicks", f"{metrics['clicks']:,.0f}"),
-    ("Leads", f"{metrics['leads']:,.0f}"),
-    ("Conversions", f"{metrics['conversions']:,.0f}"),
-    ("ROI", format_percent(metrics["roi_pct"])),
+    (
+        "Total revenue",
+        f"₹{metrics['revenue_inr']:,.2f}",
+    ),
+    (
+        "Marketing spend",
+        f"₹{metrics['spend_inr']:,.2f}",
+    ),
+    (
+        "Clicks",
+        f"{metrics['clicks']:,.0f}",
+    ),
+    (
+        "Leads",
+        f"{metrics['leads']:,.0f}",
+    ),
+    (
+        "Conversions",
+        f"{metrics['conversions']:,.0f}",
+    ),
+    (
+        "ROI",
+        format_percent(metrics["roi_pct"]),
+    ),
+    (
+        "CTR",
+        format_percent(metrics["ctr_pct"]),
+    ),
+    (
+        "CPC",
+        format_currency(metrics["cpc_inr"]),
+    ),
+    (
+        "CPL",
+        format_currency(metrics["cpl_inr"]),
+    ),
+    (
+        "ROAS",
+        format_ratio(metrics["roas"]),
+    ),
 ]
 
-for row_start in (0, 3):
-    kpi_columns = st.columns(3)
+for row_start in (0, 5):
+    kpi_columns = st.columns(5)
 
     for column, (label, value) in zip(
         kpi_columns,
-        kpi_rows[row_start:row_start + 3],
+        kpi_rows[row_start:row_start + 5],
     ):
         column.metric(label, value)
 
 st.caption(
-    "Overall conversion rate (conversions ÷ clicks): "
+    "Conversion rate (conversions ÷ clicks): "
     f"{format_percent(metrics['conversion_rate_pct'])}"
+)
+
+st.caption(
+    "CTR = clicks ÷ impressions · "
+    "CPC = spend ÷ clicks · "
+    "CPL = spend ÷ leads · "
+    "ROAS = revenue ÷ spend."
 )
 
 
@@ -317,6 +374,8 @@ campaign_summary = campaign_summary.sort_values(
     na_position="last",
 )
 
+budget_analysis = campaign_budget_analysis(filtered)
+
 channel_summary = aggregate_by(filtered, ["channel"]).sort_values(
     ["revenue_inr", "roi_pct"],
     ascending=False,
@@ -324,7 +383,78 @@ channel_summary = aggregate_by(filtered, ["channel"]).sort_values(
 )
 
 
+# Budget utilisation analysis
+st.divider()
+st.subheader("Budget Utilisation Analysis")
+
+total_planned_budget = float(
+    budget_analysis["planned_budget_inr"].sum()
+)
+actual_marketing_spend = float(
+    budget_analysis["actual_spend_inr"].sum()
+)
+remaining_budget = total_planned_budget - actual_marketing_spend
+overall_budget_utilisation = (
+    actual_marketing_spend / total_planned_budget * 100
+    if total_planned_budget > 0
+    else float("nan")
+)
+
+budget_columns = st.columns(4)
+budget_columns[0].metric(
+    "Total planned budget",
+    format_currency(total_planned_budget),
+)
+budget_columns[1].metric(
+    "Actual marketing spend",
+    format_currency(actual_marketing_spend),
+)
+budget_columns[2].metric(
+    "Remaining budget",
+    format_currency(remaining_budget),
+)
+budget_columns[3].metric(
+    "Budget utilisation",
+    format_percent(overall_budget_utilisation),
+)
+
+budget_table = budget_analysis.rename(
+    columns={
+        "campaign_name": "Campaign name",
+        "planned_budget_inr": "Planned budget",
+        "actual_spend_inr": "Actual spend",
+        "remaining_budget_inr": "Remaining budget",
+        "budget_utilisation_pct": "Budget utilisation (%)",
+        "budget_status": "Budget status",
+    }
+)
+
+st.dataframe(
+    budget_table,
+    width="stretch",
+    hide_index=True,
+)
+
+budget_chart = px.bar(
+    budget_analysis,
+    x="campaign_name",
+    y=["planned_budget_inr", "actual_spend_inr"],
+    barmode="group",
+    labels={
+        "campaign_name": "Campaign",
+        "value": "Amount (INR)",
+        "variable": "Budget type",
+    },
+)
+budget_chart.update_layout(
+    **PLOT_LAYOUT,
+    legend_title_text="",
+)
+st.plotly_chart(budget_chart, width="stretch")
+
+
 # Weekly performance summary
+st.divider()
 st.subheader("Weekly performance summary")
 
 latest_week = weekly.iloc[-1]
@@ -413,6 +543,209 @@ st.caption(
 )
 
 
+# Smart insights
+st.divider()
+st.subheader("Smart Insights")
+
+roi_campaigns = campaign_summary.loc[
+    campaign_summary["roi_pct"].notna()
+]
+roi_channels = channel_summary.loc[
+    channel_summary["roi_pct"].notna()
+]
+
+if roi_campaigns.empty:
+    best_roi_campaign = None
+else:
+    best_roi_campaign = roi_campaigns.sort_values(
+        ["roi_pct", "revenue_inr"],
+        ascending=False,
+        na_position="last",
+    ).iloc[0]
+
+if roi_channels.empty:
+    best_roi_channel = None
+else:
+    best_roi_channel = roi_channels.sort_values(
+        ["roi_pct", "revenue_inr"],
+        ascending=False,
+        na_position="last",
+    ).iloc[0]
+
+highest_revenue_campaign = campaign_summary.sort_values(
+    ["revenue_inr", "roi_pct"],
+    ascending=False,
+    na_position="last",
+).iloc[0]
+
+highest_spend_campaign = campaign_summary.sort_values(
+    ["spend_inr", "roi_pct"],
+    ascending=False,
+    na_position="last",
+).iloc[0]
+
+insight_columns = st.columns(4)
+
+insight_columns[0].metric(
+    "Best campaign by ROI",
+    str(best_roi_campaign["campaign_name"])
+    if best_roi_campaign is not None
+    else "No defined ROI",
+)
+
+insight_columns[1].metric(
+    "Best channel by ROI",
+    str(best_roi_channel["channel"])
+    if best_roi_channel is not None
+    else "No defined ROI",
+)
+
+insight_columns[2].metric(
+    "Highest-revenue campaign",
+    str(highest_revenue_campaign["campaign_name"]),
+)
+
+insight_columns[3].metric(
+    "Highest-spend campaign",
+    str(highest_spend_campaign["campaign_name"]),
+)
+
+if best_roi_campaign is not None:
+    st.caption(
+        f"Highest campaign ROI: "
+        f"{format_percent(best_roi_campaign['roi_pct'])} "
+        f"from **{best_roi_campaign['campaign_name']}**."
+    )
+
+if best_roi_channel is not None:
+    st.caption(
+        f"Highest channel ROI: "
+        f"{format_percent(best_roi_channel['roi_pct'])} "
+        f"from **{best_roi_channel['channel']}**."
+    )
+
+st.caption(
+    f"Highest-revenue campaign: "
+    f"**{highest_revenue_campaign['campaign_name']}** "
+    f"({format_currency(highest_revenue_campaign['revenue_inr'])}); "
+    f"highest-spend campaign: "
+    f"**{highest_spend_campaign['campaign_name']}** "
+    f"({format_currency(highest_spend_campaign['spend_inr'])})."
+)
+
+observation_left, observation_right = st.columns(2)
+
+with observation_left:
+    st.markdown("**CTR performance observation**")
+
+    ctr_campaigns = campaign_summary.loc[
+        campaign_summary["impressions"].gt(0)
+        & campaign_summary["ctr_pct"].notna()
+    ]
+
+    if ctr_campaigns.empty:
+        st.info(
+            "CTR cannot be calculated for the selected records "
+            "because impressions are zero."
+        )
+    else:
+        ctr_leader = ctr_campaigns.sort_values(
+            ["ctr_pct", "clicks"],
+            ascending=False,
+            na_position="last",
+        ).iloc[0]
+        ctr_laggard = ctr_campaigns.sort_values(
+            ["ctr_pct", "clicks"],
+            ascending=True,
+            na_position="last",
+        ).iloc[0]
+
+        st.write(
+            f"Overall CTR is **{format_percent(metrics['ctr_pct'])}**. "
+            f"**{ctr_leader['campaign_name']}** has the strongest campaign "
+            f"CTR at **{format_percent(ctr_leader['ctr_pct'])}**, while "
+            f"**{ctr_laggard['campaign_name']}** is lowest at "
+            f"**{format_percent(ctr_laggard['ctr_pct'])}**."
+        )
+
+with observation_right:
+    st.markdown("**ROAS performance observation**")
+
+    roas_channels = channel_summary.loc[
+        channel_summary["spend_inr"].gt(0)
+        & channel_summary["roas"].notna()
+    ]
+
+    if pd.isna(metrics["roas"]):
+        st.info(
+            "ROAS cannot be calculated for the selected records "
+            "because total spend is zero."
+        )
+    else:
+        roas_observation = (
+            f"Overall ROAS is **{format_ratio(metrics['roas'])}**, "
+            f"meaning **{format_currency(metrics['revenue_inr'])}** "
+            f"in revenue was generated from "
+            f"**{format_currency(metrics['spend_inr'])}** in spend."
+        )
+
+        if not roas_channels.empty:
+            roas_leader = roas_channels.sort_values(
+                ["roas", "revenue_inr"],
+                ascending=False,
+                na_position="last",
+            ).iloc[0]
+            roas_observation += (
+                f" The strongest channel is "
+                f"**{roas_leader['channel']}** at "
+                f"**{format_ratio(roas_leader['roas'])}**."
+            )
+
+        st.write(roas_observation)
+
+if pd.notna(metrics["roi_pct"]) and metrics["roi_pct"] < 0:
+    st.warning(
+        "Overall ROI is negative "
+        f"({format_percent(metrics['roi_pct'])}). "
+        "Review spend allocation and pause or optimize campaigns that "
+        "do not justify their cost."
+    )
+
+suggestions = []
+
+if best_roi_campaign is not None:
+    suggestions.append(
+        f"Prioritize **{best_roi_campaign['campaign_name']}** for testing "
+        "and controlled scaling because it has the strongest campaign ROI "
+        f"({format_percent(best_roi_campaign['roi_pct'])})."
+    )
+
+if not ctr_campaigns.empty:
+    suggestions.append(
+        f"Review creative, audience, and placement for "
+        f"**{ctr_laggard['campaign_name']}**, which has the lowest campaign "
+        f"CTR ({format_percent(ctr_laggard['ctr_pct'])})."
+    )
+
+if not roas_channels.empty:
+    suggestions.append(
+        f"Audit spend in lower-performing channels and shift budget toward "
+        f"**{roas_leader['channel']}** if its "
+        f"{format_ratio(roas_leader['roas'])} ROAS remains stable."
+    )
+
+suggestions.append(
+    f"Review **{highest_spend_campaign['campaign_name']}**, the highest-spend "
+    f"campaign ({format_currency(highest_spend_campaign['spend_inr'])}), "
+    "and require a clear revenue or conversion gain before increasing budget."
+)
+
+st.markdown("**Actionable suggestions**")
+
+for suggestion in suggestions:
+    st.write(f"- {suggestion}")
+
+
 # Weekly trends
 st.divider()
 st.subheader("Weekly trends")
@@ -472,7 +805,13 @@ with comparison_left:
         y="campaign_name",
         orientation="h",
         color="channel",
-        hover_data=["spend_inr", "conversions", "roi_pct"],
+        hover_data=[
+            "spend_inr",
+            "conversions",
+            "ctr_pct",
+            "roas",
+            "roi_pct",
+        ],
         labels={
             "revenue_inr": "Revenue (INR)",
             "campaign_name": "Campaign",
@@ -497,7 +836,14 @@ with comparison_right:
         y="channel",
         orientation="h",
         color="channel",
-        hover_data=["spend_inr", "clicks", "conversions", "roi_pct"],
+        hover_data=[
+            "spend_inr",
+            "clicks",
+            "conversions",
+            "ctr_pct",
+            "roas",
+            "roi_pct",
+        ],
         labels={
             "revenue_inr": "Revenue (INR)",
             "channel": "Marketing channel",
@@ -592,6 +938,18 @@ export_summary = pd.DataFrame(
             "value": metrics["spend_inr"],
         },
         {
+            "item": "Total planned budget (INR)",
+            "value": total_planned_budget,
+        },
+        {
+            "item": "Remaining budget (INR)",
+            "value": remaining_budget,
+        },
+        {
+            "item": "Budget utilisation (%)",
+            "value": overall_budget_utilisation,
+        },
+        {
             "item": "Total clicks",
             "value": metrics["clicks"],
         },
@@ -604,8 +962,24 @@ export_summary = pd.DataFrame(
             "value": metrics["conversions"],
         },
         {
+            "item": "Click-through rate (%)",
+            "value": metrics["ctr_pct"],
+        },
+        {
             "item": "Conversion rate (%)",
             "value": metrics["conversion_rate_pct"],
+        },
+        {
+            "item": "Cost per click (INR)",
+            "value": metrics["cpc_inr"],
+        },
+        {
+            "item": "Cost per lead (INR)",
+            "value": metrics["cpl_inr"],
+        },
+        {
+            "item": "Return on ad spend",
+            "value": metrics["roas"],
         },
         {
             "item": "ROI (%)",
@@ -629,6 +1003,7 @@ with TemporaryDirectory() as temporary_directory:
         channel_summary,
         filtered,
         {"dashboard_filtered_rows": len(filtered)},
+        budget_analysis,
     )
 
     excel_bytes = export_path.read_bytes()

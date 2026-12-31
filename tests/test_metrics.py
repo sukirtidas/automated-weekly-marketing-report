@@ -1,9 +1,17 @@
 """Small unit tests for the calculations used by the weekly report."""
 
 import pandas as pd
+from pytest import MonkeyPatch
 
 from marketing_report.data import clean_marketing_data
-from marketing_report.metrics import calculate_metrics, completed_week_rows, weekly_performance
+from marketing_report.data import load_marketing_data_url
+from marketing_report.metrics import (
+    calculate_metrics,
+    campaign_budget_analysis,
+    completed_week_rows,
+    weekly_performance,
+)
+from marketing_report.pipeline import load_report_source
 
 
 def _example_data() -> pd.DataFrame:
@@ -54,3 +62,82 @@ def test_cleaning_normalizes_headers_and_reports_removed_or_fixed_values() -> No
     assert quality["invalid_date_rows"] == 1
     assert quality["rows_removed_for_invalid_date_or_key"] == 1
     assert quality["invalid_numeric_values_filled_with_zero"] == 1
+
+
+def test_cleaning_keeps_optional_budget_column_numeric() -> None:
+    raw = _example_data().iloc[:2].copy()
+    raw["budget_inr"] = ["10,000", "12,000"]
+
+    cleaned, _ = clean_marketing_data(raw)
+
+    assert cleaned["budget_inr"].tolist() == [10000, 12000]
+
+
+def test_campaign_budget_analysis_counts_each_campaign_budget_once() -> None:
+    data = _example_data()
+    data["budget_inr"] = [100.0, 100.0, 100.0]
+
+    budget = campaign_budget_analysis(data)
+
+    assert len(budget) == 1
+    assert budget.iloc[0]["planned_budget_inr"] == 100
+    assert budget.iloc[0]["actual_spend_inr"] == 150
+    assert budget.iloc[0]["remaining_budget_inr"] == -50
+    assert budget.iloc[0]["budget_utilisation_pct"] == 150
+    assert budget.iloc[0]["budget_status"] == "Budget Exceeded"
+
+
+def test_google_sheets_url_loader_preserves_and_normalizes_budget(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    raw = _example_data()
+    raw["budget_inr"] = ["10,000", "10,000", "10,000"]
+    captured: dict[str, object] = {}
+
+    def fake_read_csv(url: str, **kwargs: object) -> pd.DataFrame:
+        captured["url"] = url
+        captured["kwargs"] = kwargs
+        return raw
+
+    monkeypatch.setattr("marketing_report.data.pd.read_csv", fake_read_csv)
+
+    cleaned, _ = load_marketing_data_url("https://example.test/export.csv")
+
+    assert captured["url"] == "https://example.test/export.csv"
+    assert captured["kwargs"] == {"thousands": ","}
+    assert cleaned["budget_inr"].tolist() == [10000, 10000, 10000]
+
+
+def test_pipeline_falls_back_to_local_csv_when_google_sheets_fails(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    fallback_data = _example_data()
+    fallback_data["budget_inr"] = [10000.0] * len(fallback_data)
+    calls: list[str] = []
+
+    def fail_google_sheets(url: str) -> tuple[pd.DataFrame, dict[str, int]]:
+        calls.append(url)
+        raise OSError("connection failed")
+
+    def load_local(path: object) -> tuple[pd.DataFrame, dict[str, int]]:
+        calls.append(str(path))
+        return fallback_data, {}
+
+    monkeypatch.setenv(
+        "GOOGLE_SHEET_CSV_URL",
+        "https://example.test/export.csv",
+    )
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data_url",
+        fail_google_sheets,
+    )
+    monkeypatch.setattr(
+        "marketing_report.pipeline.load_marketing_data",
+        load_local,
+    )
+
+    loaded, _ = load_report_source()
+
+    assert calls[0] == "https://example.test/export.csv"
+    assert calls[1].endswith("weekly_marketing_campaign_dataset.csv")
+    assert loaded["budget_inr"].tolist() == [10000.0] * len(fallback_data)

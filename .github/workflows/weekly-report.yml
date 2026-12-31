@@ -38,10 +38,16 @@ jobs:
           python -m pytest -q
 
       - name: Generate weekly Excel reports
+        env:
+          GOOGLE_SHEET_CSV_URL: ${{ vars.GOOGLE_SHEET_CSV_URL }}
         run: |
           set -Eeuo pipefail
           trap 'status=$?; echo "::error::Report generation failed at line ${LINENO} (exit ${status})."; exit "$status"' ERR
-          echo "Generating reports from weekly_marketing_campaign_dataset.csv..."
+          if [[ -n "${GOOGLE_SHEET_CSV_URL:-}" ]]; then
+            echo "Generating reports from the configured Google Sheets CSV export..."
+          else
+            echo "GOOGLE_SHEET_CSV_URL is not configured; generating reports from the local CSV fallback..."
+          fi
           mkdir -p reports
           python -u main.py
           shopt -s nullglob

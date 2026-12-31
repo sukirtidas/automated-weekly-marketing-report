@@ -2,6 +2,7 @@
 
 import argparse
 import logging
+import os
 
 from marketing_report.pipeline import run_pipeline
 
@@ -23,7 +24,11 @@ def main() -> None:
 
 	logger.info("Starting weekly marketing report generation.")
 	try:
-		report_paths = run_pipeline(input_path=args.input, output_dir=args.output_dir)
+		report_paths = run_pipeline(
+			input_path=args.input,
+			output_dir=args.output_dir,
+			google_sheet_csv_url=os.getenv("GOOGLE_SHEET_CSV_URL"),
+		)
 	except Exception:
 		logger.exception("Weekly marketing report generation failed.")
 		raise SystemExit(1)

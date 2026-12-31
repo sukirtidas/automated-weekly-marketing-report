@@ -1,17 +1,56 @@
 """Orchestrate cleaning, analysis, and weekly Excel report generation."""
 
+import logging
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
-from .data import load_marketing_data
+from .data import load_marketing_data, load_marketing_data_url
 from .excel_report import write_excel_report
-from .metrics import aggregate_by, calculate_metrics, compare_latest_weeks, completed_week_rows, week_over_week, weekly_performance
+from .metrics import (
+    aggregate_by,
+    calculate_metrics,
+    campaign_budget_analysis,
+    compare_latest_weeks,
+    completed_week_rows,
+    week_over_week,
+    weekly_performance,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_PATH = PROJECT_ROOT / "weekly_marketing_campaign_dataset.csv"
 DEFAULT_REPORTS_DIR = PROJECT_ROOT / "reports"
+LOGGER = logging.getLogger(__name__)
+
+
+def load_report_source(
+    input_path: str | Path | None = None,
+    google_sheet_csv_url: str | None = None,
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Load explicit input, configured Google Sheets data, or local fallback."""
+    if input_path:
+        return load_marketing_data(input_path)
+
+    configured_sheet_url = (
+        google_sheet_csv_url
+        if google_sheet_csv_url is not None
+        else os.getenv("GOOGLE_SHEET_CSV_URL", "")
+    ).strip()
+
+    if configured_sheet_url:
+        try:
+            LOGGER.info("Loading live campaign data from Google Sheets.")
+            return load_marketing_data_url(configured_sheet_url)
+        except Exception as error:
+            LOGGER.warning(
+                "Google Sheets loading failed (%s); falling back to local CSV.",
+                error,
+            )
+
+    LOGGER.info("Google Sheets URL is not configured; using local CSV.")
+    return load_marketing_data(DEFAULT_DATA_PATH)
 
 
 def _summary_table(week: pd.Series, metrics: dict[str, float], generated_at: str) -> pd.DataFrame:
@@ -36,11 +75,14 @@ def run_pipeline(
     input_path: str | Path | None = None,
     output_dir: str | Path | None = None,
     as_of: pd.Timestamp | None = None,
+    google_sheet_csv_url: str | None = None,
 ) -> list[Path]:
     """Build this week's report and a stable latest-report workbook."""
-    input_path = input_path or DEFAULT_DATA_PATH
+    data, cleaning_summary = load_report_source(
+        input_path,
+        google_sheet_csv_url,
+    )
     output_dir = output_dir or DEFAULT_REPORTS_DIR
-    data, cleaning_summary = load_marketing_data(input_path)
     all_weekly = weekly_performance(data)
     report_weeks = completed_week_rows(all_weekly, as_of=as_of).reset_index(drop=True)
     latest_week = report_weeks.iloc[-1]
@@ -57,6 +99,7 @@ def run_pipeline(
     campaigns = campaigns.sort_values(["roi_pct", "revenue_inr"], ascending=False, na_position="last")
     channels = aggregate_by(period_data, ["channel"])
     channels = channels.sort_values(["roi_pct", "revenue_inr"], ascending=False, na_position="last")
+    budget_analysis = campaign_budget_analysis(period_data)
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     summary = _summary_table(latest_week, latest_metrics, generated_at)
@@ -64,7 +107,16 @@ def run_pipeline(
     week_end_text = latest_week["week_end"].strftime("%Y-%m-%d")
     dated_path = report_dir / f"weekly_marketing_report_{week_end_text}.xlsx"
     latest_path = report_dir / "latest_weekly_marketing_report.xlsx"
-    report_arguments = (summary, comparison, weekly_with_changes, campaigns, channels, data, cleaning_summary)
+    report_arguments = (
+        summary,
+        comparison,
+        weekly_with_changes,
+        campaigns,
+        channels,
+        data,
+        cleaning_summary,
+        budget_analysis,
+    )
     write_excel_report(dated_path, *report_arguments)
     write_excel_report(latest_path, *report_arguments)
     return [dated_path, latest_path]
