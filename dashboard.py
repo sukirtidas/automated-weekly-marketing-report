@@ -68,15 +68,16 @@ st.markdown(
         [data-testid="stSidebar"] [data-baseweb="select"] * {
             color: #18283d;
         }
-        [data-testid="stSidebar"] button {
+        [data-testid="stSidebar"] [data-testid="stButton"] button {
             color: #eef4fb;
             background: #2463eb;
             border: 1px solid #2463eb;
         }
-        [data-testid="stSidebar"] button * {
+        [data-testid="stSidebar"] [data-testid="stButton"] button * {
             color: #eef4fb;
         }
-        [data-testid="stSidebar"] input {
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] input {
             color: #18283d !important;
             -webkit-text-fill-color: #18283d !important;
         }
