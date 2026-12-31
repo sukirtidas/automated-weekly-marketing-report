@@ -26,6 +26,24 @@ Automated Weekly Marketing Report turns campaign-level marketing records into a 
 
 The dashboard and the Excel pipeline use the same core cleaning and calculation modules, keeping metric definitions consistent across both outputs.
 
+## Dashboard Preview
+
+![Dashboard overview showing Key Performance Indicators and Budget Utilisation](dashboard-overview.png)
+
+*Key Performance Indicators and Budget Utilisation*
+
+![Smart insights showing the Weekly Performance Summary](smart-insights.png)
+
+*Weekly Performance Summary and Smart Insights*
+
+![Performance comparisons showing Campaign and Channel Comparisons](performance-comparisons.png)
+
+*Campaign and Channel Comparisons*
+
+![Detailed performance data](detailed-performance-data.png)
+
+*Detailed Performance Data*
+
 ## Key features
 
 - Google Sheets live CSV integration.
