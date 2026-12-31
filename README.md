@@ -74,20 +74,43 @@ automated-weekly-marketing-report/
 └── weekly_marketing_campaign_dataset.csv
 ```
 
-### Data flow
+### Architecture diagram
 
-```text
-Google Sheets CSV export or local demonstration CSV
-                         │
-                         ▼
-            cleaning and validation
-                         │
-          ┌──────────────┴──────────────┐
-          ▼                             ▼
-   Streamlit dashboard          reporting pipeline
-          │                             │
-          ▼                             ▼
- interactive analysis          formatted Excel reports
+```mermaid
+flowchart TD
+    GS["Google Sheets CSV export"] -->|"GOOGLE_SHEET_CSV_URL"| DSL["marketing_report/data.py<br/>load_marketing_data_url()"]
+    LOCAL["weekly_marketing_campaign_dataset.csv"] -->|"Local CSV fallback"| DL["marketing_report/data.py<br/>load_marketing_data()"]
+
+    DSL --> CLEAN["marketing_report/data.py<br/>clean_marketing_data()<br/>Validate columns, dates and numeric values"]
+    DL --> CLEAN
+    CLEAN --> DASHDATA["dashboard.py<br/>Load and cache cleaned data"]
+    CLEAN --> PIPE["marketing_report/pipeline.py<br/>run_pipeline()"]
+
+    DASHDATA --> FILTER["dashboard.py<br/>Sidebar filters<br/>Date, campaign type, channel and campaign"]
+    FILTER --> METRICS["marketing_report/metrics.py<br/>calculate_metrics()<br/>aggregate_by()"]
+    METRICS --> KPIS["dashboard.py<br/>10 KPI cards and conversion rate"]
+    METRICS --> WEEKLY["marketing_report/metrics.py<br/>weekly_performance()<br/>compare_latest_weeks()"]
+    METRICS --> COMPARISONS["dashboard.py<br/>Campaign and channel comparisons"]
+    WEEKLY --> DASHOUT["dashboard.py<br/>Weekly trends and Smart Insights"]
+    FILTER --> BUDGET["marketing_report/metrics.py<br/>campaign_budget_analysis()"]
+    BUDGET --> BUDGETOUT["dashboard.py<br/>Budget KPIs, campaign table and chart"]
+    COMPARISONS --> DASHOUT
+    KPIS --> DASHOUT
+    BUDGETOUT --> DASHOUT
+    DASHOUT --> STREAMLIT["Streamlit dashboard<br/>dashboard.py"]
+    STREAMLIT --> DOWNLOAD["Filtered Excel report download"]
+
+    PIPE --> REPORTMETRICS["marketing_report/metrics.py<br/>calculate_metrics(), aggregate_by()<br/>weekly_performance(), compare_latest_weeks()"]
+    REPORTMETRICS --> REPORTBUDGET["marketing_report/metrics.py<br/>campaign_budget_analysis()"]
+    REPORTMETRICS --> EXCEL["marketing_report/excel_report.py<br/>write_excel_report()"]
+    REPORTBUDGET --> EXCEL
+    EXCEL --> REPORTFILES["reports/<br/>dated weekly report and latest_weekly_marketing_report.xlsx"]
+
+    SCHEDULE["GitHub Actions<br/>.github/workflows/weekly-report.yml<br/>Monday 03:30 UTC / 09:00 AM IST"] -->|"workflow run"| MAIN["main.py<br/>report entry point"]
+    MAIN --> PIPE
+    SCHEDULE -->|"workflow_dispatch"| MAIN
+    REPORTFILES --> UPLOAD["GitHub Actions artifact<br/>weekly-marketing-report-<run number>"]
+    UPLOAD --> ARTIFACT["Downloadable Excel report artifact"]
 ```
 
 ## Dashboard features
