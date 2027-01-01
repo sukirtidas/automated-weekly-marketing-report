@@ -42,9 +42,34 @@ GOOGLE_SHEET_CSV_URL = (
 INDIA_TIME_ZONE = ZoneInfo("Asia/Kolkata")
 
 PLOT_LAYOUT = {
-    "template": "plotly_white",
+    "template": "plotly_dark",
+    "paper_bgcolor": "#192B3D",
+    "plot_bgcolor": "#192B3D",
     "margin": {"l": 12, "r": 12, "t": 24, "b": 12},
-    "font": {"family": "Inter, Arial, sans-serif", "color": "#334155"},
+    "font": {"family": "Inter, Arial, sans-serif", "color": "#F4F7FA"},
+    "hoverlabel": {
+        "bgcolor": "#101D2C",
+        "bordercolor": "#304254",
+        "font": {"color": "#F4F7FA"},
+    },
+    "xaxis": {
+        "gridcolor": "#304254",
+        "zerolinecolor": "#304254",
+        "linecolor": "#304254",
+    },
+    "yaxis": {
+        "gridcolor": "#304254",
+        "zerolinecolor": "#304254",
+        "linecolor": "#304254",
+    },
+}
+
+CHANNEL_COLOUR_MAP = {
+    "Email": "#65B8C0",
+    "Google": "#1E8A8A",
+    "Instagram": "#E0A458",
+    "Website": "#8FA6B9",
+    "YouTube": "#3E6D88",
 }
 
 st.set_page_config(
@@ -57,64 +82,175 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-        .stApp { background: #f5f7fb; }
+        :root {
+            --navy-bg: #101D2C;
+            --navy-panel: #192B3D;
+            --teal: #1E8A8A;
+            --cyan: #65B8C0;
+            --text: #F4F7FA;
+            --secondary-text: #A7B4C2;
+            --border: #304254;
+        }
+
+        .stApp { background: var(--navy-bg); color: var(--text); }
         .block-container {
             max-width: 1500px;
             padding-top: 1.7rem;
             padding-bottom: 3rem;
         }
-        [data-testid="stSidebar"] { background: #12263f; }
-        [data-testid="stSidebar"] * { color: #eef4fb; }
-        [data-testid="stSidebar"] [data-baseweb="select"] * {
-            color: #18283d;
+
+        [data-testid="stSidebar"] {
+            background: var(--navy-panel);
+            border-right: 1px solid var(--border);
+        }
+        [data-testid="stSidebar"] * { color: var(--text); }
+        [data-testid="stSidebar"] [data-baseweb="select"] *,
+        [data-testid="stSidebar"] [data-baseweb="input"] * {
+            color: var(--text);
         }
         [data-testid="stSidebar"] [data-testid="stButton"] button {
-            color: #eef4fb;
-            background: #2463eb;
-            border: 1px solid #2463eb;
+            color: var(--text);
+            background: var(--teal);
+            border: 1px solid var(--teal);
         }
-        [data-testid="stSidebar"] [data-testid="stButton"] button * {
-            color: #eef4fb;
-        }
-        [data-testid="stSidebar"] [data-testid="stDateInput"] input,
-        [data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] input {
-            color: #18283d !important;
-            -webkit-text-fill-color: #18283d !important;
-        }
+
         [data-testid="stMetric"] {
-            background: #ffffff;
-            border: 1px solid #e5eaf1;
-            border-radius: 10px;
+            min-width: 0;
+            height: auto;
+            background: var(--navy-panel);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--teal);
+            border-radius: 8px;
             padding: 16px 18px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+            animation: dashboard-rise 0.8s ease-out both;
+            transition: transform 0.2s ease, border-color 0.2s ease,
+                        box-shadow 0.2s ease;
         }
+        [data-testid="stMetric"]:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--teal);
+            box-shadow: 0 9px 22px rgba(101, 184, 192, 0.22);
+        }
+        [data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(1)
+            [data-testid="stMetric"] { animation-delay: 0s; }
+        [data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(2)
+            [data-testid="stMetric"] { animation-delay: 0.1s; }
+        [data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(3)
+            [data-testid="stMetric"] { animation-delay: 0.2s; }
+        [data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(4)
+            [data-testid="stMetric"] { animation-delay: 0.3s; }
+        [data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(5)
+            [data-testid="stMetric"] { animation-delay: 0.4s; }
         [data-testid="stMetricLabel"] {
-            color: #64748b;
+            color: var(--secondary-text);
             font-size: 0.86rem;
+            overflow-wrap: anywhere;
         }
         [data-testid="stMetricValue"] {
-            color: #102a43;
-            font-size: 1.65rem;
+            color: var(--text);
+            font-size: clamp(1.05rem, 1.55vw, 1.65rem);
+            line-height: 1.25;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
-        h1, h2, h3 {
-            color: #102a43;
-            letter-spacing: -0.02em;
+        [data-testid="stMetricDelta"] {
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
+
+        h1, h2, h3, h4, h5, h6 { color: var(--text); }
+        h1 { position: relative; }
+        h1::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: var(--teal);
+            animation: dashboard-title-sweep 0.9s ease-out 0.15s forwards;
+        }
+        p, li, caption, label { color: var(--secondary-text); }
+        [data-testid="stCaptionContainer"] { font-size: 0.95rem; }
+        .report-caption { color: var(--secondary-text); font-size: 0.95rem; }
+
+        [data-baseweb="tab"][aria-selected="true"] {
+            color: var(--cyan);
+        }
+
         div[data-testid="stDataFrame"] {
-            border: 1px solid #e5eaf1;
+            background: var(--navy-panel);
+            border: 1px solid var(--border);
             border-radius: 8px;
+            overflow: hidden;
         }
-        .report-caption {
-            color: #64748b;
-            font-size: 0.92rem;
+        [data-testid="stPlotlyChart"] {
+            background: var(--navy-panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            animation: dashboard-fade 0.65s ease-out both;
         }
-        [data-testid="stSidebar"] [data-testid="stDateInputField"] * {
-            color: #18283d !important;
-            -webkit-text-fill-color: #18283d !important;
+        [data-testid="stMarkdownContainer"] {
+            animation: dashboard-fade 0.55s ease-out both;
         }
-        [data-testid="stSidebar"] [data-testid="stDateInputField"] span:focus {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+        [data-testid="stButton"] button,
+        [data-baseweb="tab"] {
+            transition: background-color 0.2s ease, border-color 0.2s ease,
+                        color 0.2s ease, transform 0.2s ease;
+        }
+        [data-testid="stButton"] button:hover,
+        [data-baseweb="tab"]:hover {
+            border-color: var(--teal);
+            transform: translateY(-1px);
+        }
+
+        [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+        [data-testid="stHorizontalBlock"] [data-testid="column"] {
+            min-width: min(100%, 220px);
+        }
+
+        @keyframes dashboard-rise {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes dashboard-fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes dashboard-title-sweep {
+            from { width: 0; }
+            to { width: min(240px, 45vw); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-testid="stMetric"],
+            [data-testid="stPlotlyChart"],
+            [data-testid="stMarkdownContainer"],
+            h1::after {
+                animation: none !important;
+            }
+            [data-testid="stMetric"],
+            [data-testid="stButton"] button,
+            [data-baseweb="tab"] {
+                transition: none !important;
+            }
+            [data-testid="stMetric"]:hover,
+            [data-testid="stButton"] button:hover,
+            [data-baseweb="tab"]:hover {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .block-container { padding: 1rem 0.75rem 2rem; }
+            [data-testid="stMetric"] { padding: 14px 16px; }
+            [data-testid="stHorizontalBlock"] [data-testid="column"] {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+            }
         }
     </style>
     """,
@@ -167,6 +303,87 @@ def format_currency(value: float) -> str:
 def format_ratio(value: float) -> str:
     """Format ROAS as a revenue-to-spend ratio."""
     return f"{value:,.2f}x" if pd.notna(value) else "—"
+
+
+TABLE_LABELS = {
+    "campaign_id": "Campaign ID",
+    "campaign_name": "Campaign",
+    "campaign_type": "Campaign type",
+    "channel": "Channel",
+    "date": "Date",
+    "week_start": "Week start",
+    "week_end": "Week end",
+    "week_label": "Week",
+    "impressions": "Impressions",
+    "clicks": "Clicks",
+    "leads": "Leads",
+    "conversions": "Conversions",
+    "engagements": "Engagements",
+    "spend_inr": "Spend (INR)",
+    "revenue_inr": "Revenue (INR)",
+    "budget_inr": "Budget (INR)",
+    "planned_budget_inr": "Planned budget (INR)",
+    "actual_spend_inr": "Actual spend (INR)",
+    "remaining_budget_inr": "Remaining budget (INR)",
+    "budget_utilisation_pct": "Budget utilisation (%)",
+    "budget_status": "Budget status",
+    "ctr_pct": "CTR (%)",
+    "conversion_rate_pct": "Conversion rate (%)",
+    "cpc_inr": "CPC (INR)",
+    "cpl_inr": "CPL (INR)",
+    "roas": "ROAS",
+    "roi_pct": "ROI (%)",
+}
+
+CURRENCY_COLUMNS = {
+    "spend_inr",
+    "revenue_inr",
+    "budget_inr",
+    "planned_budget_inr",
+    "actual_spend_inr",
+    "remaining_budget_inr",
+    "cpc_inr",
+    "cpl_inr",
+}
+PERCENT_COLUMNS = {
+    "budget_utilisation_pct",
+    "ctr_pct",
+    "conversion_rate_pct",
+    "roi_pct",
+}
+INTEGER_COLUMNS = {
+    "campaign_id",
+    "impressions",
+    "clicks",
+    "leads",
+    "conversions",
+    "engagements",
+}
+
+
+def render_dashboard_table(frame: pd.DataFrame) -> None:
+    """Render numeric table values with readable labels and formatting."""
+    display_frame = frame.rename(columns=TABLE_LABELS)
+    column_config: dict[str, object] = {}
+    for raw_column in frame.columns:
+        label = TABLE_LABELS.get(raw_column, raw_column)
+        if raw_column in CURRENCY_COLUMNS:
+            column_config[label] = st.column_config.NumberColumn(format="₹%.2f")
+        elif raw_column in PERCENT_COLUMNS:
+            column_config[label] = st.column_config.NumberColumn(format="%.2f%%")
+        elif raw_column in INTEGER_COLUMNS:
+            column_config[label] = st.column_config.NumberColumn(format="%d")
+        elif raw_column in {"date", "week_start", "week_end"}:
+            column_config[label] = st.column_config.DateColumn(format="DD MMM YYYY")
+        elif raw_column == "roas":
+            column_config[label] = st.column_config.NumberColumn(format="%.2f")
+
+    st.dataframe(
+        display_frame,
+        column_config=column_config,
+        width="stretch",
+        hide_index=True,
+    )
 
 
 def delta_text(
@@ -481,23 +698,23 @@ def render_budget_analysis(budget_analysis: pd.DataFrame) -> tuple[float, float,
         format_percent(overall_budget_utilisation),
     )
 
-    budget_table = budget_analysis.rename(
+    render_dashboard_table(budget_analysis)
+
+    budget_chart_data = budget_analysis.rename(
         columns={
-            "campaign_name": "Campaign name",
-            "planned_budget_inr": "Planned budget",
-            "actual_spend_inr": "Actual spend",
-            "remaining_budget_inr": "Remaining budget",
-            "budget_utilisation_pct": "Budget utilisation (%)",
-            "budget_status": "Budget status",
+            "planned_budget_inr": "Planned budget (INR)",
+            "actual_spend_inr": "Actual spend (INR)",
         }
     )
-    st.dataframe(budget_table, width="stretch", hide_index=True)
-
     budget_chart = px.bar(
-        budget_analysis,
+        budget_chart_data,
         x="campaign_name",
-        y=["planned_budget_inr", "actual_spend_inr"],
+        y=["Planned budget (INR)", "Actual spend (INR)"],
         barmode="group",
+        color_discrete_map={
+            "Planned budget (INR)": "#65B8C0",
+            "Actual spend (INR)": "#1E8A8A",
+        },
         labels={
             "campaign_name": "Campaign",
             "value": "Amount (INR)",
@@ -627,6 +844,30 @@ def render_weekly_performance_summary(
         st.caption(f"{channel_text} {campaign_text}".strip())
 
 
+def show_loss_making_campaign_toast(
+    negative_roi_warnings: list[dict[str, float]],
+) -> None:
+    """Show one toast per unique loss-making campaign set in this session."""
+    campaign_names = tuple(
+        sorted(str(warning["campaign_name"]) for warning in negative_roi_warnings)
+    )
+    if not campaign_names:
+        return
+
+    shown_campaign_sets = st.session_state.setdefault(
+        "shown_loss_making_campaign_sets",
+        set(),
+    )
+    if campaign_names in shown_campaign_sets:
+        return
+
+    shown_campaign_sets.add(campaign_names)
+    st.toast(
+        "Loss-making campaigns: " + ", ".join(campaign_names) + ".",
+        icon="⚠️",
+    )
+
+
 def render_smart_insights(
     metrics: dict[str, float],
     campaign_summary: pd.DataFrame,
@@ -645,6 +886,7 @@ def render_smart_insights(
     ctr_laggard = insights["ctr_laggard"]
     roas_leader = insights["roas_leader"]
     negative_roi_warnings = negative_roi_campaign_warnings(campaign_summary)
+    show_loss_making_campaign_toast(negative_roi_warnings)
 
     insight_columns = st.columns(4)
     insight_columns[0].metric(
@@ -671,32 +913,6 @@ def render_smart_insights(
         if highest_spend_campaign is not None
         else "No comparison",
     )
-
-    if best_roi_campaign is not None:
-        st.caption(
-            f"Highest campaign ROI: "
-            f"{format_percent(best_roi_campaign['roi_pct'])} "
-            f"from **{best_roi_campaign['campaign_name']}**."
-        )
-    if best_roi_channel is not None:
-        st.caption(
-            f"Highest channel ROI: "
-            f"{format_percent(best_roi_channel['roi_pct'])} "
-            f"from **{best_roi_channel['channel']}**."
-        )
-
-    if highest_revenue_campaign is not None:
-        st.caption(
-            f"Highest-revenue campaign: "
-            f"**{highest_revenue_campaign['campaign_name']}** "
-            f"({format_currency(highest_revenue_campaign['revenue_inr'])})."
-        )
-    if highest_spend_campaign is not None:
-        st.caption(
-            f"Highest-spend campaign: "
-            f"**{highest_spend_campaign['campaign_name']}** "
-            f"({format_currency(highest_spend_campaign['spend_inr'])})."
-        )
 
     observation_left, observation_right = st.columns(2)
 
@@ -783,9 +999,14 @@ def render_charts_and_comparisons(
             y="revenue_inr",
             markers=True,
             labels={"week_start": "Week starting", "revenue_inr": "Revenue (INR)"},
-            color_discrete_sequence=["#2463eb"],
+            color_discrete_sequence=["#1E8A8A"],
         )
         figure.update_layout(**PLOT_LAYOUT)
+        figure.update_traces(
+            hovertemplate=(
+                "<b>Week of %{x|%d %b %Y}</b><br>Revenue: ₹%{y:,.2f}<extra></extra>"
+            )
+        )
         st.plotly_chart(figure, width="stretch")
 
     with trend_right:
@@ -796,9 +1017,14 @@ def render_charts_and_comparisons(
             y="conversions",
             markers=True,
             labels={"week_start": "Week starting", "conversions": "Conversions"},
-            color_discrete_sequence=["#0f9b78"],
+            color_discrete_sequence=["#65B8C0"],
         )
         figure.update_layout(**PLOT_LAYOUT)
+        figure.update_traces(
+            hovertemplate=(
+                "<b>Week of %{x|%d %b %Y}</b><br>Conversions: %{y:,.0f}<extra></extra>"
+            )
+        )
         st.plotly_chart(figure, width="stretch")
 
     st.divider()
@@ -813,6 +1039,8 @@ def render_charts_and_comparisons(
             y="campaign_name",
             orientation="h",
             color="channel",
+            color_discrete_map=CHANNEL_COLOUR_MAP,
+            custom_data=["spend_inr", "roi_pct"],
             hover_data=[
                 "spend_inr",
                 "conversions",
@@ -827,6 +1055,14 @@ def render_charts_and_comparisons(
             },
         )
         figure.update_layout(**PLOT_LAYOUT, legend_title_text="Channel")
+        figure.update_traces(
+            hovertemplate=(
+                "<b>%{y}</b><br>Channel: %{fullData.name}<br>"
+                "Revenue: ₹%{x:,.2f}<br>"
+                "Spend: ₹%{customdata[0]:,.2f}<br>"
+                "ROI: %{customdata[1]:,.2f}%<extra></extra>"
+            )
+        )
         st.plotly_chart(figure, width="stretch")
 
     with comparison_right:
@@ -837,6 +1073,8 @@ def render_charts_and_comparisons(
             y="channel",
             orientation="h",
             color="channel",
+            color_discrete_map=CHANNEL_COLOUR_MAP,
+            custom_data=["spend_inr", "roi_pct"],
             hover_data=[
                 "spend_inr",
                 "clicks",
@@ -851,6 +1089,14 @@ def render_charts_and_comparisons(
             },
         )
         figure.update_layout(**PLOT_LAYOUT, showlegend=False)
+        figure.update_traces(
+            hovertemplate=(
+                "<b>%{y}</b><br>"
+                "Revenue: ₹%{x:,.2f}<br>"
+                "Spend: ₹%{customdata[0]:,.2f}<br>"
+                "ROI: %{customdata[1]:,.2f}%<extra></extra>"
+            )
+        )
         st.plotly_chart(figure, width="stretch")
 
 
@@ -874,7 +1120,7 @@ def render_detailed_tables(
             ascending=True,
             na_position="last",
         )
-        st.dataframe(ranked_campaigns, width="stretch", hide_index=True)
+        render_dashboard_table(ranked_campaigns)
 
     with channel_tab:
         ranked_channels = channel_summary.sort_values(
@@ -882,21 +1128,13 @@ def render_detailed_tables(
             ascending=False,
             na_position="last",
         )
-        st.dataframe(ranked_channels, width="stretch", hide_index=True)
+        render_dashboard_table(ranked_channels)
 
     with weekly_tab:
-        st.dataframe(
-            weekly.drop(columns="week_label"),
-            width="stretch",
-            hide_index=True,
-        )
+        render_dashboard_table(weekly.drop(columns="week_label"))
 
     with records_tab:
-        st.dataframe(
-            filtered.sort_values("date", ascending=False),
-            width="stretch",
-            hide_index=True,
-        )
+        render_dashboard_table(filtered.sort_values("date", ascending=False))
 
 
 def build_dashboard_export_summary(
